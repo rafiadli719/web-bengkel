@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 // Seri nomor PO web = "PW" + yy + 9 digit urut. Seri "PS" dipakai PO dari Access (reload center),
 // jadi nomor web tidak boleh lagi bentrok dengan nomor Access (keputusan Rafi 2026-11-16).
 function OtomatisID()

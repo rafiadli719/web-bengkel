@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/../../config/require_login.php'; fm_require_login();
 	include "../config/koneksi.php";
 
-    $no_service = $_GET['snoserv'];
+    $no_service = mysqli_real_escape_string($koneksi, (string)($_GET['snoserv'] ?? ''));
     
     // Hapus Tabel Keluhan
     $modal=mysqli_query($koneksi,"Delete 

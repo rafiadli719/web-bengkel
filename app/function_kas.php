@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 function OtomatisID()
 {
     include "../config/koneksi.php";

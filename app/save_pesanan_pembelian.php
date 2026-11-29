@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
     if (session_status() === PHP_SESSION_NONE) { session_start(); }
     include "../config/koneksi.php";
     $kd_cabang = $_SESSION['_cabang'] ?? '';

@@ -1,10 +1,12 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 /**
  * FIX TRIGGER ERROR
  * Error: FUNCTION fn_get_status_member_nominal does not exist
  */
 
 require_once '../config/koneksi.php';
+if (PHP_SAPI !== 'cli') { require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'user_read'); }
 
 echo "<h2>🔧 FIX TRIGGER ERROR</h2>";
 echo "<hr>";

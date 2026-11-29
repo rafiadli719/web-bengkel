@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 	session_start();
     $id_user=$_SESSION['_iduser'];		#
     $kd_cabang=$_SESSION['_cabang'];

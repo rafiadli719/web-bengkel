@@ -4,6 +4,8 @@
  * CRUD operations untuk master barang custom
  */
 
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login_if_direct(__FILE__);
+
 // Session start first
 session_start();
 

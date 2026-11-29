@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 use Dompdf\Dompdf;
 use Dompdf\Options;
 

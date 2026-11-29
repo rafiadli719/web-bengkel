@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 /**
  * ============================================================================
  * MIGRATION RUNNER: History Service Pelanggan
@@ -19,6 +20,7 @@ session_start();
 
 // Include koneksi database
 include "../config/koneksi.php";
+if (PHP_SAPI !== 'cli') { require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'user_read'); }
 
 // Set error reporting
 error_reporting(E_ALL);

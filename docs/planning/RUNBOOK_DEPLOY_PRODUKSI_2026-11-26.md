@@ -72,6 +72,13 @@ Catatan:
 2. Deploy. Pastikan `app/db_env.php` dan `config/db_env.php` ada di server (tidak ikut git).
 3. Tambahkan `putenv('FM_LINK_SECRET=...')` ke `config/db_env.php` (nilai dari `openssl rand -hex 32`).
    Tanpa ini, kirim invoice WhatsApp gagal.
+4. Nginx (`.htaccess` tidak dipakai): tambahkan di blok `server`, SEBELUM `location ~ \.php$`, lalu `nginx -t` dan reload.
+   ```nginx
+   location ~* /(file_upload|uploads|media)/.*\.(php|phtml|phar)$ { deny all; }
+   location ~* /(_archive|archive|backups|db|docs|scripts|logs|\.git|\.ai|\.claude)(/|$) { deny all; }
+   ```
+   Sesuaikan bila aplikasi tidak berada di root. Uji sesudahnya: menu, login, dan foto di `file_upload/` masih tampil.
+   Di hosting Apache, pastikan `file_upload/` tidak menjalankan PHP.
 
 ## 3. Sesudah deploy
 

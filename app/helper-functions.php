@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 // File: helper-functions.php
 // Helper functions untuk sistem tracking keluhan dan manajemen service
 

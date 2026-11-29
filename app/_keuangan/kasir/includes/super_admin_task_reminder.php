@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 // Sumber: web_kasir/includes/super_admin_task_reminder.php — widget FAB
 // "pengingat eksekusi" super admin (badge counter + modal daftar tugas
 // pending), di-include dari includes/sidebar.php. KOREKSI temuan lama:

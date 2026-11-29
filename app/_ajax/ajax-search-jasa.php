@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/require_login.php'; fm_require_login();
 /**
  * AJAX Search Jasa / Work Order - JSON Response
  * For redesigned tab-item-jasa

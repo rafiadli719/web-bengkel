@@ -1,4 +1,5 @@
-<?php  
+<?php
+require_once __DIR__ . '/../../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 			$txtkdbarang= $_POST['txtcaribrg'];
 			$txtqty= $_POST['txtqty'];
             if (!is_numeric($txtqty) || (float)$txtqty <= 0) { echo "<script>window.alert('Qty harus lebih dari 0.');window.history.back();</script>"; exit; }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 // Database Checker Helper - untuk dipanggil otomatis
 // File ini akan dicek oleh file PHP lain untuk memastikan database siap
 

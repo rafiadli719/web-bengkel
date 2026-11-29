@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 	include "../config/koneksi.php";
 
 	date_default_timezone_set('Asia/Jakarta');

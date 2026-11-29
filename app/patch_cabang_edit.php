@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; } // mengubah file kode: hanya CLI
 /**
  * Script untuk patch cabang_edit.php secara otomatis
  * Usage: php patch_cabang_edit.php

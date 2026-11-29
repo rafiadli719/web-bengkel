@@ -2,20 +2,22 @@
 	session_start();
 	include '../config/koneksi.php';
  
-	$txtnama = $_POST['txtnama'];
-	$txtpass = $_POST['txtpass'];
-	$cbocabang = $_POST['cbocabang'];
+	// Input login tidak boleh masuk SQL mentah (sesi di sini diterima seluruh aplikasi).
+	$txtnama = (string)($_POST['txtnama'] ?? '');
+	$txtpass = (string)($_POST['txtpass'] ?? '');
+	$cbocabang = preg_replace('/[^A-Za-z0-9_ .-]/', '', (string)($_POST['cbocabang'] ?? ''));
+	function fm_q($koneksi, $sql, ...$p) {
+		$st = mysqli_prepare($koneksi, $sql);
+		if (!$st) { return false; }
+		mysqli_stmt_bind_param($st, str_repeat('s', count($p)), ...$p);
+		mysqli_stmt_execute($st);
+		return mysqli_stmt_get_result($st);
+	}
 
-	$data = mysqli_query($koneksi,"SELECT * FROM tbuser 
-                                    WHERE 
-                                    nama_user='$txtnama' and password='$txtpass' AND 
-                                    status_row='0'");
-	$cek = mysqli_num_rows($data);
+	$data = fm_q($koneksi, "SELECT * FROM tbuser WHERE nama_user=? AND password=? AND status_row='0'", $txtnama, $txtpass);
+	$cek = $data ? mysqli_num_rows($data) : 0;
 	if($cek > 0){		
-		$cari_kd=mysqli_query($koneksi,"SELECT 
-                                        id, user_akses 
-                                        FROM tbuser 
-                                        WHERE nama_user='$txtnama'");			
+		$cari_kd=fm_q($koneksi, "SELECT id, user_akses FROM tbuser WHERE nama_user=? AND password=? AND status_row='0'", $txtnama, $txtpass);			
 		$tm_cari=mysqli_fetch_array($cari_kd);
 		$id_user=$tm_cari['id'];
 		$lvl_akses=$tm_cari['user_akses'];
@@ -27,15 +29,10 @@
         }
 
 	} else {		
-        $data = mysqli_query($koneksi,"SELECT * FROM tbdokter 
-                                        WHERE 
-                                        user_name='$txtnama' and user_password='$txtpass'");
-        $cek = mysqli_num_rows($data);
+        $data = fm_q($koneksi, "SELECT * FROM tbdokter WHERE user_name=? AND user_password=?", $txtnama, $txtpass);
+        $cek = $data ? mysqli_num_rows($data) : 0;
         if($cek > 0){		
-            $cari_kd=mysqli_query($koneksi,"SELECT 
-                                            kode_dokter, nama_dokter 
-                                            FROM tbdokter 
-                                            WHERE user_name='$txtnama' and user_password='$txtpass'");			
+            $cari_kd=fm_q($koneksi, "SELECT kode_dokter, nama_dokter FROM tbdokter WHERE user_name=? AND user_password=?", $txtnama, $txtpass);			
             $tm_cari=mysqli_fetch_array($cari_kd);
             $id_user=$tm_cari['kode_dokter'];
             $nm_user=$tm_cari['nama_dokter'];

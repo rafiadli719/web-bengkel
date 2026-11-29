@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 // Simple DB checker/updater for Procurement PR-PO-DO
 // Usage:
 // - Dry run (only check):   db_update_procurement.php
@@ -9,6 +10,7 @@ session_start();
 
 $base = dirname(__FILE__);
 require_once dirname(__FILE__)."/../config/koneksi.php"; // provides $koneksi (mysqli)
+if (PHP_SAPI !== 'cli') { require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'user_read'); }
 
 // koneksi.php may disable error display; re-enable for this updater
 error_reporting(E_ALL);

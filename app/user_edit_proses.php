@@ -1,5 +1,7 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 	include "../config/koneksi.php";
+require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'user_read');
 	    
 	$txtid= mysqli_real_escape_string($koneksi, $_POST['txtid']);    
 	$txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']);    

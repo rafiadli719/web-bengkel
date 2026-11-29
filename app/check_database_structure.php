@@ -1,9 +1,11 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 // File: check_database_structure.php
 // Diagnostic script untuk check tbuser and tb_master_posisi structure
 
 session_start();
 include "../config/koneksi.php";
+if (PHP_SAPI !== 'cli') { require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'user_read'); }
 
 echo "<h2>Database Structure Analysis</h2>";
 echo "<hr>";

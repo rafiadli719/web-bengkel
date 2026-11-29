@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 	include "../config/koneksi.php";
 	
 	$id= mysqli_real_escape_string($koneksi, $_POST['txtid']);
