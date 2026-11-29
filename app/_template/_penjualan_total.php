@@ -101,3 +101,22 @@
         </tr>                                                                                                                                                                                                                                                         
     </table>																																																											
 </div>
+<script>
+// Kredit: Jumlah Bayar default 0 (bukan sebesar total), supaya tidak tersimpan lunas.
+// Listener native di document jalan sesudah handler potongan/pajak yang mengisi txtdp = net.
+(function () {
+    function el(id) { return document.getElementById(id); }
+    function sync(e) {
+        var id = e.target.id;
+        if (e.type === 'keyup' && id === 'cbocarabyr') return; // Tab tidak menimpa DP yang sudah diketik
+        if (['cbocarabyr', 'txtpotfaktur_persen', 'txtpotfaktur_nom', 'txtpajak_persen'].indexOf(id) < 0) return;
+        var kredit = el('cbocarabyr') && el('cbocarabyr').value === 'Kredit';
+        if (!kredit && id !== 'cbocarabyr') return;
+        var net = parseInt(el('txtnet').value, 10) || 0;
+        el('txtdp').value = kredit ? 0 : net;
+        el('txtkekurangan').value = el('txtkekurangan1').value = kredit ? net : 0;
+    }
+    document.addEventListener('change', sync);
+    document.addEventListener('keyup', sync);
+})();
+</script>

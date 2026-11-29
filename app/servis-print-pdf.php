@@ -6,13 +6,35 @@
 
 session_start();
 require_once '../config/koneksi.php';
+require_once '../config/link_sign.php';
 
-// Get no_service
-$no_service = isset($_GET['no_service']) ? mysqli_real_escape_string($koneksi, $_GET['no_service']) : '';
+// Akses: staf yang sudah login, atau link bertanda tangan (dikirim ke pelanggan).
+$raw_no = (string)($_GET['no_service'] ?? '');
+$raw_cab = (string)($_GET['cab'] ?? '');
+if (empty($_SESSION['_iduser'])) {
+    if (!fm_link_valid($raw_no, $raw_cab, $_GET['exp'] ?? 0, $_GET['sig'] ?? '')) {
+        http_response_code(403);
+        die('Link tidak valid atau sudah kedaluwarsa');
+    }
+} else {
+    // Staf hanya cabangnya sendiri; cabang lain perlu link bertanda tangan.
+    $own = (string)($_SESSION['_cabang'] ?? '');
+    if ($raw_cab === '') {
+        $raw_cab = $own;
+    } elseif ($raw_cab !== $own && !fm_link_valid($raw_no, $raw_cab, $_GET['exp'] ?? 0, $_GET['sig'] ?? '')) {
+        http_response_code(403);
+        die('Akses cabang ditolak');
+    }
+}
 
-if(empty($no_service)) {
+if ($raw_no === '' || $raw_cab === '') {
     die('Nomor service tidak ditemukan');
 }
+
+// no_service tidak unik lintas cabang: semua query difilter kd_cabang.
+$no_service = mysqli_real_escape_string($koneksi, $raw_no);
+$cab = mysqli_real_escape_string($koneksi, $raw_cab);
+mysqli_query($koneksi, "SET @kd_cabang_filter = '$cab'");
 
 // Get service data
 $query = "SELECT 
@@ -34,7 +56,7 @@ $query = "SELECT
           LEFT JOIN tblpelanggangrup pg ON p.kgrup = pg.kgrup
           LEFT JOIN tblkendaraan k ON s.no_polisi = k.nopolisi
           LEFT JOIN tbpabrik_motor pm ON k.kode_merek = pm.id
-          WHERE s.no_service='$no_service'";
+          WHERE s.no_service='$no_service' AND s.kd_cabang='$cab'";
 
 $result = mysqli_query($koneksi, $query);
 
@@ -43,6 +65,7 @@ if(!$result || mysqli_num_rows($result) == 0) {
 }
 
 $data = mysqli_fetch_assoc($result);
+$h = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'ISO-8859-1'); };
 
 // Get jasa
 $query_jasa = "SELECT 
@@ -51,7 +74,7 @@ $query_jasa = "SELECT
                FROM tblservis_jasa sj
                LEFT JOIN tbworkorderheader wh ON sj.no_item = wh.kode_wo
                LEFT JOIN tblitem_jasa ij ON sj.no_item = ij.noitem
-               WHERE sj.no_service='$no_service'
+               WHERE sj.no_service='$no_service' AND sj.kd_cabang='$cab'
                ORDER BY sj.nobaris";
 $result_jasa = mysqli_query($koneksi, $query_jasa);
 
@@ -62,12 +85,12 @@ $query_barang = "SELECT
                   COALESCE(vi.satuan, 'PCS') as satuan
                  FROM tblservis_barang sb
                  LEFT JOIN view_cari_item vi ON sb.no_item = vi.noitem
-                 WHERE sb.no_service='$no_service'
+                 WHERE sb.no_service='$no_service' AND sb.kd_cabang='$cab'
                  ORDER BY sb.nobaris";
 $result_barang = mysqli_query($koneksi, $query_barang);
 
 // Data Perusahaan (sumber sama dengan nota lain, bukan hardcode per-cabang)
-$cari_perusahaan = fm_kop_query($koneksi);
+$cari_perusahaan = fm_kop_query($koneksi, $raw_cab);
 $tm_perusahaan = mysqli_fetch_array($cari_perusahaan);
 $nama_perusahaan = $tm_perusahaan['nama_perusahaan'] ?? 'FIT MOTOR';
 $alamat_perusahaan = $tm_perusahaan['alamat'] ?? '';
@@ -79,7 +102,7 @@ ob_start();
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Invoice <?php echo $no_service; ?></title>
+    <title>Invoice <?php echo $h($raw_no); ?></title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -163,23 +186,23 @@ ob_start();
         <tr>
             <td width="15%"><strong>No. Service</strong></td>
             <td width="2%">:</td>
-            <td width="33%"><?php echo $data['no_service']; ?></td>
+            <td width="33%"><?php echo $h($data['no_service']); ?></td>
             <td width="15%"><strong>Status</strong></td>
             <td width="2%">:</td>
-            <td width="33%"><?php echo strtoupper($data['status_servis']); ?></td>
+            <td width="33%"><?php echo $h(strtoupper($data['status_servis'])); ?></td>
         </tr>
         <tr>
             <td><strong>Tanggal</strong></td>
             <td>:</td>
-            <td><?php echo $data['tanggal_format']; ?></td>
+            <td><?php echo $h($data['tanggal_format']); ?></td>
             <td><strong>Grup Pelanggan</strong></td>
             <td>:</td>
-            <td><?php echo $data['grup_pelanggan'] ?: '-'; ?></td>
+            <td><?php echo $h($data['grup_pelanggan'] ?: '-'); ?></td>
         </tr>
         <tr>
             <td><strong>Jam</strong></td>
             <td>:</td>
-            <td><?php echo $data['jam']; ?></td>
+            <td><?php echo $h($data['jam']); ?></td>
             <td></td>
             <td></td>
             <td></td>
@@ -191,17 +214,17 @@ ob_start();
         <tr>
             <td width="15%"><strong>Nama</strong></td>
             <td width="2%">:</td>
-            <td><?php echo $data['namapelanggan'] ?: $data['pemilik']; ?></td>
+            <td><?php echo $h($data['namapelanggan'] ?: $data['pemilik']); ?></td>
         </tr>
         <tr>
             <td><strong>Alamat</strong></td>
             <td>:</td>
-            <td><?php echo $data['alamat_pelanggan']; ?></td>
+            <td><?php echo $h($data['alamat_pelanggan']); ?></td>
         </tr>
         <tr>
             <td><strong>Telepon</strong></td>
             <td>:</td>
-            <td><?php echo $data['telephone']; ?></td>
+            <td><?php echo $h($data['telephone']); ?></td>
         </tr>
     </table>
     
@@ -210,23 +233,23 @@ ob_start();
         <tr>
             <td width="15%"><strong>No. Polisi</strong></td>
             <td width="2%">:</td>
-            <td width="33%"><?php echo $data['no_polisi']; ?></td>
+            <td width="33%"><?php echo $h($data['no_polisi']); ?></td>
             <td width="15%"><strong>Merek</strong></td>
             <td width="2%">:</td>
-            <td width="33%"><?php echo $data['merek']; ?></td>
+            <td width="33%"><?php echo $h($data['merek']); ?></td>
         </tr>
         <tr>
             <td><strong>Jenis</strong></td>
             <td>:</td>
-            <td><?php echo $data['jenis']; ?></td>
+            <td><?php echo $h($data['jenis']); ?></td>
             <td><strong>Tipe</strong></td>
             <td>:</td>
-            <td><?php echo $data['tipe']; ?></td>
+            <td><?php echo $h($data['tipe']); ?></td>
         </tr>
         <tr>
             <td><strong>Warna</strong></td>
             <td>:</td>
-            <td><?php echo $data['warna']; ?></td>
+            <td><?php echo $h($data['warna']); ?></td>
             <td><strong>KM Saat Ini</strong></td>
             <td>:</td>
             <td><?php echo number_format($data['km_skr'], 0, ',', '.'); ?> km</td>
@@ -254,8 +277,8 @@ ob_start();
             ?>
             <tr>
                 <td class="text-center"><?php echo $no++; ?></td>
-                <td><?php echo $jasa['nama_item']; ?></td>
-                <td class="text-center"><?php echo $jasa['waktu']; ?> mnt</td>
+                <td><?php echo $h($jasa['nama_item']); ?></td>
+                <td class="text-center"><?php echo $h($jasa['waktu']); ?> mnt</td>
                 <td class="text-right">Rp <?php echo number_format($jasa['harga'], 0, ',', '.'); ?></td>
                 <td class="text-right"><?php echo (float)$jasa['potongan']; ?>%</td>
                 <td class="text-right">Rp <?php echo number_format($jasa['total'], 0, ',', '.'); ?></td>
@@ -290,11 +313,11 @@ ob_start();
             ?>
             <tr>
                 <td class="text-center"><?php echo $no++; ?></td>
-                <td><?php echo $barang['nama_item']; ?></td>
+                <td><?php echo $h($barang['nama_item']); ?></td>
                 <?php /* Kolom asli tblservis_barang: quantity, harga_jual, potongan (persen).
                          Dulu qty/harga/diskon (tidak ada) -> Qty kosong & Harga Rp 0 di invoice. */ ?>
                 <td class="text-center"><?php echo (int)$barang['quantity']; ?></td>
-                <td class="text-center"><?php echo $barang['satuan']; ?></td>
+                <td class="text-center"><?php echo $h($barang['satuan']); ?></td>
                 <td class="text-right">Rp <?php echo number_format($barang['harga_jual'], 0, ',', '.'); ?></td>
                 <td class="text-right"><?php echo (float)$barang['potongan']; ?>%</td>
                 <td class="text-right">Rp <?php echo number_format($barang['total'], 0, ',', '.'); ?></td>
@@ -358,5 +381,5 @@ $dompdf = new Dompdf();
 $dompdf->loadHtml($html);
 $dompdf->setPaper('A4', 'portrait');
 $dompdf->render();
-$dompdf->stream('Invoice-' . $no_service . '.pdf', array("Attachment" => 0));
+$dompdf->stream('Invoice-' . preg_replace('/[^A-Za-z0-9_-]/', '', $raw_no) . '.pdf', array("Attachment" => 0));
 ?>

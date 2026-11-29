@@ -4,11 +4,13 @@
  * PDF untuk estimasi servis berisi: Keluhan, Work Order, Temuan, dan Penawaran Part
  */
 
-// Enable error reporting for debugging
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+ini_set('display_errors', 0);
 
 session_start();
+if (empty($_SESSION['_iduser'])) {
+    http_response_code(403);
+    die('Silakan login');
+}
 require_once '../config/koneksi.php';
 require_once '_template/_nota_pdf_parts.php';
 
@@ -50,7 +52,7 @@ $query = "SELECT
 $result = mysqli_query($koneksi, $query);
 
 if(!$result) {
-    die('Kesalahan database: ' . mysqli_error($koneksi));
+    die('Kesalahan database');
 }
 
 if(mysqli_num_rows($result) == 0) {

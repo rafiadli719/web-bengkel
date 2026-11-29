@@ -14,6 +14,7 @@ $id_user = $_SESSION['_iduser'];
 $kd_cabang = $_SESSION['_cabang'];
 
 require_once '../config/koneksi.php';
+require_once '../config/link_sign.php';
 require_once 'config_whatsapp.php';
 require_once 'class_whatsapp_automation.php';
 
@@ -79,7 +80,14 @@ try {
     // host gak reachable dari server WA gateway di produksi).
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $base_url = $scheme . '://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['SCRIPT_NAME']);
-    $pdf_url = $base_url . '/servis-print-pdf.php?no_service=' . urlencode($no_service);
+    $exp = time() + 7 * 86400;
+    $sig = fm_link_sign($_GET['no_service'], $kd_cabang, $exp);
+    if ($sig === '') {
+        echo json_encode(['success' => false, 'message' => 'FM_LINK_SECRET belum diatur di config/db_env.php']);
+        exit;
+    }
+    $pdf_url = $base_url . '/servis-print-pdf.php?' . http_build_query(
+        ['no_service' => $_GET['no_service'], 'cab' => $kd_cabang, 'exp' => $exp, 'sig' => $sig], '', '&');
     
     // Buat pesan
     $message = "🧾 *INVOICE SERVIS*\n\n";

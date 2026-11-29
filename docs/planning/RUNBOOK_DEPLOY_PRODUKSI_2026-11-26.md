@@ -70,6 +70,8 @@ Catatan:
 
 1. Merge `feat/center-reload-adiwerna` ke `main` (setelah disetujui).
 2. Deploy. Pastikan `app/db_env.php` dan `config/db_env.php` ada di server (tidak ikut git).
+3. Tambahkan `putenv('FM_LINK_SECRET=...')` ke `config/db_env.php` (nilai dari `openssl rand -hex 32`).
+   Tanpa ini, kirim invoice WhatsApp gagal.
 
 ## 3. Sesudah deploy
 
