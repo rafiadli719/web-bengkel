@@ -19,7 +19,7 @@
 - Hak akses per peran: user login apa pun masih bisa memanggil sebagian besar endpoint ini.
 - CSRF (hapus lewat GET).
 - `api/` dan folder di luar `app/` belum disapu.
-- Konfigurasi nginx (runbook) dan deploy fm1.
+- Konfigurasi nginx (runbook). fm1 sudah di-deploy ke `26aba1c` (diuji tanpa login; uji klik dengan login belum).
 
 ## Fixed (sesudah review)
 - `dashboard/cek_login.php` (login lama): SQL injection ditutup dengan query berparameter. Sebelumnya bisa membuat sesi yang lolos cek login.

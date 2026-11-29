@@ -2,7 +2,7 @@
 
 Dijalankan Rafi. Belum pernah diuji di produksi.
 
-Keadaan fm1 (di-update 2026-11-26): kode di `752acc0`; trigger `trg_ns_kdcab_*` ada (18), UNIQUE retur servis,
+Keadaan fm1 (di-update 2026-11-29): kode di `26aba1c`, `FM_LINK_SECRET` terpasang, aturan nginx langkah 2.4 BELUM; backup `~/backups/pre-deploy-20261129-fitmotor_dbbengkel.sql.gz`. Sebelumnya (2026-11-26) `752acc0`; trigger `trg_ns_kdcab_*` ada (18), UNIQUE retur servis,
 indeks 11-16, UNIQUE `tblitem.noitem` (11-21, 6 baris terkait), `pelanggan_alias` 9.224 baris,
 `audit_no_service --monitor` OK. Belum: Fase 6 (FK). Backup pra-deploy:
 `~/backups/pre-deploy-20261126-fitmotor_dbbengkel.sql.gz`. Kode dikirim lewat `git bundle` (tanpa token).
