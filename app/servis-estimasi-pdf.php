@@ -31,6 +31,12 @@ if(empty($no_service)) {
     die('Nomor service tidak ditemukan');
 }
 
+// no_service tidak unik lintas cabang: semua query dibatasi cabang sesi.
+$cab = mysqli_real_escape_string($koneksi, (string)($_SESSION['_cabang'] ?? ''));
+if ($cab === '') {
+    die('Cabang sesi tidak ditemukan');
+}
+
 // Get service data
 $query = "SELECT 
             s.*,
@@ -47,7 +53,7 @@ $query = "SELECT
           LEFT JOIN tblpelanggan p ON s.no_pelanggan = p.nopelanggan
           LEFT JOIN tblkendaraan k ON s.no_polisi = k.nopolisi
           LEFT JOIN tbpabrik_motor pm ON k.kode_merek = pm.id
-          WHERE s.no_service='$no_service'";
+          WHERE s.no_service='$no_service' AND s.kd_cabang='$cab'";
 
 $result = mysqli_query($koneksi, $query);
 
@@ -64,24 +70,24 @@ $data = mysqli_fetch_assoc($result);
 // Get keluhan
 $query_keluhan = "SELECT keluhan, status_pengerjaan
                   FROM tbservis_keluhan_status
-                  WHERE no_service='$no_service'
+                  WHERE no_service='$no_service' AND kd_cabang='$cab'
                   ORDER BY id";
 $result_keluhan = mysqli_query($koneksi, $query_keluhan);
 
 if(!$result_keluhan) {
-    die('Kesalahan kueri keluhan: ' . mysqli_error($koneksi));
+    die('Kesalahan kueri keluhan');
 }
 
 // Get work order
 $query_wo = "SELECT wo.kode_wo, wh.nama_wo, wo.status_pengerjaan
              FROM tbservis_workorder wo
              LEFT JOIN tbworkorderheader wh ON wo.kode_wo = wh.kode_wo
-             WHERE wo.no_service='$no_service'
+             WHERE wo.no_service='$no_service' AND wo.kd_cabang='$cab'
              ORDER BY wo.id";
 $result_wo = mysqli_query($koneksi, $query_wo);
 
 if(!$result_wo) {
-    die('Kesalahan kueri work order: ' . mysqli_error($koneksi));
+    die('Kesalahan kueri work order');
 }
 
 // Get temuan
@@ -96,18 +102,18 @@ $query_temuan = "SELECT
                     st.deskripsi_temuan
                  FROM tbservis_temuan st
                  LEFT JOIN tbmaster_temuan mt ON st.kode_temuan = mt.kode_temuan
-                 WHERE st.no_service='$no_service'
+                 WHERE st.no_service='$no_service' AND st.kd_cabang='$cab'
                  ORDER BY st.id";
 $result_temuan = mysqli_query($koneksi, $query_temuan);
 
 if(!$result_temuan) {
-    die('Kesalahan kueri temuan: ' . mysqli_error($koneksi));
+    die('Kesalahan kueri temuan');
 }
 
 // Get penawaran part + pending work order items
 $query_penawaran = "SELECT kode_barang, nama_barang, quantity, harga_satuan, total_harga, status_penawaran
                     FROM tbservis_penawaran_part
-                    WHERE no_service='$no_service'
+                    WHERE no_service='$no_service' AND kd_cabang='$cab'
                     UNION ALL
                     SELECT p.kode_item as kode_barang, 
                            p.nama_item as nama_barang, 
@@ -116,14 +122,14 @@ $query_penawaran = "SELECT kode_barang, nama_barang, quantity, harga_satuan, tot
                            p.total as total_harga, 
                            'PENDING' as status_penawaran
                     FROM tbservis_pending_items p
-                    WHERE p.no_service='$no_service'
+                    WHERE p.no_service='$no_service' AND p.kd_cabang='$cab'
                       AND p.tipe IN ('barang', 'jasa')
                       AND p.status_approval='pending'
                     ORDER BY status_penawaran, kode_barang";
 $result_penawaran = mysqli_query($koneksi, $query_penawaran);
 
 if(!$result_penawaran) {
-    die('Kesalahan kueri penawaran: ' . mysqli_error($koneksi));
+    die('Kesalahan kueri penawaran');
 }
 
 // Generate HTML untuk PDF

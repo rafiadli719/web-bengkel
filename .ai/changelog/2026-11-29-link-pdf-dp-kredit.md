@@ -12,7 +12,7 @@
 - Data uji lokal: `JL26000019905`, `JL26000019906` (header, detail, `tbstok`) dan 1 draft `admin`.
 
 ## Fixed (sesudah review)
-- `servis-estimasi-pdf.php`: wajib login (sebelumnya terbuka), error DB tidak lagi ditampilkan. Belum difilter `kd_cabang`.
+- `servis-estimasi-pdf.php`: wajib login (sebelumnya terbuka), error DB tidak lagi ditampilkan. Semua query dibatasi `kd_cabang` sesi; baris lama tanpa `kd_cabang` tidak tampil.
 - Dari review: staf login hanya bisa membuka PDF cabangnya sendiri (cabang lain 403); Tab di Cara Bayar tidak menimpa DP.
 
 ## Hasil uji (lokal)
