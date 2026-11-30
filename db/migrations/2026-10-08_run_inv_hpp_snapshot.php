@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Moving Average F2-04: kolom snapshot HPP di detail barang servis (tblpenjualan_detail.harga_pokok sudah ada).
 // Pakai: php 2026-10-08_run_inv_hpp_snapshot.php [up|down] [force]
 // up   : tambah tblservis_barang.harga_pokok DECIMAL(18,2) NOT NULL DEFAULT 0 (idempoten)

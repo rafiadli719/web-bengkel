@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Merge duplikat tbkategori_motor + bersihkan sampah tbworkorderheader.
 // Pakai: php 2026-10-04_run_merge_kategori_motor_cleanup_wo.php [up|down]
 // up   : backup baris yang disentuh ke tabel bak_20261004_*, remap FK, hapus duplikat/sampah

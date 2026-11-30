@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase 3a rencana no_service: pengaman di batas DB. BEFORE INSERT trigger pada 18 tabel anak servis
 // mengisi kd_cabang bila INSERT tidak menyebutkannya (kode lama / jalur yang terlewat), dengan urutan:
 //   1. induk tunggal: no_service hanya ada di satu cabang di tblservice -> cabang itu (otoritatif).

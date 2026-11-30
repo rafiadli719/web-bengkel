@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase 6 rencana no_service: foreign key gabungan (no_service, kd_cabang) -> tblservice(no_service, kd_cabang).
 // Cakupan: 13 tabel anak OPERASIONAL yang hanya ditulis aplikasi web (bukan sinkronisasi Access, yang urutan
 // tulis induk/anaknya tidak terjamin -> tblservis_barang/jasa/advisor sengaja TIDAK diberi FK).

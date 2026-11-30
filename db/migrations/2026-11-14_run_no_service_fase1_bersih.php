@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase 1 rencana no_service (docs/planning/PLAN_NO_SERVICE_COMPOSITE_KEY_2026-11-09.md):
 // bersihkan tabel anak yang SUDAH punya kd_cabang. Identitas servis = (no_service, kd_cabang).
 // Aturan (tidak menebak):

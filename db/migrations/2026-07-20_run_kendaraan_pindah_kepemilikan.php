@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Runner sekali-pakai untuk 2026-07-13_kendaraan_pindah_kepemilikan.sql.
 // Pola sama seperti db/migrations/2026-07-17_run_alarm_harga_beli.php:
 // dieksekusi lewat browser (bukan CLI), pakai koneksi app yang sama.

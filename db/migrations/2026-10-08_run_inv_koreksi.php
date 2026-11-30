@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Moving Average Fase 3-4: tabel koreksi, periode, transit, PPV, klaim supplier.
 // Pakai: php 2026-10-08_run_inv_koreksi.php [up|down] [force]
 // down hanya bila semua tabel kosong, kecuali argumen 'force'.

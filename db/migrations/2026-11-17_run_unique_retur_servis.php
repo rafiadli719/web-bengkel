@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // UNIQUE (noretur) di tblretur_servis_header. Tabel ini dibuat tanpa PK/indeks (2026-07-05_f2b_retur_servis.sql),
 // dan nomor lama dibuat dari COUNT(*) sehingga bisa dobel setelah pembatalan (diperbaiki di function_retur.php, MAX).
 // UNIQUE hanya pada noretur (bukan noretur+kd_cabang): nomor global, dan detail/approve/stok mencari lewat noretur tanpa cabang.

@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Dedupe master item (keputusan Rafi 2026-11-21) + UNIQUE tblitem.noitem.
 //  1. Varian huruf besar/kecil digabung ke kode kanonik (versi PST):
 //       23233-k44-V00 (PER CVT H.BEAT ORISIN, HPP 33.000)  <- 23233-K44-V00 (baris master varian dihapus)

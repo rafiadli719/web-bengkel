@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 /**
  * Hitung ulang statistik_pelanggan untuk pelanggan yang servisnya dimuat ulang dari fitmotor_center.
  * Rencana: docs/planning/PLAN_RELOAD_CENTER_PER_CABANG_2026-11-15.md (langkah setelah reload cabang).

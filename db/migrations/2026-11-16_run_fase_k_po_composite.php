@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase K bagian 1: kunci gabungan PO (no_order, kd_cabang).
 // Alasan: nomor PO Access bentrok lintas cabang (PS26000000007 ada di 5 cabang center).
 // up   : (a) backup tabel terkait (bak_fk_*), (b) PO web asli (bukan hasil reload center) diganti seri "PW",

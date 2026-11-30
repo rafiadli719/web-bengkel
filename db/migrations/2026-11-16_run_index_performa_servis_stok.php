@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Indeks performa pasca reload center: join detail servis memakai (no_service, kd_cabang),
 // kartu stok/filter tahun memakai tbstok.tanggal. Hanya menambah indeks (aman, reversible).
 // Pakai: php 2026-11-16_run_index_performa_servis_stok.php [up|down]

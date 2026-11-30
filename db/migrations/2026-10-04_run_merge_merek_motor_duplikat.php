@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // K3 audit UI/UX: merge merek motor duplikat (HONDA/YAMAHA/SUZUKI/KAWASAKI ganda) di tbpabrik_motor.
 // Pakai: php 2026-10-04_run_merge_merek_motor_duplikat.php [up|down]
 // up   : backup, remap FK ke id kanonik (paling banyak dipakai, lalu id terkecil), hapus duplikat

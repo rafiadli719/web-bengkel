@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // G9: hanya Administrator (posisi ADM) boleh tambah/ubah/hapus master barang dan supplier.
 // Menambah kode barang_write dan supplier_write ke ADM; endpoint tulis di app/ diberi guard memakainya.
 // Pakai: php 2026-10-14_run_master_write_perm.php [up|down]

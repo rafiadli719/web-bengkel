@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase 4 rencana no_service: view dan trigger memakai kunci gabungan (no_service, kd_cabang).
 //  - 8 view: setiap join "x.no_service = y.no_service" ditambah "x.kd_cabang = y.kd_cabang";
 //    kolom kd_cabang ditambahkan ke keluaran view (kecuali ringkasan per pelanggan).

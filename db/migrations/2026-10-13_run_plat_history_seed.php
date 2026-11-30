@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // B4 nopol lama: isi kendaraan_plat_history satu baris plat aktif per kendaraan yang belum punya riwayat.
 // Pakai: php 2026-10-13_run_plat_history_seed.php [up|down]
 // up   : INSERT baris is_current=1 alasan 'kendaraan_baru' (tanggal_mulai = hari migrasi) untuk kendaraan tanpa riwayat

@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Penjaga Fase K: query ke tabel transaksi non-servis yang memfilter nomor transaksi TANPA kd_cabang.
 // Nomor Access bentrok lintas cabang (PO/pembelian/penjualan/hutang/dst), identitas = (nomor, kd_cabang).
 // Pakai: php scripts/audit_nomor_transaksi.php --kode file1.php file2.php   (exit 1 bila ada temuan)

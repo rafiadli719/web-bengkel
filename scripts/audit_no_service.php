@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Audit identitas servis: kunci gabungan (no_service, kd_cabang). READ-ONLY.
 // Pakai: php scripts/audit_no_service.php [--json] [--kode [file.php ...]] [--monitor]
 //   (tanpa opsi) audit data: tabel anak, view, trigger, duplikat induk.

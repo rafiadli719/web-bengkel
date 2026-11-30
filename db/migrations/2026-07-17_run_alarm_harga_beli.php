@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Runner sekali-pakai untuk 2026-07-17_f4_alarm_harga_beli.sql.
 // Trigger dijalankan sebagai single query terpisah (bukan mysqli_multi_query)
 // supaya ';' di dalam body trigger tidak kepotong oleh multi-statement splitting.

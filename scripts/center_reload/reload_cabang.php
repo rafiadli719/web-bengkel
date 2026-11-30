@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 /**
  * Muat ulang data satu cabang dari fitmotor_center (warehouse Access) ke fitmotor_dbbengkel.
  * Rencana: docs/planning/PLAN_RELOAD_CENTER_PER_CABANG_2026-11-15.md

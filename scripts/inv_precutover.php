@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Pemeriksa kesiapan cutover Moving Average (baca saja, tidak mengubah data).
 // Pakai: php scripts/inv_precutover.php [KODE_CABANG]
 // Keluaran: daftar OK / TUNGGU / GAGAL. Exit 1 bila ada GAGAL.

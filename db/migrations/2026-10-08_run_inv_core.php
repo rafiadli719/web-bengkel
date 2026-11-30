@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // F1-01 Moving Average: tabel inti inv_*.
 // Pakai: php 2026-10-08_run_inv_core.php [up|down] [force]
 // up   : buat tabel (IF NOT EXISTS), isi inv_location dari alias lama, inv_mode default 'off' per cabang

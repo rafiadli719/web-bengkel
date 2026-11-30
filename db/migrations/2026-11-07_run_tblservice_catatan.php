@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Tambah tblservice.catatan (dipakai _handler_status_keluhan_wo.php, servis-input-reguler-jemput.php).
 // Sebelumnya kolom tidak ada: catatan "keluhan tidak selesai" hilang diam-diam (mysqli_report OFF).
 // Pakai: php 2026-11-07_run_tblservice_catatan.php [up|down]   (default up, idempotent)

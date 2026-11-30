@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Moving Average: permission modul Persediaan di tb_master_posisi.permissions (JSON array).
 // Pakai: php 2026-10-08_run_inv_permissions.php [up|down]
 // up   : backup tb_master_posisi -> bak_20261008_tb_master_posisi, tambah kode inv_* bila belum ada

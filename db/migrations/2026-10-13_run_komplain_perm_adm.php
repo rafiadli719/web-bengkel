@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Modul Komplain: samakan izin posisi ADM (admin) dengan lokal supaya halaman antrian approval, dashboard,
 // eskalasi dan ekspor tidak 403 untuk admin. Server fitmotor1 hanya punya komplain_input + master_kategori.
 // Pakai: php 2026-10-13_run_komplain_perm_adm.php [up|down]

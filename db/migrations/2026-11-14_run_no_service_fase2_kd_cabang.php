@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase 2 rencana no_service: tambah kd_cabang ke 18 tabel anak servis yang belum punya, lalu backfill.
 // Identitas servis = (no_service, kd_cabang). Aturan backfill (tidak menebak):
 //   - no_service hanya ada di SATU cabang di tblservice  -> diisi, dicatat di ns_koreksi_log (fase 2).

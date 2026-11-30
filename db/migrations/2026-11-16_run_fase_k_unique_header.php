@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Fase K bagian 3: UNIQUE (nomor, kd_cabang) di header transaksi non-servis.
 // Index idx_cr_* (non-unique, migrasi 2026-11-15) diganti uk_fk_* UNIQUE. Gagal aman bila ada dobel.
 // Pakai: php 2026-11-16_run_fase_k_unique_header.php [up|down]

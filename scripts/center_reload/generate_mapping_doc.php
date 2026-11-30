@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 /**
  * Generator dokumen pemetaan fitmotor_center -> fitmotor_dbbengkel.
  * Membaca reload_cabang.php sebagai TEKS (tidak menjalankan, tidak butuh koneksi sumber),

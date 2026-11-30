@@ -1,4 +1,5 @@
 <?php
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 // Persiapan skema untuk muat ulang data per cabang dari fitmotor_center
 // (docs/planning/PLAN_RELOAD_CENTER_PER_CABANG_2026-11-15.md).
 // Semua perubahan aditif dan reversible:
