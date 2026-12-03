@@ -343,7 +343,8 @@ if(empty($_SESSION['_iduser'])){
                                                         </li>
                                                         <?php if($row['status'] != '1'){ ?>
                                                         <li>
-                                                            <a href="pembelian_add.php?po=<?php echo $row['no_order']; ?>">
+                                                            <?php require_once __DIR__ . '/_include_po_do_guard.php'; $po_ada_do = po_daftar_do($koneksi, $row['no_order'], $kd_cabang); ?>
+                                                            <a href="<?php echo $po_ada_do ? 'do_list.php' : 'pembelian_add.php?po=' . urlencode($row['no_order']); ?>"<?php if($po_ada_do) { ?> title="Sudah ada DO: buat nota lewat Daftar DO"<?php } ?>>
                                                                 <i class="fa fa-shopping-cart text-success"></i> Proses Pembelian
                                                             </a>
                                                         </li>

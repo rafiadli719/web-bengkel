@@ -29,6 +29,16 @@
         $tipe_cabang=$tm_cari['tipe_cabang'];	
     // --------------------
     
+        // Nota dari DO hanya boleh disimpan di pembelian_add.php (halaman ini selalu menambah stok)
+        require_once __DIR__ . '/_include_po_do_guard.php';
+        if(do_konteks($koneksi,$_nama,$kd_cabang) !== '') {
+            echo '<script>window.location=' . json_encode('pembelian_add.php?do=' . urlencode(do_konteks($koneksi,$_nama,$kd_cabang))) . ';</script>';
+            exit;
+        }
+        if(isset($_POST['txtnopesanan']) && (isset($_POST['btnsimpan']) || isset($_POST['btncari_pesanan']))) {
+            pembelian_cek_po_sudah_do($koneksi, trim($_POST['txtnopesanan']), $kd_cabang);
+        }
+    
 		$tgl_skr=date('d');	
 		$bulan_skr=date('m');
 		$thn_skr=date('Y');

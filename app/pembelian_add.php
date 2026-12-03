@@ -52,9 +52,51 @@
         if(isset($_POST['txtsyarat'])) { $txtsyarat_form = mysqli_real_escape_string($koneksi, $_POST['txtsyarat']); }
         if($cbocarabyr_form!=='Tunai' && $cbocarabyr_form!=='Kredit') { $cbocarabyr_form = 'Tunai'; }
 
+        // Nota dari DO: stok sudah masuk saat penerimaan, jadi konteks DO tidak boleh hilang.
+        require_once __DIR__ . '/_include_po_do_guard.php';
+        if(isset($_GET['do']) && $_GET['do'] != '') {
+            $do_header = do_header_aktif($koneksi, $_GET['do'], $kd_cabang);
+            if(!$do_header) { pembelian_tolak('DO tidak ditemukan atau dibatalkan.', 'do_list.php'); }
+            $nopesanan = mysqli_real_escape_string($koneksi, $do_header['no_po']);
+            $cbo_supplier = $do_header['no_supplier'];
+            if($_SERVER['REQUEST_METHOD'] !== 'GET') {
+                if(do_konteks($koneksi,$_nama,$kd_cabang) !== $do_header['no_do']) {
+                    pembelian_tolak('Layar ini sudah tidak berlaku. Buka ulang nota dari DO.', 'do_list.php');
+                }
+                do_tandai_temp($koneksi, $do_header['no_do'], $_nama, $kd_cabang);
+            }
+            if($_SERVER['REQUEST_METHOD'] === 'GET') {
+                $cek_temp = mysqli_query($koneksi,"SELECT 1 FROM tblpembelian_detail WHERE user='".mysqli_real_escape_string($koneksi,$_nama)."' AND kd_cabang='$kd_cabang' AND status_trx='0' LIMIT 1");
+                if(do_konteks($koneksi,$_nama,$kd_cabang) !== $do_header['no_do'] || mysqli_num_rows($cek_temp) == 0) {
+                    $sisa = do_sisa_item($koneksi, $do_header['no_do'], $kd_cabang);
+                    if(!$sisa) { pembelian_tolak('Semua barang di DO ini sudah dibuatkan nota.', 'do_list.php'); }
+                    do_salin_ke_temp($koneksi, $do_header, $sisa, $_nama, $kd_cabang);
+                } else {
+                    do_tandai_temp($koneksi, $do_header['no_do'], $_nama, $kd_cabang);
+                }
+                do_konteks_set($do_header['no_do'], $kd_cabang);
+                // Cara bayar mengikuti termin PO
+                $qpt = mysqli_query($koneksi,"SELECT payment_term FROM tblorder_header WHERE no_order='$nopesanan' AND kd_cabang='$kd_cabang'");
+                $pt = ($qpt && ($rpt = mysqli_fetch_assoc($qpt))) ? (string)$rpt['payment_term'] : '';
+                if(strpos($pt, 'Kredit:') === 0) { $cbocarabyr_form = 'Kredit'; $txtsyarat_form = substr($pt, 7); }
+                // Isi total dari baris yang baru disalin
+                $rt = mysqli_fetch_assoc(mysqli_query($koneksi,"SELECT sum(total) as tot, sum(qty_order) as tot_qty_order, sum(quantity) as tot_qty_beli FROM tblpembelian_detail WHERE user='".mysqli_real_escape_string($koneksi,$_nama)."' AND kd_cabang='$kd_cabang' AND status_trx='0'"));
+                $tot = $rt['tot']; $total_qty_order = $rt['tot_qty_order']; $total_qty_beli = $rt['tot_qty_beli'];
+            }
+        } elseif(do_konteks($koneksi,$_nama,$kd_cabang) !== '') {
+            if($_SERVER['REQUEST_METHOD'] === 'GET') {
+                // Mulai nota lain: baris milik DO dibuang supaya tidak tersimpan tanpa nomor DO.
+                pembelian_kosongkan_temp($koneksi, $_nama, $kd_cabang);
+                do_konteks_hapus();
+            } else {
+                pembelian_tolak('Lanjutkan nota dari DO yang sedang dibuka.', 'pembelian_add.php?do='.urlencode(do_konteks($koneksi,$_nama,$kd_cabang)));
+            }
+        }
+
         // Handle auto-load from PO via GET parameter
-        if(isset($_GET['po']) && $_GET['po'] != '') {
+        if(isset($_GET['po']) && $_GET['po'] != '' && empty($_GET['do'])) {
             $nopesanan = mysqli_real_escape_string($koneksi, $_GET['po']);
+            pembelian_cek_po_sudah_do($koneksi, $_GET['po'], $kd_cabang);
 
             // Check if PO exists and is valid
             $data = mysqli_query($koneksi,"SELECT no_order, no_supplier, payment_term
@@ -139,7 +181,11 @@
             if(isset($_POST['txtsyarat'])) { $txtsyarat_form = mysqli_real_escape_string($koneksi, $_POST['txtsyarat']); }
 
             // == Cari Data Pesanan ==
+            if(do_konteks($koneksi,$_nama,$kd_cabang) !== '') {
+                pembelian_tolak('Barang nota ini sudah diambil dari DO.', 'pembelian_add.php?do='.urlencode(do_konteks($koneksi,$_nama,$kd_cabang)));
+            }
             if($nopesanan<>'') {
+                pembelian_cek_po_sudah_do($koneksi, $_POST['txtnopesanan'], $kd_cabang);
                 $data = mysqli_query($koneksi,"SELECT 
                                                 no_order 
                                                 FROM 
@@ -338,6 +384,12 @@
             if($txttotal_harga=='0') {
                 echo"<script>window.alert('Belum ada Item barang yang dipilih. Transaksi tidak dapat disimpan!');window.location=('pembelian_add.php');</script>";                            
             } else {
+            if(do_konteks($koneksi,$_nama,$kd_cabang) === '') {
+                if(!empty($_POST['no_do'])) {
+                    pembelian_tolak('Nota dari DO harus dibuka ulang lewat Daftar DO > Buat Invoice.', 'do_list.php');
+                }
+                pembelian_cek_po_sudah_do($koneksi, isset($_POST['txtnopesanan']) ? trim($_POST['txtnopesanan']) : '', $kd_cabang);
+            }
             // insert ke order header                
                 date_default_timezone_set('Asia/Jakarta');
                 $waktuaja_skr=date('h:i');
@@ -397,7 +449,13 @@
                 $txtnet= mysqli_real_escape_string($koneksi, $_POST['txtnet']);   
                 $txtdp= mysqli_real_escape_string($koneksi, $_POST['txtdp']);   
                 $txtkekurangan= mysqli_real_escape_string($koneksi, $_POST['txtkekurangan']);
-                $no_do = isset($_POST['no_do']) ? mysqli_real_escape_string($koneksi, $_POST['no_do']) : '';
+                // Nomor DO dan PO diambil dari server, bukan dari form
+                $no_do = mysqli_real_escape_string($koneksi, do_konteks($koneksi,$_nama,$kd_cabang));
+                if($no_do!='') {
+                    $do_header = do_header_aktif($koneksi, do_konteks($koneksi,$_nama,$kd_cabang), $kd_cabang);
+                    if(!$do_header) { pembelian_tolak('DO tidak ditemukan atau dibatalkan.', 'do_list.php'); }
+                    $nopesanan = mysqli_real_escape_string($koneksi, $do_header['no_po']);
+                }
 
                 $syarat_hari = (int)toNumber($txtsyarat);
                 if($cbocarabyr=='Kredit' && $syarat_hari<=0) {
@@ -486,7 +544,7 @@
                         }
                     }
                     if(!empty($violations)){
-                        echo "<script>window.alert('Qty Invoice melebihi Qty Terima DO untuk item: "+"".implode(', ', $violations).""+"'); window.history.back();</script>";
+                        echo '<script>window.alert(' . json_encode('Qty Invoice melebihi Qty Terima DO untuk item: ' . implode(', ', $violations), JSON_HEX_TAG) . '); window.history.back();</script>';
                         exit;
                     }
                 }
@@ -579,6 +637,7 @@
                     }
                 }
                                 
+                do_konteks_hapus();
                 echo"<script>window.location=('pembelian_cetak.php?nopesanan=$LastID');</script>";
 //                }
                 }
