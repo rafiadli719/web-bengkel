@@ -43,10 +43,25 @@ if ($jumlah_dp <= 0) {
     exit;
 }
 
-// Minimal 50% dari total berjalan (Keputusan bisnis F2-A: DP minimal 50%)
-$total_berjalan = (float) $srv['total'];
-if ($total_berjalan > 0 && $jumlah_dp < ($total_berjalan * 0.5)) {
+// F2-A: DP minimal 50% dan maksimal sebesar total item. tblservice.total baru terisi saat bayar,
+// jadi total berjalan dihitung dari item jasa dan barang. Layar jemput dan garansi menyimpan item
+// tanpa kd_cabang, sehingga baris kosong ikut dihitung.
+$cb_dp = mysqli_real_escape_string($koneksi, $kd_cabang);
+$rt = mysqli_query($koneksi, "SELECT
+        (SELECT COALESCE(SUM(total),0) FROM tblservis_jasa WHERE no_service='$ns' AND (kd_cabang='$cb_dp' OR kd_cabang='')) +
+        (SELECT COALESCE(SUM(total),0) FROM tblservis_barang WHERE no_service='$ns' AND (kd_cabang='$cb_dp' OR kd_cabang='')) AS total");
+$total_berjalan = $rt ? (float) mysqli_fetch_assoc($rt)['total'] : 0;
+if ($total_berjalan <= 0) {
+    echo json_encode(['success' => false, 'message' => 'Isi jasa atau barang dulu sebelum mencatat DP']);
+    exit;
+}
+$total_dp = getDpPendingTotal($koneksi, $no_service, $kd_cabang) + $jumlah_dp;
+if ($total_dp < $total_berjalan * 0.5) {
     echo json_encode(['success' => false, 'message' => 'DP minimal 50% dari total (Rp ' . number_format($total_berjalan * 0.5, 0, ',', '.') . ')']);
+    exit;
+}
+if ($total_dp > $total_berjalan) {
+    echo json_encode(['success' => false, 'message' => 'DP melebihi total servis (Rp ' . number_format($total_berjalan, 0, ',', '.') . ')']);
     exit;
 }
 

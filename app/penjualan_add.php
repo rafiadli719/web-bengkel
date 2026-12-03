@@ -313,6 +313,16 @@
                 }
                 $txtdp = (float)$txtdp;
                 $txtkekurangan = max(0, $txtnet - $txtdp);
+                // Jatuh tempo kredit: pakai tanggal yang diisi, selain itu tanggal jual + syarat (hari).
+                $jt_isi = trim($txtjt);
+                if (preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $jt_isi, $mj)) { $jt_isi = $mj[3] . '-' . $mj[2] . '-' . $mj[1]; }
+                if ($cbocarabyr !== 'Kredit') {
+                    $txtjt = '';
+                } elseif (preg_match('#^\d{4}-\d{2}-\d{2}$#', $jt_isi)) {
+                    $txtjt = $jt_isi;
+                } else {
+                    $txtjt = date('Y-m-d', strtotime($txttglpesan . ' +' . max(0, (int)$txtsyarat) . ' days'));
+                }
                 $header_ok = mysqli_query($koneksi,"INSERT INTO tblpenjualan_header
 (notransaksi, status, carabayar, tanggal,
 no_order, tanggal_order, no_sales, no_pelanggan,

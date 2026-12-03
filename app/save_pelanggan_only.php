@@ -34,10 +34,10 @@ try {
     $nopol = strtoupper(mysqli_real_escape_string($koneksi, $_POST['txtnopol']));
     $bulan_pajak = mysqli_real_escape_string($koneksi, $_POST['cbobulanpajak']);
     $tahun_pajak = mysqli_real_escape_string($koneksi, $_POST['txtthnpajak']);
-    $merek_id = mysqli_real_escape_string($koneksi, $_POST['cbomerek']);
-    $tipe_id = mysqli_real_escape_string($koneksi, $_POST['cbotipe']);
-    $jenis_id = mysqli_real_escape_string($koneksi, $_POST['cbojenis']);
-    $warna_id = mysqli_real_escape_string($koneksi, $_POST['cbowarna']);
+    $merek_id = (int) ($_POST['cbomerek'] ?? 0);
+    $tipe_id = (int) ($_POST['cbotipe'] ?? 0);
+    $jenis_id = (int) ($_POST['cbojenis'] ?? 0);
+    $warna_id = (int) ($_POST['cbowarna'] ?? 0);
     
     // Convert date format from dd/mm/yyyy to yyyy-mm-dd
     $tgl_lahir_parts = explode('/', $tgl_lahir);
@@ -129,6 +129,7 @@ try {
         $stmt = mysqli_prepare($koneksi, $update_sql);
         mysqli_stmt_bind_param($stmt, $types, ...$params);
         $success = mysqli_stmt_execute($stmt);
+        $error_simpan = mysqli_stmt_error($stmt);
         mysqli_stmt_close($stmt);
         
     } else {
@@ -150,11 +151,12 @@ try {
                               $tipe_id, $jenis_id, $warna_id, $gender, $valid_tgl_lahir, 
                               $info_sumber, $google_maps, $foto_rumah);
         $success = mysqli_stmt_execute($stmt);
+        $error_simpan = mysqli_stmt_error($stmt);
         mysqli_stmt_close($stmt);
     }
     
     if (!$success) {
-        throw new Exception("Gagal menyimpan data pelanggan: " . mysqli_error($koneksi));
+        throw new Exception("Gagal menyimpan data pelanggan: " . ($error_simpan ?? mysqli_error($koneksi)));
     }
     
     // Check if vehicle exists

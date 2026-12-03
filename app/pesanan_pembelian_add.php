@@ -44,6 +44,15 @@
         // Ambil PR dari GET terlebih dahulu, fallback ke POST agar persist saat submit form
         $no_pr = isset($_GET['pr']) ? mysqli_real_escape_string($koneksi, $_GET['pr']) : (isset($_POST['no_pr']) ? mysqli_real_escape_string($koneksi, $_POST['no_pr']) : "");
         $force = isset($_GET['force']) ? mysqli_real_escape_string($koneksi, $_GET['force']) : '';
+        // PO hanya boleh dari PR milik cabang ini yang sudah disetujui.
+        if($no_pr !== ""){
+            $cek_pr = mysqli_query($koneksi, "SELECT status_pr FROM tblpurchase_request_header WHERE no_pr='$no_pr' AND kd_cabang='$kd_cabang'");
+            $st_pr = $cek_pr ? mysqli_fetch_assoc($cek_pr) : null;
+            if(!$st_pr || $st_pr['status_pr'] !== 'approved'){
+                echo "<script>window.alert('PR belum disetujui, jadi belum bisa dibuatkan PO.');window.location=('pr_add.php');</script>";
+                exit;
+            }
+        }
         $tot="0";
 
         // Prefill item dari PR jika parameter ?pr=... ada.

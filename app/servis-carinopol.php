@@ -51,12 +51,12 @@
 
         $sql_query="SELECT
                     k.nopolisi as nopolisi,
-                    COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
+                    COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
                     k.tipe,
                     k.jenis,
                     k.warna,
                     COALESCE(pm.merek, 'Unknown') as merek,
-                    COALESCE(p_map.telephone, p_plate.telephone, 'N/A') as telephone,
+                    COALESCE(p_map.telephone, p_own.telephone, p_plate.telephone, 'N/A') as telephone,
                     COALESCE(sp_map.status_member, sp_plate.status_member, 'Bronze') as kategori_member,
                     COALESCE(sp_map.lama_tidak_datang, sp_plate.lama_tidak_datang, 0) as lama_tidak_datang,
                     COALESCE(sp_map.estimasi_datang_berikutnya, sp_plate.estimasi_datang_berikutnya) as estimasi_datang_berikutnya,
@@ -65,10 +65,11 @@
                     LEFT JOIN {$serviceCustomerMapSql} map ON map.no_polisi = k.nopolisi
                     LEFT JOIN tblpelanggan p_map ON p_map.nopelanggan = map.no_pelanggan_map
                     LEFT JOIN tblpelanggan p_plate ON p_plate.nopelanggan = k.nopolisi
+                    LEFT JOIN tblpelanggan p_own ON p_own.nopelanggan = k.pemilik
                     LEFT JOIN tbpabrik_motor pm ON k.kode_merek = pm.id
                     LEFT JOIN statistik_pelanggan sp_map ON p_map.nopelanggan = sp_map.no_pelanggan
                     LEFT JOIN statistik_pelanggan sp_plate ON p_plate.nopelanggan = sp_plate.no_pelanggan
-                    ORDER BY COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC
+                    ORDER BY COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC
                     LIMIT 50";
 
         $hasil="Data Pelanggan & Kendaraan (50 data terbaru)";
@@ -85,12 +86,12 @@
             if(!empty(trim($txtsearch))) {
                 $sql_query="SELECT
                             k.nopolisi as nopolisi,
-                            COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
+                            COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
                             k.tipe,
                             k.jenis,
                             k.warna,
                             COALESCE(pm.merek, 'Unknown') as merek,
-                            COALESCE(p_map.telephone, p_plate.telephone, 'N/A') as telephone,
+                            COALESCE(p_map.telephone, p_own.telephone, p_plate.telephone, 'N/A') as telephone,
                             COALESCE(sp_map.status_member, sp_plate.status_member, 'Bronze') as kategori_member,
                     COALESCE(sp_map.lama_tidak_datang, sp_plate.lama_tidak_datang, 0) as lama_tidak_datang,
                     COALESCE(sp_map.estimasi_datang_berikutnya, sp_plate.estimasi_datang_berikutnya) as estimasi_datang_berikutnya,
@@ -99,14 +100,15 @@
                             LEFT JOIN {$serviceCustomerMapSql} map ON map.no_polisi = k.nopolisi
                             LEFT JOIN tblpelanggan p_map ON p_map.nopelanggan = map.no_pelanggan_map
                             LEFT JOIN tblpelanggan p_plate ON p_plate.nopelanggan = k.nopolisi
+                            LEFT JOIN tblpelanggan p_own ON p_own.nopelanggan = k.pemilik
                             LEFT JOIN tbpabrik_motor pm ON k.kode_merek = pm.id
                             LEFT JOIN statistik_pelanggan sp_map ON p_map.nopelanggan = sp_map.no_pelanggan
                             LEFT JOIN statistik_pelanggan sp_plate ON p_plate.nopelanggan = sp_plate.no_pelanggan
                             WHERE
                             (k.nopolisi like '%".$txtsearch."%') OR
-                            (COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) like '%".$txtsearch."%') OR
-                            (COALESCE(p_map.telephone, p_plate.telephone, '') like '%".$txtsearch."%')
-                            ORDER BY COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC";
+                            (COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) like '%".$txtsearch."%') OR
+                            (COALESCE(p_map.telephone, p_own.telephone, p_plate.telephone, '') like '%".$txtsearch."%')
+                            ORDER BY COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC";
 
                 $cari_kd=mysqli_query($koneksi,"SELECT
                                                 count(*) as tot
@@ -114,10 +116,11 @@
                                                 LEFT JOIN {$serviceCustomerMapSql} map ON map.no_polisi = k.nopolisi
                                                 LEFT JOIN tblpelanggan p_map ON p_map.nopelanggan = map.no_pelanggan_map
                                                 LEFT JOIN tblpelanggan p_plate ON p_plate.nopelanggan = k.nopolisi
+                                                LEFT JOIN tblpelanggan p_own ON p_own.nopelanggan = k.pemilik
                                                 WHERE
                                                 (k.nopolisi like '%".$txtsearch."%') OR
-                                                (COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) like '%".$txtsearch."%') OR
-                                                (COALESCE(p_map.telephone, p_plate.telephone, '') like '%".$txtsearch."%')");
+                                                (COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) like '%".$txtsearch."%') OR
+                                                (COALESCE(p_map.telephone, p_own.telephone, p_plate.telephone, '') like '%".$txtsearch."%')");
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $tot=$tm_cari['tot'];
 
@@ -130,12 +133,12 @@
                 // Jika search kosong, kembali ke default
                 $sql_query="SELECT
                             k.nopolisi as nopolisi,
-                            COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
+                            COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) as pemilik,
                             k.tipe,
                             k.jenis,
                             k.warna,
                             COALESCE(pm.merek, 'Unknown') as merek,
-                            COALESCE(p_map.telephone, p_plate.telephone, 'N/A') as telephone,
+                            COALESCE(p_map.telephone, p_own.telephone, p_plate.telephone, 'N/A') as telephone,
                             COALESCE(sp_map.status_member, sp_plate.status_member, 'Bronze') as kategori_member,
                     COALESCE(sp_map.lama_tidak_datang, sp_plate.lama_tidak_datang, 0) as lama_tidak_datang,
                     COALESCE(sp_map.estimasi_datang_berikutnya, sp_plate.estimasi_datang_berikutnya) as estimasi_datang_berikutnya,
@@ -144,10 +147,11 @@
                             LEFT JOIN {$serviceCustomerMapSql} map ON map.no_polisi = k.nopolisi
                             LEFT JOIN tblpelanggan p_map ON p_map.nopelanggan = map.no_pelanggan_map
                             LEFT JOIN tblpelanggan p_plate ON p_plate.nopelanggan = k.nopolisi
+                            LEFT JOIN tblpelanggan p_own ON p_own.nopelanggan = k.pemilik
                             LEFT JOIN tbpabrik_motor pm ON k.kode_merek = pm.id
                             LEFT JOIN statistik_pelanggan sp_map ON p_map.nopelanggan = sp_map.no_pelanggan
                             LEFT JOIN statistik_pelanggan sp_plate ON p_plate.nopelanggan = sp_plate.no_pelanggan
-                            ORDER BY COALESCE(p_map.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC
+                            ORDER BY COALESCE(p_map.namapelanggan, p_own.namapelanggan, p_plate.namapelanggan, k.pemilik) ASC
                             LIMIT 50";
                 $hasil="Mohon masukkan kata kunci pencarian. Total data keseluruhan: ".$total_data;
             }
