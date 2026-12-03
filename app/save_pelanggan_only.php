@@ -34,10 +34,10 @@ try {
     $nopol = strtoupper(mysqli_real_escape_string($koneksi, $_POST['txtnopol']));
     $bulan_pajak = mysqli_real_escape_string($koneksi, $_POST['cbobulanpajak']);
     $tahun_pajak = mysqli_real_escape_string($koneksi, $_POST['txtthnpajak']);
-    $merek_id = (int) ($_POST['cbomerek'] ?? 0);
-    $tipe_id = (int) ($_POST['cbotipe'] ?? 0);
-    $jenis_id = (int) ($_POST['cbojenis'] ?? 0);
-    $warna_id = (int) ($_POST['cbowarna'] ?? 0);
+    $merek_id = (int) ($_POST['cbomerek'] ?? 0) ?: null; // NULL: tblpelanggan punya foreign key
+    $tipe_id = (int) ($_POST['cbotipe'] ?? 0) ?: null; // NULL: tblpelanggan punya foreign key
+    $jenis_id = (int) ($_POST['cbojenis'] ?? 0) ?: null; // NULL: tblpelanggan punya foreign key
+    $warna_id = (int) ($_POST['cbowarna'] ?? 0) ?: null; // NULL: tblpelanggan punya foreign key
     
     // Convert date format from dd/mm/yyyy to yyyy-mm-dd
     $tgl_lahir_parts = explode('/', $tgl_lahir);
@@ -159,6 +159,9 @@ try {
         throw new Exception("Gagal menyimpan data pelanggan: " . ($error_simpan ?? mysqli_error($koneksi)));
     }
     
+    // tblkendaraan NOT NULL tanpa foreign key: pilihan kosong disimpan 0.
+    $merek_id = (int) $merek_id; $tipe_id = (int) $tipe_id; $jenis_id = (int) $jenis_id; $warna_id = (int) $warna_id;
+
     // Check if vehicle exists
     $check_vehicle = mysqli_prepare($koneksi, "SELECT nopolisi FROM tblkendaraan WHERE nopolisi = ?");
     mysqli_stmt_bind_param($check_vehicle, "s", $nopol);
