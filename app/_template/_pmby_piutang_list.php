@@ -57,6 +57,8 @@
 </div>
 
 <script>
+// jQuery dimuat di bawah include ini, jadi tunggu dokumen selesai.
+document.addEventListener('DOMContentLoaded', function() {
 jQuery(function($) {
     // Auto-calculate total pembayaran
     function updateTotal() {
@@ -112,6 +114,8 @@ jQuery(function($) {
     
     // Validate before submit
     $('form').on('submit', function(e) {
+        var pengirim = e.originalEvent && e.originalEvent.submitter;
+        if (!pengirim || pengirim.id !== 'btnsimpan') return true;
         const checked = $('.invoice-checkbox:checked').length;
         if(checked === 0) {
             e.preventDefault();
@@ -120,5 +124,6 @@ jQuery(function($) {
         }
         return true;
     });
+});
 });
 </script>

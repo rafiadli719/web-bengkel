@@ -8,7 +8,7 @@ if (empty($_SESSION['_iduser'])) {
     exit;
 }
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 $no_dp = $_POST['no_dp'] ?? '';
 if (empty($no_dp)) {
@@ -17,7 +17,8 @@ if (empty($no_dp)) {
 }
 
 $nd = mysqli_real_escape_string($koneksi, $no_dp);
-$upd = mysqli_query($koneksi, "UPDATE tb_dp_servis SET status='batal' WHERE no_dp='$nd' AND status='pending'");
+$cb = mysqli_real_escape_string($koneksi, $_SESSION['_cabang'] ?? '');
+$upd = mysqli_query($koneksi, "UPDATE tb_dp_servis SET status='batal' WHERE no_dp='$nd' AND kd_cabang='$cb' AND status='pending'");
 
 if ($upd && mysqli_affected_rows($koneksi) > 0) {
     echo json_encode(['success' => true, 'message' => 'DP dibatalkan, dikembalikan penuh ke customer']);

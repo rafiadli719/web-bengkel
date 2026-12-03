@@ -8,7 +8,7 @@ if (empty($_SESSION['_iduser'])) {
     exit;
 }
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 include "../helper-functions.php";
 
 $no_service = $_POST['no_service'] ?? '';
@@ -23,7 +23,7 @@ if (empty($no_service)) {
 }
 
 $ns = mysqli_real_escape_string($koneksi, $no_service);
-$rs = mysqli_query($koneksi, "SELECT boleh_dp, status_servis, COALESCE(total,0) AS total FROM tblservice WHERE no_service='$ns' LIMIT 1");
+$rs = mysqli_query($koneksi, "SELECT boleh_dp, status_servis, COALESCE(total,0) AS total FROM tblservice WHERE no_service='$ns' AND kd_cabang='" . mysqli_real_escape_string($koneksi, $kd_cabang) . "' LIMIT 1");
 if (!$rs || mysqli_num_rows($rs) === 0) {
     echo json_encode(['success' => false, 'message' => 'Service tidak ditemukan']);
     exit;

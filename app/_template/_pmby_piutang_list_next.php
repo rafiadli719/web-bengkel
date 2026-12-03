@@ -19,7 +19,7 @@
         <?php 
 													$sql = mysqli_query($koneksi,"SELECT * FROM tblpiutang_detail 
                                                                                 WHERE 
-                                                                                no_transaksi='$nobyr'");
+                                                                                no_transaksi='$nobyr' AND kd_cabang='{$_SESSION['_cabang']}'");
 													while ($tampil = mysqli_fetch_array($sql)) {
                                                         $no_pembelian=$tampil['no_penjualan'];
                                                         $sudah_bayar=$tampil['jumlah_bayar'];
@@ -27,7 +27,7 @@
                                                         $cari_kd=mysqli_query($koneksi,"SELECT 
                                                                                         DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx, total_akhir, pembayaran 
                                                                                         FROM tblpenjualan_header 
-                                                                                        WHERE notransaksi='$no_pembelian'");			
+                                                                                        WHERE notransaksi='$no_pembelian' AND kd_cabang='{$_SESSION['_cabang']}'");			
                                                         $tm_cari=mysqli_fetch_array($cari_kd);
                                                         $tanggal=$tm_cari['tanggal_trx'];
                                                         $total_akhir=$tm_cari['total_akhir'];

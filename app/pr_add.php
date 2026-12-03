@@ -372,8 +372,64 @@ if(isset($_POST['btnsubmit']) && $no_pr!=''){
     } elseif($cd<=0){
         $message = 'PR belum memiliki item, tidak bisa disubmit.';
     } else {
-        mysqli_query($koneksi, "UPDATE tblpurchase_request_header SET status_pr='submitted' WHERE no_pr='{$no_pr}'");
+        mysqli_query($koneksi, "UPDATE tblpurchase_request_header h SET status_pr='submitted',
+            total_qty=(SELECT COALESCE(SUM(quantity),0) FROM tblpurchase_request_detail d WHERE d.no_pr=h.no_pr),
+            total_estimasi=(SELECT COALESCE(SUM(total_estimasi),0) FROM tblpurchase_request_detail d WHERE d.no_pr=h.no_pr)
+            WHERE no_pr='".mysqli_real_escape_string($koneksi,$no_pr)."'");
         $message = 'PR dikirim untuk persetujuan';
+    }
+}
+
+// Setujui / tolak PR. Tingkat mengikuti tb_master_approval_pembelian seperti PO;
+// ADM selalu boleh, nominal di bawah semua tingkat hanya MNG atau ADM.
+function pr_info_approval($koneksi, $no_pr, $kd_cabang, $id_user){
+    $np = mysqli_real_escape_string($koneksi, $no_pr);
+    $cb = mysqli_real_escape_string($koneksi, $kd_cabang);
+    $q = mysqli_query($koneksi, "SELECT h.status_pr, COALESCE(SUM(d.total_estimasi),0) AS total, COALESCE(SUM(d.quantity),0) AS qty
+        FROM tblpurchase_request_header h LEFT JOIN tblpurchase_request_detail d ON d.no_pr=h.no_pr
+        WHERE h.no_pr='$np' AND h.kd_cabang='$cb' GROUP BY h.no_pr, h.status_pr");
+    $h = $q ? mysqli_fetch_assoc($q) : null;
+    if(!$h) return null;
+    $total = (float)$h['total'];
+    $qt = mysqli_query($koneksi, "SELECT level_approval, kode_posisi FROM tb_master_approval_pembelian
+        WHERE aktif=1 AND batas_bawah<=$total AND (batas_atas IS NULL OR batas_atas>=$total) ORDER BY urutan DESC LIMIT 1");
+    $tier = $qt ? mysqli_fetch_assoc($qt) : null;
+    $qu = mysqli_query($koneksi, "SELECT kode_posisi FROM tbuser WHERE id='".mysqli_real_escape_string($koneksi,$id_user)."'");
+    $u = $qu ? mysqli_fetch_assoc($qu) : null;
+    $posisi = $u ? $u['kode_posisi'] : '';
+    $boleh = $posisi === 'ADM' || $posisi === ($tier ? $tier['kode_posisi'] : 'MNG');
+    return array('status'=>$h['status_pr'], 'total'=>$total, 'qty'=>(float)$h['qty'],
+                 'level'=>$tier ? (int)$tier['level_approval'] : 1, 'boleh'=>$boleh);
+}
+
+if((isset($_POST['btnapprove']) || isset($_POST['btnreject'])) && $no_pr!=''){
+    $info = pr_info_approval($koneksi, $no_pr, $kd_cabang, $id_user);
+    $catatan = trim($_POST['catatan_approval'] ?? '');
+    if(!$info || $info['status']!=='submitted'){
+        $message = 'PR tidak dalam status menunggu persetujuan.';
+    } elseif(!$info['boleh']){
+        $message = 'Posisi Anda tidak berhak menyetujui PR senilai Rp'.number_format($info['total'],0,',','.').'.';
+    } elseif(isset($_POST['btnreject']) && $catatan===''){
+        $message = 'Isi catatan untuk menolak PR.';
+    } else {
+        $setuju = isset($_POST['btnapprove']);
+        $np = mysqli_real_escape_string($koneksi, $no_pr);
+        $cb = mysqli_real_escape_string($koneksi, $kd_cabang);
+        $oleh = mysqli_real_escape_string($koneksi, $_nama);
+        $cat = mysqli_real_escape_string($koneksi, $catatan);
+        $set = $setuju
+            ? "status_pr='approved', approved_by='$oleh', approved_date=NOW(), rejected_by=NULL, rejected_date=NULL, reject_reason=NULL"
+            : "status_pr='rejected', rejected_by='$oleh', rejected_date=NOW(), reject_reason='$cat'";
+        mysqli_query($koneksi, "UPDATE tblpurchase_request_header SET $set, total_qty=".$info['qty'].", total_estimasi=".$info['total']."
+            WHERE no_pr='$np' AND kd_cabang='$cb' AND status_pr='submitted'");
+        if(mysqli_affected_rows($koneksi)===1){
+            if($setuju) mysqli_query($koneksi, "UPDATE tblpurchase_request_detail SET qty_approved=quantity WHERE no_pr='$np'");
+            mysqli_query($koneksi, "INSERT INTO tblpr_approval_log (no_pr, level_approval, approver, action, notes)
+                VALUES ('$np', ".$info['level'].", '$oleh', '".($setuju?'approved':'rejected')."', '$cat')");
+            $message = $setuju ? 'PR disetujui' : 'PR ditolak';
+        } else {
+            $message = 'Gagal menyimpan persetujuan PR.';
+        }
     }
 }
 
@@ -678,6 +734,15 @@ if($no_pr!=''){
                                                 </div>
                                             </div>
                                         </form>
+                                        <?php $info_ap = (isset($header['status_pr']) && $header['status_pr']=='submitted') ? pr_info_approval($koneksi, $no_pr, $kd_cabang, $id_user) : null; ?>
+                                        <?php if($info_ap && $info_ap['boleh']){ ?>
+                                        <hr />
+                                        <form method="post" action="pr_add.php?no_pr=<?php echo urlencode($no_pr); ?>" class="form-inline">
+                                            <input type="text" name="catatan_approval" class="form-control" placeholder="Catatan (wajib bila ditolak)" />
+                                            <button type="submit" name="btnapprove" class="btn btn-success" onclick="return confirm('Setujui PR ini?')"><i class="fa fa-check"></i> Setujui PR</button>
+                                            <button type="submit" name="btnreject" class="btn btn-danger" onclick="return confirm('Tolak PR ini?')"><i class="fa fa-times"></i> Tolak PR</button>
+                                        </form>
+                                        <?php } ?>
                                         <?php if(isset($header['status_pr']) && $header['status_pr']=='draft'){ ?>
                                         <hr />
                                         <h5>Tambah Item</h5>

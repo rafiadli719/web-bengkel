@@ -2656,9 +2656,9 @@
     $dp_pending_total = 0;
     if (!empty($no_service)) {
         $ns_dp = mysqli_real_escape_string($koneksi, $no_service);
-        $r_bdp = mysqli_query($koneksi, "SELECT boleh_dp FROM tblservice WHERE no_service='$ns_dp'");
+        $r_bdp = mysqli_query($koneksi, "SELECT boleh_dp FROM tblservice WHERE no_service='$ns_dp' AND kd_cabang='" . mysqli_real_escape_string($koneksi, $_SESSION['_cabang']) . "'");
         if ($r_bdp && ($row_bdp = mysqli_fetch_assoc($r_bdp))) { $boleh_dp = (int)$row_bdp['boleh_dp']; }
-        $r_dp = mysqli_query($koneksi, "SELECT no_dp, jumlah_dp FROM tb_dp_servis WHERE no_service='$ns_dp' AND status='pending' ORDER BY id DESC");
+        $r_dp = mysqli_query($koneksi, "SELECT no_dp, jumlah_dp FROM tb_dp_servis WHERE no_service='$ns_dp' AND kd_cabang='" . mysqli_real_escape_string($koneksi, $_SESSION['_cabang']) . "' AND status='pending' ORDER BY id DESC");
         if ($r_dp) {
             while ($row_dp = mysqli_fetch_assoc($r_dp)) {
                 $dp_pending_list[] = $row_dp;

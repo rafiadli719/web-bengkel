@@ -47,7 +47,7 @@
     // Tampilkan Faktur Penjualan ==========
         $sql_cari="SELECT *, DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx FROM tblpenjualan_header 
                 WHERE 
-                no_pelanggan='$nopelanggan' and 
+                kd_cabang='{$_SESSION['_cabang']}' and no_pelanggan='$nopelanggan' and 
                 carabayar='Kredit'";
 
 		if(isset($_POST['btncari_pelanggan'])) {
@@ -55,7 +55,7 @@
             $nopelanggan= mysqli_real_escape_string($koneksi, $_POST['txtkey']);
             $sql_cari="SELECT *, DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx FROM tblpenjualan_header 
                     WHERE 
-                    no_pelanggan='$nopelanggan' and 
+                    kd_cabang='{$_SESSION['_cabang']}' and no_pelanggan='$nopelanggan' and 
                     carabayar='Kredit'";          
 
             $cari_kd=mysqli_query($koneksi,"SELECT count(nopelanggan) as tot 
@@ -87,13 +87,19 @@
             $nopelanggan=mysqli_real_escape_string($koneksi, $_POST['txtkey']);
             //$nmpelanggan=mysqli_real_escape_string($koneksi, $_POST['txtnmpelanggan']);
 
+            // Draf bernomor sama yang tidak pernah disimpan tidak boleh ikut terbayar.
+            mysqli_query($koneksi,"DELETE FROM tblpiutang_detail WHERE no_transaksi='$LastID' AND kd_cabang='{$_SESSION['_cabang']}' AND NOT EXISTS (SELECT 1 FROM tblpiutang_header h WHERE h.no_transaksi='$LastID' AND h.kd_cabang='{$_SESSION['_cabang']}')");
             $jumlah=count($_POST["hapus"]);
             for($i=0; $i<$jumlah; $i++){
                 $nip=mysqli_real_escape_string($koneksi, $_POST["hapus"][$i]);
-                mysqli_query($koneksi,"INSERT INTO tblpiutang_detail 
-                                        (no_transaksi, no_penjualan) 
-                                        VALUES 
-                                        ('$LastID','$nip')");
+                $qtag = mysqli_query($koneksi,"SELECT jumlah_bayar FROM tblpenjualan_header WHERE notransaksi='$nip' AND kd_cabang='{$_SESSION['_cabang']}'");
+                $rtag = $qtag ? mysqli_fetch_array($qtag) : null;
+                $tag = $rtag ? (float)$rtag['jumlah_bayar'] : 0;
+                $nobaris = $i + 1;
+                mysqli_query($koneksi,"INSERT INTO tblpiutang_detail
+                                        (no_transaksi, kd_cabang, nobaris, no_penjualan, keterangan, jumlah_piutang, jumlah_bayar, status)
+                                        VALUES
+                                        ('$LastID','{$_SESSION['_cabang']}','$nobaris','$nip','','0','$tag','0')");
             }
             echo"<script>window.location=('pmby_piutang_add_next.php?nobyr=$LastID&stgl=$tgl_pilih&ssup=$nopelanggan');</script>";                    
         }

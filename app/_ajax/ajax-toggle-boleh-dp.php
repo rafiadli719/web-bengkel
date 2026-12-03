@@ -10,7 +10,7 @@ if (empty($_SESSION['_iduser'])) {
 
 $kd_cabang = $_SESSION['_cabang'];
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 $no_service = $_POST['no_service'] ?? '';
 $boleh_dp = !empty($_POST['boleh_dp']) ? 1 : 0;

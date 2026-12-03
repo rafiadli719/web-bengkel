@@ -92,8 +92,8 @@ if (!empty($kode_pelanggan) && function_exists('getMemberCategoryInfo')) {
 // ---- Keluhan aktif ----
 $_kel_list = [];
 if (!empty($no_service)) {
-    $q = mysqli_query($koneksi, "SELECT keluhan, status_pengerjaan FROM tbservis_keluhan_status
-                                  WHERE no_service='" . mysqli_real_escape_string($koneksi,$no_service) . "'
+    $q = mysqli_query($koneksi, "SELECT id, keluhan, status_pengerjaan, keterangan_tidak_selesai FROM tbservis_keluhan_status
+                                  WHERE no_service='" . mysqli_real_escape_string($koneksi,$no_service) . "' AND (kd_cabang='" . mysqli_real_escape_string($koneksi,$_SESSION['_cabang']) . "' OR kd_cabang IS NULL OR kd_cabang='')
                                   ORDER BY id ASC");
     if ($q) { while ($r = mysqli_fetch_assoc($q)) $_kel_list[] = $r; }
 }
@@ -239,6 +239,11 @@ if (!empty($no_service)) {
             <span class="ks-keluhan-no"><?= $i+1 ?></span>
             <span class="ks-keluhan-teks"><?= htmlspecialchars($kl['keluhan']) ?></span>
             <span class="ks-keluhan-badge <?= $kl_cls ?>"><?= ucfirst(str_replace('_',' ',$kl_st)) ?></span>
+            <button type="button" class="btn btn-minier btn-info" title="Ubah status keluhan"
+                    data-id="<?= (int)$kl['id'] ?>" data-keluhan="<?= htmlspecialchars($kl['keluhan'], ENT_QUOTES) ?>"
+                    data-status="<?= htmlspecialchars($kl_cls, ENT_QUOTES) ?>"
+                    data-keterangan="<?= htmlspecialchars((string)($kl['keterangan_tidak_selesai'] ?? ''), ENT_QUOTES) ?>"
+                    onclick="ubahStatusKeluhanPanel(this)"><i class="fa fa-check"></i> Ubah status</button>
         </div>
         <?php endforeach; ?>
     </div>

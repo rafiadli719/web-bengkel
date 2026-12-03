@@ -39,7 +39,7 @@ $query = "UPDATE tbservis_keluhan_status
           SET status_pengerjaan = '$status', 
               keterangan_tidak_selesai = '$keterangan',
               updated_at = NOW() 
-          WHERE id = '$id'";
+          WHERE id = '$id' AND (kd_cabang = '" . mysqli_real_escape_string($koneksi, $_SESSION['_cabang'] ?? '') . "' OR kd_cabang IS NULL OR kd_cabang = '')";
 
 if(mysqli_query($koneksi, $query)) {
     echo json_encode(['success' => true, 'message' => 'Status updated successfully']);

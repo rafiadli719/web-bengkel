@@ -44,6 +44,15 @@
 </div>
 
 <script>
+function ubahStatusKeluhanPanel(tombol) {
+    var $ = jQuery, d = tombol.dataset;
+    $('#keluhan_id').val(d.id);
+    $('#keluhan_text').val(d.keluhan);
+    $('#keterangan_keluhan').val(d.keterangan);
+    $('#status_keluhan').val(d.status).trigger('change');
+    $('#modalUpdateStatusKeluhan').modal('show');
+}
+
 (function waitForJQ(){
     if (typeof window.jQuery === 'function') {
         window.jQuery(initModalUpdateStatus);
@@ -55,6 +64,10 @@
 function initModalUpdateStatus() {
     var $ = jQuery;
     
+    $('#status_keluhan').on('change', function() {
+        $('#keterangan_keluhan_group').toggle(this.value === 'tidak_selesai');
+    });
+
     // Save handler
     $('#btnSimpanStatusKeluhan').click(function() {
         var btn = $(this);

@@ -47,7 +47,7 @@
         $sql_cari="SELECT *, DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx 
         FROM tblpembelian_header 
                 WHERE 
-                no_supplier='$no_supplier' and 
+                kd_cabang='{$_SESSION['_cabang']}' and no_supplier='$no_supplier' and 
                 carabayar='Kredit'";
                 
         if(isset($_POST['btncari_pesanan'])) {
@@ -64,7 +64,7 @@
             $sql_cari="SELECT *, DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx 
             FROM tblpembelian_header 
                     WHERE 
-                    no_supplier='$no_supplier' and 
+                    kd_cabang='{$_SESSION['_cabang']}' and no_supplier='$no_supplier' and 
                     carabayar='Kredit' AND 
                     status_lunas='0' AND
                     jumlah_bayar>0".$jt_cond." 
@@ -74,6 +74,8 @@
             $tgl_pilih= mysqli_real_escape_string($koneksi, $_POST['id-date-picker-1']);
             $no_supplier= mysqli_real_escape_string($koneksi, $_POST['cbosupplier']);
 
+            // Draf bernomor sama yang tidak pernah disimpan tidak boleh ikut terbayar.
+            mysqli_query($koneksi,"DELETE FROM tblhutang_detail WHERE no_transaksi='$LastID' AND kd_cabang='{$_SESSION['_cabang']}' AND NOT EXISTS (SELECT 1 FROM tblhutang_header h WHERE h.no_transaksi='$LastID' AND h.kd_cabang='{$_SESSION['_cabang']}')");
             $jumlah=count($_POST["hapus"]);
             for($i=0; $i<$jumlah; $i++){
                 $nip=mysqli_real_escape_string($koneksi, $_POST["hapus"][$i]);
@@ -88,9 +90,9 @@
 
                 $nobaris = $i + 1;
                 mysqli_query($koneksi,"INSERT INTO tblhutang_detail 
-                                        (no_transaksi, nobaris, no_pembelian, keterangan, jumlah_hutang, jumlah_bayar, status) 
+                                        (no_transaksi, kd_cabang, nobaris, no_pembelian, keterangan, jumlah_hutang, jumlah_bayar, status) 
                                         VALUES 
-                                        ('$LastID','$nobaris','$nip','','0','$tag','0')");
+                                        ('$LastID','{$_SESSION['_cabang']}','$nobaris','$nip','','0','$tag','0')");
             }
             echo"<script>window.location=('pmby_hutang_add_next.php?nobyr=$LastID&stgl=$tgl_pilih&ssup=$no_supplier');</script>";                    
         }

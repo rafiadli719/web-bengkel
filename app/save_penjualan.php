@@ -126,9 +126,9 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); } // kd_cabang dar
                             '','$no_ord_esc','$kd_cab_esc')");
 
             mysqli_query($koneksi,"INSERT INTO tblpiutang_detail
-                            (no_transaksi, nobaris, no_penjualan, keterangan, jumlah_piutang, jumlah_bayar, status)
+                            (no_transaksi, kd_cabang, nobaris, no_penjualan, keterangan, jumlah_piutang, jumlah_bayar, status)
                             VALUES
-                            ('$no_pi',1,'$no_ord_esc','Penjualan Kredit','$kekurangan_num','0','outstanding')");
+                            ('$no_pi','$kd_cab_esc',1,'$no_ord_esc','Penjualan Kredit','$kekurangan_num','0','outstanding')");
         }
     }
 

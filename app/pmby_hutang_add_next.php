@@ -68,6 +68,9 @@
 		//$nobyr=mysqli_real_escape_string($koneksi, $_GET['nobyr']);
 		//$no_supplier=mysqli_real_escape_string($koneksi, $_GET['ssup']);        
         
+                $qx = mysqli_query($koneksi,"SELECT COUNT(*) AS c FROM tblhutang_detail d LEFT JOIN tblpembelian_header h ON h.notransaksi=d.no_pembelian AND h.kd_cabang=d.kd_cabang WHERE d.no_transaksi='$nobyr' AND d.kd_cabang='{$_SESSION['_cabang']}' AND (h.no_supplier IS NULL OR h.no_supplier<>'$no_supplier')");
+                $rx = $qx ? mysqli_fetch_assoc($qx) : null;
+                if(!$rx || (int)$rx['c'] > 0) { echo "<script>window.alert('Daftar faktur tidak cocok dengan supplier. Ulangi pembayaran.');window.location=('pmby_hutang_add.php');</script>"; exit; }
                 $header_ok = mysqli_query($koneksi,"INSERT INTO tblhutang_header    
                             (no_transaksi, tanggal, no_supplier, 
                             note, total_bayar, 

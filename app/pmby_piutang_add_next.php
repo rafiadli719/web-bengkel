@@ -67,6 +67,10 @@
                 $txtnobyr= mysqli_real_escape_string($koneksi, $_POST['txtnobyr']);
                 $nopelanggan=mysqli_real_escape_string($koneksi, $_POST['txtkey']);
 
+                // Draf bisa tertimpa pengguna lain yang mendapat nomor sama: tolak bila faktur bukan milik pelanggan ini.
+                $qx = mysqli_query($koneksi,"SELECT COUNT(*) AS c FROM tblpiutang_detail d LEFT JOIN tblpenjualan_header h ON h.notransaksi=d.no_penjualan AND h.kd_cabang=d.kd_cabang WHERE d.no_transaksi='$nobyr' AND d.kd_cabang='{$_SESSION['_cabang']}' AND (h.no_pelanggan IS NULL OR h.no_pelanggan<>'$nopelanggan')");
+                $rx = $qx ? mysqli_fetch_assoc($qx) : null;
+                if(!$rx || (int)$rx['c'] > 0) { echo "<script>window.alert('Daftar faktur tidak cocok dengan pelanggan. Ulangi pembayaran.');window.location=('pmby_piutang_add.php');</script>"; exit; }
                 $header_ok = mysqli_query($koneksi,"INSERT INTO tblpiutang_header    
                             (no_transaksi, tanggal, no_pelanggan, 
                             note, total_bayar, 
@@ -91,23 +95,21 @@
                     $no_pembelian=$tampil['no_penjualan'];
                     $jumlah_bayar=$tampil['jumlah_bayar'];
 
-                    $cari_kd=mysqli_query($koneksi,"SELECT 
-                                                    jumlah_bayar 
-                                                    FROM tblpenjualan_header 
+                    $cari_kd=mysqli_query($koneksi,"SELECT jumlah_bayar, pembayaran FROM tblpenjualan_header 
                                                     WHERE notransaksi='$no_pembelian' AND kd_cabang='{$_SESSION['_cabang']}'");
                     $tm_cari=mysqli_fetch_array($cari_kd);	
-                    $tagihan=$tm_cari['jumlah_bayar']; 
-                    
-                    if($jumlah_bayar==$tagihan) {
-                        mysqli_query($koneksi,"UPDATE tblpenjualan_header 
-                                                SET 
-                                                status_lunas='1', 
-                                                tanggal_lunas='$txttglpesan' 
-                                                WHERE 
-                                                notransaksi='$no_pembelian' AND kd_cabang='{$_SESSION['_cabang']}'");                                                
-                    }
+                    $tagihan = $tm_cari ? (float)$tm_cari['jumlah_bayar'] : 0;
+                    $bayar_apply = max(0, min((float)$jumlah_bayar, $tagihan));
+                    $sisa = $tagihan - $bayar_apply;
+                    $pembayaran_baru = ($tm_cari ? (float)$tm_cari['pembayaran'] : 0) + $bayar_apply;
+                    $status_lunas = ($sisa <= 0) ? '1' : '0';
+                    $tanggal_lunas_val = ($status_lunas === '1') ? $txttglpesan : '';
+                    mysqli_query($koneksi,"UPDATE tblpenjualan_header
+                                            SET pembayaran='$pembayaran_baru', jumlah_bayar='$sisa',
+                                            status_lunas='$status_lunas', tanggal_lunas='$tanggal_lunas_val'
+                                            WHERE notransaksi='$no_pembelian' AND kd_cabang='{$_SESSION['_cabang']}'");
                 }
-                
+
                 echo"<script>window.location=('pmby_piutang_add_cetak.php?nobyr=$txtnobyr');</script>";        
                             
             }
