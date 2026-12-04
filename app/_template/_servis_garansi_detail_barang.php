@@ -82,7 +82,7 @@
                                                                         potongan,
                                                                         diskon_source, diskon_persen, diskon_nominal, id_promo
                                                                         FROM tblservis_barang 
-                                                                        WHERE no_service='$no_service'");
+                                                                        WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                             while ($tampil = mysqli_fetch_array($sql)) {
                                                 $no++;
                                                 $no_item=$tampil['no_item'];

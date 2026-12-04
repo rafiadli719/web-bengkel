@@ -616,7 +616,7 @@
 																	// Calculate total barang for garansi
 																	$total_barang = 0;
 																	if(!empty($no_service)) {
-																		$sql_barang = mysqli_query($koneksi,"SELECT SUM(total) as total_barang FROM tblservis_barang WHERE no_service='$no_service'");
+																		$sql_barang = mysqli_query($koneksi,"SELECT SUM(total) as total_barang FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 																		$data_barang = mysqli_fetch_array($sql_barang);
 																		$total_barang = $data_barang['total_barang'] ?? 0;
 																	}
@@ -639,7 +639,7 @@
 																	// Calculate total service for garansi
 																	$total_service = 0;
 																	if(!empty($no_service)) {
-																		$sql_service = mysqli_query($koneksi,"SELECT SUM(total) as total_service FROM tblservis_jasa WHERE no_service='$no_service'");
+																		$sql_service = mysqli_query($koneksi,"SELECT SUM(total) as total_service FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 																		$data_service = mysqli_fetch_array($sql_service);
 																		$total_service = $data_service['total_service'] ?? 0;
 																	}

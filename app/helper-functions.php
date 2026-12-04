@@ -472,11 +472,11 @@ if (!function_exists('buatServisDariPenjualan')) {
             $stmtItem = mysqli_prepare(
                 $koneksi,
                 "INSERT INTO tblservis_barang
-                    (no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
+                    (kd_cabang, no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
                      diskon_source, diskon_persen, diskon_nominal, id_promo, asal_barang)
-                 VALUES (?, ?, ?, ?, 0, ?, ?, ?, 'none', 0, 0, 0, 'PENJUALAN')"
+                 VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, 'none', 0, 0, 0, 'PENJUALAN')"
             );
-            mysqli_stmt_bind_param($stmtItem, "sisdddd", $no_service, $nobaris, $item['no_item'], $item['quantity'], $item['harga_jual'], $item['potongan'], $item['total']);
+            mysqli_stmt_bind_param($stmtItem, "ssisdddd", $kd_cabang, $no_service, $nobaris, $item['no_item'], $item['quantity'], $item['harga_jual'], $item['potongan'], $item['total']);
             mysqli_stmt_execute($stmtItem);
             mysqli_stmt_close($stmtItem);
             $nobaris++;

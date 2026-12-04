@@ -920,7 +920,7 @@ if(isset($_POST['btnaddtemuan'])) {
                     }
                     $total_harga = $quantity * $harga_satuan;
                     // Dedup: cek sudah ada di barang servis atau penawaran aktif
-                    $dup_barang = mysqli_query($koneksi, "SELECT COUNT(*) AS c FROM tblservis_barang WHERE no_service='$no_service' AND no_item='".$kode_barang."'");
+                    $dup_barang = mysqli_query($koneksi, "SELECT COUNT(*) AS c FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='".$kode_barang."'");
                     $dup_ok = true;
                     if($dup_barang) { $rb = mysqli_fetch_array($dup_barang); if((int)$rb['c'] > 0) $dup_ok = false; }
                     if($dup_ok) {
@@ -1000,7 +1000,7 @@ if(isset($_POST['btnaddtemuan'])) {
                     }
 
                     // Dedup: cek sudah ada di jasa servis atau penawaran aktif
-                    $dup_jasa = mysqli_query($koneksi, "SELECT COUNT(*) AS c FROM tblservis_jasa WHERE no_service='$no_service' AND no_item='".$kode_jasa."'");
+                    $dup_jasa = mysqli_query($koneksi, "SELECT COUNT(*) AS c FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='".$kode_jasa."'");
                     $dup_ok = true;
                     if($dup_jasa) {
                         $rd = mysqli_fetch_array($dup_jasa);
@@ -1202,7 +1202,7 @@ if(isset($_POST['btnaddpenawaran'])) {
     // 1) Cek di tblservis_barang (part yang sudah benar-benar masuk ke servis)
     $cek_barang_servis = mysqli_query($koneksi, "SELECT COUNT(*) AS cnt
                                                FROM tblservis_barang 
-                                               WHERE no_service='$no_service' 
+                                               WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') 
                                                  AND no_item='$kode_barang'");
     if ($cek_barang_servis) {
         $row_barang_servis = mysqli_fetch_array($cek_barang_servis);
@@ -1314,7 +1314,7 @@ if(isset($_POST['btnquickaddpenawaran'])) {
     $total_harga = $quantity * $harga_satuan;
 
     // Dedup seperti biasa
-    $cek_barang_servis = mysqli_query($koneksi, "SELECT COUNT(*) AS cnt FROM tblservis_barang WHERE no_service='$no_service' AND no_item='$kode_barang'");
+    $cek_barang_servis = mysqli_query($koneksi, "SELECT COUNT(*) AS cnt FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='$kode_barang'");
     if ($cek_barang_servis) {
         $row_barang_servis = mysqli_fetch_array($cek_barang_servis);
         if (!empty($row_barang_servis['cnt']) && $row_barang_servis['cnt'] > 0) {

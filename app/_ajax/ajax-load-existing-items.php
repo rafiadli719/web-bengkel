@@ -32,12 +32,12 @@ try {
                          sb.harga_jual as harga, sb.total as subtotal, i.satuan
                   FROM tblservis_barang sb
                   LEFT JOIN tblitem i ON sb.no_item = i.noitem
-                  WHERE sb.no_service = ?
+                  WHERE sb.no_service = ? AND sb.kd_cabang IN (?, '')
                   ORDER BY sb.no_item";
 
         $stmt = mysqli_prepare($koneksi, $query);
         if(!$stmt){ throw new Exception('Prepare failed: '.mysqli_error($koneksi)); }
-        mysqli_stmt_bind_param($stmt, "s", $no_service);
+        mysqli_stmt_bind_param($stmt, "ss", $no_service, $_SESSION['_cabang']);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
@@ -60,11 +60,11 @@ try {
                          sj.harga, sj.total as subtotal, sj.waktu
                   FROM tblservis_jasa sj
                   LEFT JOIN tbworkorderheader wh ON sj.no_item = wh.kode_wo
-                  WHERE sj.no_service = ?
+                  WHERE sj.no_service = ? AND sj.kd_cabang IN (?, '')
                   ORDER BY sj.no_item";
 
         $stmt = mysqli_prepare($koneksi, $query);
-        mysqli_stmt_bind_param($stmt, "s", $no_service);
+        mysqli_stmt_bind_param($stmt, "ss", $no_service, $_SESSION['_cabang']);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 

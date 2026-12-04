@@ -111,7 +111,7 @@
                 if ($sudah_tutup) {
                     echo "<script>alert('Item tidak bisa dihapus — servis sudah " . strtoupper($row_st['status_servis']) . ".');history.back();</script>"; exit;
                 }
-                mysqli_query($koneksi, "DELETE FROM tblservis_barang WHERE id={$id_hapus} AND no_service='{$no_service_esc}'");
+                mysqli_query($koneksi, "DELETE FROM tblservis_barang WHERE id={$id_hapus} AND no_service='{$no_service_esc}' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                 header('Location: servis-input-reguler.php?snoserv=' . urlencode($no_service) . '&tab=items');
                 exit;
             }
@@ -120,7 +120,7 @@
                 if ($sudah_tutup) {
                     echo "<script>alert('Jasa tidak bisa dihapus — servis sudah " . strtoupper($row_st['status_servis']) . ".');history.back();</script>"; exit;
                 }
-                mysqli_query($koneksi, "DELETE FROM tblservis_jasa WHERE id={$id_hapus} AND no_service='{$no_service_esc}'");
+                mysqli_query($koneksi, "DELETE FROM tblservis_jasa WHERE id={$id_hapus} AND no_service='{$no_service_esc}' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                 header('Location: servis-input-reguler.php?snoserv=' . urlencode($no_service) . '&tab=jasa');
                 exit;
             }
@@ -348,7 +348,7 @@
                                          // 'diskon_nominal' stores the per-unit rupiah discount
                                          
                                          if($tipe == 'barang') {
-                                             $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_barang WHERE no_service='$no_service'");
+                                             $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                              $nb = mysqli_fetch_assoc($q_nb)['n'];
                                              
                                              mysqli_query($koneksi, "INSERT INTO tblservis_barang
@@ -358,7 +358,7 @@
                                                 ('$no_service', '".mysqli_real_escape_string($koneksi, $kd_cabang)."', '$nb', '$kode_item', '{$det['jumlah']}', '{$det['harga']}',
                                                  '$diskon_persen', '$subtotal', 'promo', '$diskon_persen', '$diskon_nominal', '$promo_id')");
                                          } else {
-                                              $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_jasa WHERE no_service='$no_service'");
+                                              $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                               $nb = mysqli_fetch_assoc($q_nb)['n'];
                                               
                                               mysqli_query($koneksi, "INSERT INTO tblservis_jasa
@@ -649,7 +649,7 @@
             // == Total dari Item Jasa ==============
             $cari_kd = mysqli_query($koneksi, "SELECT sum(total) as tot, sum(waktu) as tot_waktu 
                                                FROM tblservis_jasa 
-                                               WHERE no_service='$no_service'");
+                                               WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
             $tm_cari = mysqli_fetch_array($cari_kd);
             $total_service_pay = $tm_cari['tot'] ?? 0;
             $total_waktu_pay = $tm_cari['tot_waktu'] ?? 0;
@@ -657,7 +657,7 @@
             // == Total dari Item Barang ==============
             $cari_kd = mysqli_query($koneksi, "SELECT sum(total) as tot 
                                                FROM tblservis_barang 
-                                               WHERE no_service='$no_service'");
+                                               WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
             $tm_cari = mysqli_fetch_array($cari_kd);
             $total_barang_pay = $tm_cari['tot'] ?? 0;
             
@@ -802,7 +802,7 @@
             $r_chk = mysqli_fetch_assoc($chk_stok);
             if ((int)$r_chk['cnt'] === 0) {
                 // Barang bukan asal stok bengkel (PART-CUST milik customer, atau dari nota Penjualan yg sudah kepotong stok) — exclude dari kartu stok
-                $sql = mysqli_query($koneksi, "SELECT * FROM tblservis_barang WHERE no_service='$no_service' AND asal_barang='SERVIS'");
+                $sql = mysqli_query($koneksi, "SELECT * FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND asal_barang='SERVIS'");
                 while ($tampil = mysqli_fetch_array($sql)) {
                     $no_item = $tampil['no_item'];
                     $qty    = (int)$tampil['quantity'];
@@ -1718,10 +1718,10 @@
                                 while($pending_data = mysqli_fetch_assoc($q_pending_all)) {
                                     if($pending_data['tipe'] == 'barang') {
                                         // Cek duplikat
-                                        $cek = mysqli_query($koneksi, "SELECT COUNT(*) as c FROM tblservis_barang WHERE no_service='$no_service_post' AND no_item='".$pending_data['kode_item']."'");
+                                        $cek = mysqli_query($koneksi, "SELECT COUNT(*) as c FROM tblservis_barang WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='".$pending_data['kode_item']."'");
                                         $c = $cek ? mysqli_fetch_assoc($cek)['c'] : 0;
                                         if($c == 0) {
-                                            $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_barang WHERE no_service='$no_service_post'");
+                                            $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_barang WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                             $nb = $q_nb ? mysqli_fetch_assoc($q_nb)['n'] : 1;
 
                                             // Hitung diskon (session promo/member)
@@ -1760,10 +1760,10 @@
                                         }
                                     } else { // jasa
                                         // Cek duplikat
-                                        $cek = mysqli_query($koneksi, "SELECT COUNT(*) as c FROM tblservis_jasa WHERE no_service='$no_service_post' AND no_item='".$pending_data['kode_item']."'");
+                                        $cek = mysqli_query($koneksi, "SELECT COUNT(*) as c FROM tblservis_jasa WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='".$pending_data['kode_item']."'");
                                         $c = $cek ? mysqli_fetch_assoc($cek)['c'] : 0;
                                         if($c == 0) {
-                                            $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_jasa WHERE no_service='$no_service_post'");
+                                            $q_nb = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris),0)+1 AS n FROM tblservis_jasa WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                             $nb = $q_nb ? mysqli_fetch_assoc($q_nb)['n'] : 1;
 
                                             // Hitung diskon (session promo/member)
@@ -1870,14 +1870,14 @@
                         // Check if item already exists in barang/jasa table
                         if ($pending_data['tipe'] == 'barang') {
                             $check_existing = mysqli_query($koneksi, "SELECT COUNT(*) as count FROM tblservis_barang
-                                                                     WHERE no_service='$no_service_post'
+                                                                     WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')
                                                                      AND no_item='{$pending_data['kode_item']}'");
                             $check_result = mysqli_fetch_array($check_existing);
 
                             if ($check_result['count'] == 0) {
                                 // Get next nobaris for barang
                                 $q_nobaris = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris
-                                                                     FROM tblservis_barang WHERE no_service='$no_service_post'");
+                                                                     FROM tblservis_barang WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                 $nobaris_data = mysqli_fetch_array($q_nobaris);
                                 $nobaris_barang = $nobaris_data['next_nobaris'] ?? 1;
 
@@ -1978,14 +1978,14 @@
                         } else {
                             // Jasa
                             $check_existing = mysqli_query($koneksi, "SELECT COUNT(*) as count FROM tblservis_jasa
-                                                                     WHERE no_service='$no_service_post'
+                                                                     WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')
                                                                      AND no_item='{$pending_data['kode_item']}'");
                             $check_result = mysqli_fetch_array($check_existing);
 
                             if ($check_result['count'] == 0) {
                                 // Get next nobaris for jasa
                                 $q_nobaris_jasa = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris
-                                                                          FROM tblservis_jasa WHERE no_service='$no_service_post'");
+                                                                          FROM tblservis_jasa WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                 $nobaris_jasa_data = mysqli_fetch_array($q_nobaris_jasa);
                                 $nobaris_jasa = $nobaris_jasa_data['next_nobaris'] ?? 1;
 
@@ -2128,14 +2128,14 @@
                             if ($pending_data['tipe'] == 'barang') {
                                 // Check if item already exists
                                 $check_existing = mysqli_query($koneksi, "SELECT COUNT(*) as count FROM tblservis_barang
-                                                                         WHERE no_service='$no_service_post'
+                                                                         WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')
                                                                          AND no_item='{$pending_data['kode_item']}'");
                                 $check_result = mysqli_fetch_array($check_existing);
 
                                 if ($check_result['count'] == 0) {
                                     // Get next nobaris
                                     $q_nobaris = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris
-                                                                         FROM tblservis_barang WHERE no_service='$no_service_post'");
+                                                                         FROM tblservis_barang WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                     $nobaris_data = mysqli_fetch_array($q_nobaris);
                                     $nobaris_barang = $nobaris_data['next_nobaris'] ?? 1;
 
@@ -2226,14 +2226,14 @@
                             } else {
                                 // Jasa
                                 $check_existing = mysqli_query($koneksi, "SELECT COUNT(*) as count FROM tblservis_jasa
-                                                                         WHERE no_service='$no_service_post'
+                                                                         WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')
                                                                          AND no_item='{$pending_data['kode_item']}'");
                                 $check_result = mysqli_fetch_array($check_existing);
 
                                 if ($check_result['count'] == 0) {
                                     // Get next nobaris
                                     $q_nobaris_jasa = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris
-                                                                              FROM tblservis_jasa WHERE no_service='$no_service_post'");
+                                                                              FROM tblservis_jasa WHERE no_service='$no_service_post' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                     $nobaris_jasa_data = mysqli_fetch_array($q_nobaris_jasa);
                                     $nobaris_jasa = $nobaris_jasa_data['next_nobaris'] ?? 1;
 
@@ -2647,9 +2647,9 @@
     $potongan_pelanggan = isset($potongan_pelanggan) ? $potongan_pelanggan : 0;
     $net = 0;
     if (!empty($no_service)) {
-        $rb = mysqli_query($koneksi, "SELECT COALESCE(SUM(total),0) AS tot FROM tblservis_barang WHERE no_service='".mysqli_real_escape_string($koneksi, $no_service)."'");
+        $rb = mysqli_query($koneksi, "SELECT COALESCE(SUM(total),0) AS tot FROM tblservis_barang WHERE no_service='".mysqli_real_escape_string($koneksi, $no_service)."' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
         if ($rb && ($rbrow = mysqli_fetch_assoc($rb))) { $total_barang = (float)$rbrow['tot']; }
-        $rj = mysqli_query($koneksi, "SELECT COALESCE(SUM(total),0) AS tot FROM tblservis_jasa WHERE no_service='".mysqli_real_escape_string($koneksi, $no_service)."'");
+        $rj = mysqli_query($koneksi, "SELECT COALESCE(SUM(total),0) AS tot FROM tblservis_jasa WHERE no_service='".mysqli_real_escape_string($koneksi, $no_service)."' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
         if ($rj && ($rjrow = mysqli_fetch_assoc($rj))) { $total_service = (float)$rjrow['tot']; }
     }
     $tot = $total_barang + $total_service;
@@ -2787,13 +2787,13 @@
                     <a class="ks-tab-btn <?= $active_tab=='service-items'?'active':'' ?>"
                        data-target="service-items" href="<?= $tab_base_url ?>&tab=items">
                         <i class="fa fa-box"></i> Suku Cadang
-                        <?php $c_b=0; $r=mysqli_query($koneksi,"SELECT COUNT(*) c FROM tblservis_barang WHERE no_service='$no_service'"); if($r){$c_b=mysqli_fetch_assoc($r)['c'];} if($c_b>0): ?>
+                        <?php $c_b=0; $r=mysqli_query($koneksi,"SELECT COUNT(*) c FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')"); if($r){$c_b=mysqli_fetch_assoc($r)['c'];} if($c_b>0): ?>
                         <span class="ks-badge"><?= $c_b ?></span><?php endif; ?>
                     </a>
                     <a class="ks-tab-btn <?= $active_tab=='service-jasa'?'active':'' ?>"
                        data-target="service-jasa" href="<?= $tab_base_url ?>&tab=jasa">
                         <i class="fa fa-tools"></i> Jasa Service
-                        <?php $c_j=0; $r=mysqli_query($koneksi,"SELECT COUNT(*) c FROM tblservis_jasa WHERE no_service='$no_service'"); if($r){$c_j=mysqli_fetch_assoc($r)['c'];} if($c_j>0): ?>
+                        <?php $c_j=0; $r=mysqli_query($koneksi,"SELECT COUNT(*) c FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')"); if($r){$c_j=mysqli_fetch_assoc($r)['c'];} if($c_j>0): ?>
                         <span class="ks-badge"><?= $c_j ?></span><?php endif; ?>
                     </a>
                 </div>

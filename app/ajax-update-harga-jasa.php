@@ -21,7 +21,7 @@ if(empty($jasa_id) || $harga < 0 || empty($no_service)) {
 }
 
 // Get current jasa data
-$query_jasa = mysqli_query($koneksi, "SELECT potongan FROM tblservis_jasa WHERE id='$jasa_id' AND no_service='$no_service'");
+$query_jasa = mysqli_query($koneksi, "SELECT potongan FROM tblservis_jasa WHERE id='$jasa_id' AND no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 if(!$data_jasa = mysqli_fetch_array($query_jasa)) {
     echo json_encode(['success' => false, 'message' => 'Jasa item not found']);
     exit;
@@ -37,7 +37,7 @@ $update_query = "UPDATE tblservis_jasa
                  SET harga = '$harga',
                      total = '$new_total'
                  WHERE id = '$jasa_id'
-                 AND no_service = '$no_service'";
+                 AND no_service = '$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')";
 
 if(mysqli_query($koneksi, $update_query)) {
     // Log activity

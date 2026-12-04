@@ -11,7 +11,7 @@ $sql_jasa = mysqli_query($koneksi, "SELECT sj.*,
     COALESCE(i.namaitem, sj.no_item) as nama_display
     FROM tblservis_jasa sj
     LEFT JOIN tblitem i ON sj.no_item = i.noitem
-    WHERE sj.no_service = '$no_service'
+    WHERE sj.no_service = '$no_service' AND sj.kd_cabang IN ('{$_SESSION['_cabang']}','')
     ORDER BY sj.id ASC");
 
 $total_jasa = 0;

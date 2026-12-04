@@ -20,7 +20,7 @@
                                                                         id, no_item, quantity, 
                                                                         harga_jual, total, 
                                                                         potongan FROM tblservis_barang 
-                                                                        WHERE no_service='$no_service'");
+                                                                        WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                                             while ($tampil = mysqli_fetch_array($sql)) {
                                                 $no++;
                                                 $no_item=$tampil['no_item'];

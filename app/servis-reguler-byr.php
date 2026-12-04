@@ -77,7 +77,7 @@
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict  
@@ -86,7 +86,7 @@
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                 FROM tblservis_barang 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_barang=(float)($tm_cari['tot'] ?? 0); 
         
@@ -177,12 +177,12 @@
                             $waktu = $waktu_data['waktu'] ?? 0;
                             
                             mysqli_query($koneksi,"INSERT INTO tblservis_jasa 
-                                                  (no_service, no_item, harga, waktu, potongan, total, nobaris) 
-                                                  SELECT '$no_service', '{$detail['kode_barang']}', '{$detail['harga']}', '$waktu', '0', '{$detail['total']}', COALESCE(MAX(nobaris),0)+1 FROM tblservis_jasa WHERE no_service='$no_service'");
+                                                  (kd_cabang, no_service, no_item, harga, waktu, potongan, total, nobaris) 
+                                                  SELECT '{$_SESSION['_cabang']}', '$no_service', '{$detail['kode_barang']}', '{$detail['harga']}', '$waktu', '0', '{$detail['total']}', COALESCE(MAX(nobaris),0)+1 FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                         } else { // Barang
                             mysqli_query($koneksi,"INSERT INTO tblservis_barang 
-                                                  (no_service, no_item, quantity, qty_retur, harga_jual, potongan, total, nobaris) 
-                                                  SELECT '$no_service', '{$detail['kode_barang']}', '{$detail['jumlah']}', '0', '{$detail['harga']}', '0', '{$detail['total']}', COALESCE(MAX(nobaris),0)+1 FROM tblservis_barang WHERE no_service='$no_service'");
+                                                  (kd_cabang, no_service, no_item, quantity, qty_retur, harga_jual, potongan, total, nobaris) 
+                                                  SELECT '{$_SESSION['_cabang']}', '$no_service', '{$detail['kode_barang']}', '{$detail['jumlah']}', '0', '{$detail['harga']}', '0', '{$detail['total']}', COALESCE(MAX(nobaris),0)+1 FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                         }
                     }
                 }
@@ -328,7 +328,7 @@
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict  
@@ -337,7 +337,7 @@
                     $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                     FROM tblservis_barang 
                                                     WHERE 
-                                                    no_service='$no_service'");			
+                                                    no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                     $tm_cari=mysqli_fetch_array($cari_kd);
                     $total_barang=(float)($tm_cari['tot'] ?? 0); 
                     
@@ -377,17 +377,17 @@
 
             if($txtkdsrv<>'') {
                 mysqli_query($koneksi,"INSERT INTO tblservis_jasa 
-                                        (no_service, no_item, harga, waktu, 
+                                        (kd_cabang, no_service, no_item, harga, waktu, 
                                         potongan, total, nobaris) 
-                                        SELECT '$no_service', '$txtkdsrv','$txthargasrv','$waktu',
-                                        '$txtpotsrv','$subtotal', COALESCE(MAX(nobaris),0)+1 FROM tblservis_jasa WHERE no_service='$no_service'");
+                                        SELECT '{$_SESSION['_cabang']}', '$no_service', '$txtkdsrv','$txthargasrv','$waktu',
+                                        '$txtpotsrv','$subtotal', COALESCE(MAX(nobaris),0)+1 FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 
             // == Total dari Item & Waktu Service ==============
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot, 
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict 
@@ -396,7 +396,7 @@
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                 FROM tblservis_barang 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_barang=(float)($tm_cari['tot'] ?? 0); 
                 
@@ -446,7 +446,7 @@
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict 
@@ -455,7 +455,7 @@
                     $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                     FROM tblservis_barang 
                                                     WHERE 
-                                                    no_service='$no_service'");			
+                                                    no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                     $tm_cari=mysqli_fetch_array($cari_kd);
                     $total_barang=(float)($tm_cari['tot'] ?? 0); 
                     
@@ -492,17 +492,17 @@
 
             if($txtkdbarang<>'') {
                 mysqli_query($koneksi,"INSERT INTO tblservis_barang 
-                                        (no_service, no_item, harga_jual, quantity, 
+                                        (kd_cabang, no_service, no_item, harga_jual, quantity, 
                                         potongan, total, nobaris) 
-                                        SELECT '$no_service', '$txtkdbarang','$txthargabarang','$txtqty',
-                                        '$txtpot','$subtotal', COALESCE(MAX(nobaris),0)+1 FROM tblservis_barang WHERE no_service='$no_service'");
+                                        SELECT '{$_SESSION['_cabang']}', '$no_service', '$txtkdbarang','$txthargabarang','$txtqty',
+                                        '$txtpot','$subtotal', COALESCE(MAX(nobaris),0)+1 FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 
             // == Total dari Item & Waktu Service ==============
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot, 
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict 
@@ -511,7 +511,7 @@
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                 FROM tblservis_barang 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_barang=(float)($tm_cari['tot'] ?? 0); 
                 
@@ -548,7 +548,7 @@
                                                 sum(waktu) as tot_waktu 
                                                 FROM tblservis_jasa 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_service=(float)($tm_cari['tot'] ?? 0); 
                 $total_waktu=(int)($tm_cari['tot_waktu'] ?? 0); // NULL (tanpa jasa) -> 0, kolom int strict 
@@ -557,7 +557,7 @@
                 $cari_kd=mysqli_query($koneksi,"SELECT sum(total) as tot 
                                                 FROM tblservis_barang 
                                                 WHERE 
-                                                no_service='$no_service'");			
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");			
                 $tm_cari=mysqli_fetch_array($cari_kd);
                 $total_barang=(float)($tm_cari['tot'] ?? 0); 
 
@@ -581,7 +581,7 @@
 
                 $sql = mysqli_query($koneksi,"SELECT * FROM tblservis_barang 
                                                 WHERE 
-                                                no_service='$no_service'");
+                                                no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
                 // Guard potong ganda (temuan F0-08): sama dengan jalur servis lain, per nomor servis DAN cabang
                 $chk_stok_byr = mysqli_query($koneksi, "SELECT COUNT(*) AS cnt FROM tbstok WHERE no_transaksi='$no_service' AND tipe='4' AND kd_cabang='$kd_cabang'");
                 $sudah_potong_byr = $chk_stok_byr && (int) mysqli_fetch_assoc($chk_stok_byr)['cnt'] > 0;

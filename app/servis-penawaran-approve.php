@@ -89,7 +89,7 @@ mysqli_begin_transaction($koneksi);
 
 try {
     // 1. Insert part ke tblservis_barang
-    $sql_insert_barang = "INSERT INTO tblservis_barang (
+    $sql_insert_barang = "INSERT INTO tblservis_barang (kd_cabang, 
                             no_service,
                             no_item,
                             quantity,
@@ -103,7 +103,7 @@ try {
                             id_promo,
                             nobaris
                           ) SELECT
-                            '{$penawaran['no_service']}',
+                            '{$_SESSION['_cabang']}', '{$penawaran['no_service']}',
                             '{$penawaran['kode_barang']}',
                             '$quantity',
                             0,
@@ -115,7 +115,7 @@ try {
                             '$diskon_nominal',
                             $id_promo,
                             COALESCE(MAX(nobaris),0)+1
-                          FROM tblservis_barang WHERE no_service='{$penawaran['no_service']}'";
+                          FROM tblservis_barang WHERE no_service='{$penawaran['no_service']}' AND kd_cabang IN ('{$_SESSION['_cabang']}','')";
 
     if(!mysqli_query($koneksi, $sql_insert_barang)) {
         throw new Exception('Error insert barang: ' . mysqli_error($koneksi));

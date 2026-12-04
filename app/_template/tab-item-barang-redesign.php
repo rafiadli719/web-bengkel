@@ -11,7 +11,7 @@ $sql_barang = mysqli_query($koneksi, "SELECT sb.*,
     COALESCE(b.satuan, 'PCS') as satuan_display
     FROM tblservis_barang sb
     LEFT JOIN tblitem b ON sb.no_item = b.noitem
-    WHERE sb.no_service = '$no_service'
+    WHERE sb.no_service = '$no_service' AND sb.kd_cabang IN ('{$_SESSION['_cabang']}','')
     ORDER BY sb.id ASC");
 
 $total_barang = 0;

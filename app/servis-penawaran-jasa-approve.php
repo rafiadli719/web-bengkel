@@ -81,7 +81,7 @@ $update = mysqli_query($koneksi, "UPDATE tbservis_penawaran_jasa
 
 if($update) {
     // Get next nobaris
-    $q_nobaris = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris FROM tblservis_jasa WHERE no_service='$no_service'");
+    $q_nobaris = mysqli_query($koneksi, "SELECT COALESCE(MAX(nobaris), 0) + 1 as next_nobaris FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
     $nobaris_data = mysqli_fetch_array($q_nobaris);
     $nobaris = $nobaris_data['next_nobaris'] ?? 1;
 
@@ -92,14 +92,14 @@ if($update) {
     // Insert ke tblservis_jasa
     if($has_waktu) {
         $insert = mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                                           (no_service, nobaris, no_item, harga, waktu, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
+                                           (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
                                            VALUES
-                                           ('$no_service', '$nobaris', '$kode_jasa', '$harga', '$waktu', '$diskon_persen', '$total_jasa', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
+                                           ('{$_SESSION['_cabang']}', '$no_service', '$nobaris', '$kode_jasa', '$harga', '$waktu', '$diskon_persen', '$total_jasa', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
     } else {
         $insert = mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                                           (no_service, nobaris, no_item, harga, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
+                                           (kd_cabang, no_service, nobaris, no_item, harga, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
                                            VALUES
-                                           ('$no_service', '$nobaris', '$kode_jasa', '$harga', '$diskon_persen', '$total_jasa', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
+                                           ('{$_SESSION['_cabang']}', '$no_service', '$nobaris', '$kode_jasa', '$harga', '$diskon_persen', '$total_jasa', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
     }
 
     if($insert) {

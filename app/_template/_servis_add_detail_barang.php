@@ -57,7 +57,7 @@
                                                     id, no_item, quantity, harga_jual, potongan, total,
                                                     diskon_source, diskon_persen, diskon_nominal, id_promo
                                                     FROM tblservis_barang 
-                                                    WHERE no_service='$no_service'
+                                                    WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')
                                                     ORDER BY id ASC");
                     while ($tampil = mysqli_fetch_array($sql)) {
                         $no++;
