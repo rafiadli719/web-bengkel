@@ -77,7 +77,7 @@ if(empty($_SESSION['_iduser'])){
                           FROM tblservice s
                           LEFT JOIN tblpelanggan p ON s.no_pelanggan = p.nopelanggan
                           LEFT JOIN tblkendaraan k ON s.no_polisi = k.nopolisi
-                          WHERE s.no_service = '$no_service'
+                          WHERE s.no_service = '$no_service' AND s.kd_cabang = '{$_SESSION['_cabang']}'
                           LIMIT 1";
             
             $result_service = mysqli_query($koneksi, $sql_service);
@@ -109,7 +109,7 @@ if(empty($_SESSION['_iduser'])){
                                 sj.harga, sj.potongan, sj.total
                          FROM tblservis_jasa sj
                          LEFT JOIN tblitem_jasa ij ON sj.no_item = ij.noitem
-                         WHERE sj.no_service = '$no_service'
+                         WHERE sj.no_service = '$no_service' AND sj.kd_cabang IN ('{$_SESSION['_cabang']}','')
                          ORDER BY sj.nobaris ASC";
             $result_jasa = mysqli_query($koneksi, $sql_jasa);
             $items_jasa = [];
@@ -128,7 +128,7 @@ if(empty($_SESSION['_iduser'])){
                                   sb.quantity, sb.harga_jual, sb.potongan, sb.total
                            FROM tblservis_barang sb
                            LEFT JOIN tblitem i ON sb.no_item = i.noitem
-                           WHERE sb.no_service = '$no_service'
+                           WHERE sb.no_service = '$no_service' AND sb.kd_cabang IN ('{$_SESSION['_cabang']}','')
                            ORDER BY sb.nobaris ASC";
             $result_barang = mysqli_query($koneksi, $sql_barang);
             $items_barang = [];

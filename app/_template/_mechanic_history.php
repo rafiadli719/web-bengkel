@@ -39,7 +39,7 @@ if (!empty($vehicle_no_polisi)) {
                                 ''
                             ),
                             IF(
-                                (SELECT COUNT(*) FROM tblservis_jasa WHERE no_service = s.no_service) > 0,
+                                (SELECT COUNT(*) FROM tblservis_jasa WHERE no_service = s.no_service AND kd_cabang IN (s.kd_cabang,'')) > 0,
                                 CONCAT(
                                     IF(
                                         (SELECT GROUP_CONCAT(DISTINCT wh.nama_wo SEPARATOR ', ')

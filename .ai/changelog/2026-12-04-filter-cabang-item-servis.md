@@ -17,3 +17,10 @@
   `tab-previous-service-readonly`, `tab-riwayat-servis-asal-redesign`, `admin-backfill-tbstok-servis`,
   `fix_antrian`, `lap_komisi_mekanik`, `servis-carinopol-garansi`, `servis-reguler`, `temuan-penawaran-export`.
 - `servis-garansi.php` tidak membaca `?snoserv`, padahal redirect-nya sendiri memakai `snoserv`.
+
+## Lanjutan (menutup bagian "Belum" di atas)
+- Riwayat, daftar, laporan komisi, cari nopol garansi, ekspor, dan backfill kini memfilter item per cabang.
+- `servis-garansi.php` membaca `?snoserv`; servis asal garansi mendahulukan cabang sesi.
+- Uji lokal: komisi, daftar servis, cari nopol garansi, ekspor estimasi PDF, tab riwayat servis asal tampil tanpa error.
+  `admin-backfill-tbstok-servis.php`, `fix_antrian.php`, dan tab riwayat mekanik tidak dijalankan.
+- Perhatian fm1: baris item lama dengan `kd_cabang` kosong tidak ikut dihitung di laporan komisi (butuh backfill).

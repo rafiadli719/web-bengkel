@@ -15,7 +15,7 @@ if(empty($no_service)) {
 }
 
 // Get service data
-$query_service = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$no_service'");
+$query_service = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$no_service' AND kd_cabang='{$_SESSION['_cabang']}'");
 if(mysqli_num_rows($query_service) == 0) {
     echo "<script>alert('Service tidak ditemukan!'); window.location='check_antrian.php';</script>";
     exit;
@@ -38,7 +38,7 @@ $count_data = mysqli_fetch_array($query_count);
 $no_antrian = $count_data['total'] + 1;
 
 // Get total waktu dari tblservis_jasa
-$query_waktu = mysqli_query($koneksi, "SELECT COALESCE(SUM(waktu), 0) as total_waktu FROM tblservis_jasa WHERE no_service='$no_service'");
+$query_waktu = mysqli_query($koneksi, "SELECT COALESCE(SUM(waktu), 0) as total_waktu FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','')");
 $waktu_data = mysqli_fetch_array($query_waktu);
 $estimasi_waktu = $waktu_data['total_waktu'];
 

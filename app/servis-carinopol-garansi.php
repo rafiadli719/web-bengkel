@@ -82,9 +82,9 @@ if(empty($_SESSION['_iduser'])){
     $sql_query = "SELECT svc.*, p.namapelanggan, v.merek, v.tipe, v.warna,
                          DATE_FORMAT(svc.tanggal,'%d/%m/%Y') AS tanggal_trx,
                          DATEDIFF(CURDATE(), svc.tanggal) AS hari_berlalu,
-                         COALESCE((SELECT SUM(b.total) FROM tblservis_barang b WHERE b.no_service = svc.no_service), 0) AS harga_brg,
-                         COALESCE((SELECT SUM(j.total) FROM tblservis_jasa j WHERE j.no_service = svc.no_service), 0) AS harga_jasa,
-                         COALESCE((SELECT SUM(j2.waktu) FROM tblservis_jasa j2 WHERE j2.no_service = svc.no_service), 0) AS totwaktu,
+                         COALESCE((SELECT SUM(b.total) FROM tblservis_barang b WHERE b.no_service = svc.no_service AND b.kd_cabang IN (svc.kd_cabang,'')), 0) AS harga_brg,
+                         COALESCE((SELECT SUM(j.total) FROM tblservis_jasa j WHERE j.no_service = svc.no_service AND j.kd_cabang IN (svc.kd_cabang,'')), 0) AS harga_jasa,
+                         COALESCE((SELECT SUM(j2.waktu) FROM tblservis_jasa j2 WHERE j2.no_service = svc.no_service AND j2.kd_cabang IN (svc.kd_cabang,'')), 0) AS totwaktu,
                          COALESCE(mkm.masa_garansi_hari, 7) AS masa_garansi_hari,
                          COALESCE(mkm.masa_garansi_maks_hari, 14) AS masa_garansi_maks_hari
                   FROM (

@@ -94,7 +94,7 @@ $q_ref_brg = mysqli_query($koneksi, "SELECT sb.*,
     COALESCE(b.satuan, 'PCS') as satuan_display
     FROM tblservis_barang sb
     LEFT JOIN tblitem b ON sb.no_item = b.noitem
-    WHERE sb.no_service = '$ref_service_escaped'
+    WHERE sb.no_service = '$ref_service_escaped' AND sb.kd_cabang IN ('{$ref_service_data['kd_cabang']}','')
     ORDER BY sb.id ASC");
 if($q_ref_brg) {
     while($row = mysqli_fetch_assoc($q_ref_brg)) {
@@ -111,7 +111,7 @@ $q_ref_jasa = mysqli_query($koneksi, "SELECT sj.*,
     COALESCE(i.namaitem, sj.no_item) as nama_display
     FROM tblservis_jasa sj
     LEFT JOIN tblitem i ON sj.no_item = i.noitem
-    WHERE sj.no_service = '$ref_service_escaped'
+    WHERE sj.no_service = '$ref_service_escaped' AND sj.kd_cabang IN ('{$ref_service_data['kd_cabang']}','')
     ORDER BY sj.id ASC");
 if($q_ref_jasa) {
     while($row = mysqli_fetch_assoc($q_ref_jasa)) {

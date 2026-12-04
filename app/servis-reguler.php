@@ -99,9 +99,9 @@ if(empty($_SESSION['_iduser'])){
                         NULLIF(s.total_akhir, 0),
                         NULLIF(s.subtotal - COALESCE(s.total_diskon,0) + COALESCE(s.total_pajak,0), 0),
                         (
-                            (SELECT COALESCE(SUM(total),0) FROM tblservis_jasa sj WHERE sj.no_service = s.no_service)
+                            (SELECT COALESCE(SUM(total),0) FROM tblservis_jasa sj WHERE sj.no_service = s.no_service AND sj.kd_cabang IN (s.kd_cabang,''))
                             +
-                            (SELECT COALESCE(SUM(total),0) FROM tblservis_barang sb WHERE sb.no_service = s.no_service)
+                            (SELECT COALESCE(SUM(total),0) FROM tblservis_barang sb WHERE sb.no_service = s.no_service AND sb.kd_cabang IN (s.kd_cabang,''))
                             - COALESCE(s.total_diskon,0) + COALESCE(s.total_pajak,0)
                         )
                     ) AS total_display

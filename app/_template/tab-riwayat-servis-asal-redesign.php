@@ -23,11 +23,11 @@ $q_wo = mysqli_query($koneksi, "SELECT sw.*, wh.nama_wo FROM tbservis_workorder 
 $q_temuan = mysqli_query($koneksi, "SELECT * FROM tbservis_pending_items WHERE no_service='$rs' ORDER BY FIELD(status_approval,'pending','disetujui','ditolak'), id");
 $q_barang = mysqli_query($koneksi, "SELECT b.*, i.namaitem FROM tblservis_barang b
     LEFT JOIN tblitem i ON b.no_item = i.noitem
-    WHERE b.no_service='$rs' ORDER BY b.nobaris");
+    WHERE b.no_service='$rs' AND b.kd_cabang IN ('{$ref_service_data['kd_cabang']}','') ORDER BY b.nobaris");
 require_once __DIR__ . '/../_include_nama_jasa.php';
 $q_jasa = mysqli_query($koneksi, "SELECT j.*, i.namaitem FROM tblservis_jasa j
     LEFT JOIN tblitem i ON j.no_item = i.noitem
-    WHERE j.no_service='$rs' ORDER BY j.nobaris");
+    WHERE j.no_service='$rs' AND j.kd_cabang IN ('{$ref_service_data['kd_cabang']}','') ORDER BY j.nobaris");
 
 $rows_keluhan = $q_keluhan ? mysqli_fetch_all($q_keluhan, MYSQLI_ASSOC) : [];
 $rows_wo      = $q_wo ? mysqli_fetch_all($q_wo, MYSQLI_ASSOC) : [];

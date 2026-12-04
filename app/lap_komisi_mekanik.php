@@ -42,44 +42,44 @@ if ($show) {
     $sql = "
     SELECT
         mek.kode_mek,
-        COUNT(DISTINCT mek.no_service)                                         AS jml_service,
+        COUNT(DISTINCT mek.kd_cabang, mek.no_service)                                         AS jml_service,
         SUM(mek.subtotal_jasa * 0.20 / GREATEST(mek.jml_mk, 1))              AS komisi_jasa,
         SUM(mek.laba_barang   * 0.05 / GREATEST(mek.jml_mk, 1))              AS komisi_barang
     FROM (
-        SELECT s.no_service, slot.kode_mek, s.subtotal_jasa,
+        SELECT s.no_service, s.kd_cabang, slot.kode_mek, s.subtotal_jasa,
             COALESCE(lb.laba_barang, 0) AS laba_barang,
             ((s.mekanik1 IS NOT NULL AND s.mekanik1<>'') + (s.mekanik2 IS NOT NULL AND s.mekanik2<>'') +
              (s.mekanik3 IS NOT NULL AND s.mekanik3<>'') + (s.mekanik4 IS NOT NULL AND s.mekanik4<>'')) AS jml_mk
         FROM tblservice s
         JOIN (
-            SELECT no_service, mekanik1 AS kode_mek FROM tblservice
+            SELECT no_service, kd_cabang, mekanik1 AS kode_mek FROM tblservice
                 WHERE tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
                   AND status_servis = 'bayar' AND mekanik1 IS NOT NULL AND mekanik1 <> ''
             UNION ALL
-            SELECT no_service, mekanik2 FROM tblservice
+            SELECT no_service, kd_cabang, mekanik2 FROM tblservice
                 WHERE tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
                   AND status_servis = 'bayar' AND mekanik2 IS NOT NULL AND mekanik2 <> ''
             UNION ALL
-            SELECT no_service, mekanik3 FROM tblservice
+            SELECT no_service, kd_cabang, mekanik3 FROM tblservice
                 WHERE tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
                   AND status_servis = 'bayar' AND mekanik3 IS NOT NULL AND mekanik3 <> ''
             UNION ALL
-            SELECT no_service, mekanik4 FROM tblservice
+            SELECT no_service, kd_cabang, mekanik4 FROM tblservice
                 WHERE tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
                   AND status_servis = 'bayar' AND mekanik4 IS NOT NULL AND mekanik4 <> ''
-        ) slot ON slot.no_service = s.no_service
+        ) slot ON slot.no_service = s.no_service AND slot.kd_cabang = s.kd_cabang
         LEFT JOIN (
-            SELECT sb.no_service,
+            SELECT sb.no_service, sb.kd_cabang,
                    SUM(GREATEST(sb.total - sb.quantity * {$hpp_expr}, 0)) AS laba_barang
             FROM tblservis_barang sb
             LEFT JOIN tblitem ti ON ti.noitem = sb.no_item
-            WHERE sb.no_service IN (
-                SELECT no_service FROM tblservice
+            WHERE (sb.no_service, sb.kd_cabang) IN (
+                SELECT no_service, kd_cabang FROM tblservice
                 WHERE tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
                   AND status_servis = 'bayar'
             )
-            GROUP BY sb.no_service
-        ) lb ON lb.no_service = s.no_service
+            GROUP BY sb.no_service, sb.kd_cabang
+        ) lb ON lb.no_service = s.no_service AND lb.kd_cabang = s.kd_cabang
         WHERE s.tanggal BETWEEN '$tgl_dari_esc' AND '$tgl_sampai_esc'
           AND s.status_servis = 'bayar'
     ) mek

@@ -46,7 +46,7 @@ if ($mode === 'batch') {
         JOIN tblservice s ON sb.no_service = s.no_service AND sb.kd_cabang = s.kd_cabang
         WHERE s.status_servis = 'bayar'
         AND NOT EXISTS (SELECT 1 FROM tbstok st WHERE st.no_transaksi = sb.no_service AND st.tipe = '4')
-        GROUP BY sb.no_service
+        GROUP BY sb.no_service, sb.kd_cabang
         LIMIT $batch_size
     ");
 
@@ -57,7 +57,7 @@ if ($mode === 'batch') {
         $tgl    = mysqli_real_escape_string($koneksi, $srv['tanggal'] ?: date('Y-m-d'));
         $kd_cab = mysqli_real_escape_string($koneksi, $srv['kd_cabang']);
 
-        $q_items = mysqli_query($koneksi, "SELECT no_item, quantity FROM tblservis_barang WHERE no_service='$no_srv'");
+        $q_items = mysqli_query($koneksi, "SELECT no_item, quantity FROM tblservis_barang WHERE no_service='$no_srv' AND kd_cabang='$kd_cab'");
         $vals = [];
         while ($item = mysqli_fetch_assoc($q_items)) {
             $no_item = mysqli_real_escape_string($koneksi, $item['no_item']);

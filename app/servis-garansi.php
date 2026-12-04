@@ -62,12 +62,12 @@
     // --------------------
 
     // Fallback if index.php passes no_service instead of snoserv
-    if (empty($no_service) && isset($_GET['no_service'])) { $no_service = mysqli_real_escape_string($koneksi, $_GET['no_service']); }
+    if (empty($no_service)) { $no_service = mysqli_real_escape_string($koneksi, $_GET['snoserv'] ?? $_GET['no_service'] ?? ''); }
 
     // Guard: redirect to RST page if service already finished/paid
     if (!empty($no_service)) {
         $__ns = mysqli_real_escape_string($koneksi, $no_service);
-        $__q = mysqli_query($koneksi, "SELECT status_servis FROM tblservice WHERE no_service='".$__ns."' LIMIT 1");
+        $__q = mysqli_query($koneksi, "SELECT status_servis FROM tblservice WHERE no_service='".$__ns."' AND kd_cabang='$kd_cabang' LIMIT 1");
         if ($__q && ($__r = mysqli_fetch_assoc($__q))) {
             $__st = strtolower($__r['status_servis'] ?? '');
             if ($__st === 'selesai' || $__st === 'bayar') {
@@ -89,7 +89,7 @@
     
     if(!empty($ref_service)) {
         $ref_service_escaped = mysqli_real_escape_string($koneksi, $ref_service);
-        $q_ref = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$ref_service_escaped'");
+        $q_ref = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$ref_service_escaped' ORDER BY (kd_cabang='$kd_cabang') DESC LIMIT 1");
         if($q_ref && mysqli_num_rows($q_ref) > 0) {
             $ref_service_data = mysqli_fetch_assoc($q_ref);
 
@@ -103,11 +103,11 @@
         // Buka ulang garansi yang sudah dibuat: ref_service tidak ada di URL,
         // ambil dari kolom ref_no_service_original yang tersimpan di tblservice.
         $ns_esc = mysqli_real_escape_string($koneksi, $no_service);
-        $q_self = mysqli_query($koneksi, "SELECT ref_no_service_original FROM tblservice WHERE no_service='$ns_esc'");
+        $q_self = mysqli_query($koneksi, "SELECT ref_no_service_original FROM tblservice WHERE no_service='$ns_esc' AND kd_cabang='$kd_cabang'");
         if ($q_self && ($row_self = mysqli_fetch_assoc($q_self)) && !empty($row_self['ref_no_service_original'])) {
             $ref_service = $row_self['ref_no_service_original'];
             $ref_service_escaped = mysqli_real_escape_string($koneksi, $ref_service);
-            $q_ref = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$ref_service_escaped'");
+            $q_ref = mysqli_query($koneksi, "SELECT * FROM tblservice WHERE no_service='$ref_service_escaped' ORDER BY (kd_cabang='$kd_cabang') DESC LIMIT 1");
             if ($q_ref && mysqli_num_rows($q_ref) > 0) {
                 $ref_service_data = mysqli_fetch_assoc($q_ref);
             }
