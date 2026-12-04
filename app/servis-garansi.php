@@ -469,10 +469,10 @@
 
             // Insert with discount columns
             mysqli_query($koneksi, "INSERT INTO tblservis_barang
-                (no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
+                (kd_cabang, no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
                  diskon_source, diskon_persen, diskon_nominal, id_promo)
                 VALUES
-                ('$no_service', '$nobaris_brg', '$kd', '$qty', 0, '$harga', '$diskon_persen', '$subtotal',
+                ('$kd_cabang', '$no_service', '$nobaris_brg', '$kd', '$qty', 0, '$harga', '$diskon_persen', '$subtotal',
                  '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
             if($diskon_source === 'promo' && isset($disc) && function_exists('wireLogPromoUsage')) { wireLogPromoUsage($koneksi, $disc, $no_service, 'barang', $kd); }
         }
@@ -495,10 +495,10 @@
             $pc_ket     = '[PART-CUST: ' . $pc_nama . ' | ' . ($pc_merek ?: '-') . ' | ' . $pc_kondisi . ']';
             if (!empty($pc_nama)) {
                 mysqli_query($koneksi, "INSERT INTO tblservis_barang
-                    (no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
+                    (kd_cabang, no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total,
                      diskon_source, diskon_persen, diskon_nominal, id_promo, keterangan, asal_barang)
                     VALUES
-                    ('$no_service_esc_pc', 0, 'PART-CUST', $pc_qty, 0, $pc_harga, 0, $pc_total,
+                    ('$kd_cabang', '$no_service_esc_pc', 0, 'PART-CUST', $pc_qty, 0, $pc_harga, 0, $pc_total,
                      'none', 0, 0, 0, '$pc_ket', 'PART-CUST')");
             }
         }
@@ -571,17 +571,17 @@
 
             if ($has_waktu) {
                 mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                    (no_service, nobaris, no_item, harga, waktu, potongan, total,
+                    (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total,
                      diskon_source, diskon_persen, diskon_nominal, id_promo, keterangan)
                     VALUES
-                    ('$no_service', '$nobaris_jasa', '$kdj', '$harga', '$waktu', '$diskon_persen', '$total',
+                    ('$kd_cabang', '$no_service', '$nobaris_jasa', '$kdj', '$harga', '$waktu', '$diskon_persen', '$total',
                      '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo, '$keterangan_jasa')");
             } else {
                 mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                    (no_service, nobaris, no_item, harga, potongan, total,
+                    (kd_cabang, no_service, nobaris, no_item, harga, potongan, total,
                      diskon_source, diskon_persen, diskon_nominal, id_promo, keterangan)
                     VALUES
-                    ('$no_service', '$nobaris_jasa', '$kdj', '$harga', '$diskon_persen', '$total',
+                    ('$kd_cabang', '$no_service', '$nobaris_jasa', '$kdj', '$harga', '$diskon_persen', '$total',
                      '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo, '$keterangan_jasa')");
             }
             if($diskon_source === 'promo' && isset($disc) && function_exists('wireLogPromoUsage')) { wireLogPromoUsage($koneksi, $disc, $no_service, 'jasa', $kdj); }
@@ -768,14 +768,14 @@
                                 $check_jasa_waktu = mysqli_query($koneksi, "SHOW COLUMNS FROM tblservis_jasa LIKE 'waktu'");
                                 if(mysqli_num_rows($check_jasa_waktu) > 0) {
                                     mysqli_query($koneksi,"INSERT INTO tblservis_jasa
-                                                          (no_service, nobaris, no_item, harga, waktu, potongan, total)
+                                                          (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total)
                                                           VALUES
-                                                          ('$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '{$detail['harga']}', '$waktu', '100', '0')");
+                                                          ('$kd_cabang', '$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '{$detail['harga']}', '$waktu', '100', '0')");
                                 } else {
                                     mysqli_query($koneksi,"INSERT INTO tblservis_jasa
-                                                          (no_service, nobaris, no_item, harga, potongan, total)
+                                                          (kd_cabang, no_service, nobaris, no_item, harga, potongan, total)
                                                           VALUES
-                                                          ('$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '{$detail['harga']}', '100', '0')");
+                                                          ('$kd_cabang', '$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '{$detail['harga']}', '100', '0')");
                                 }
                             }
                         } else {
@@ -792,9 +792,9 @@
 
                                 // Garansi - gratis (potongan 100%)
                                 mysqli_query($koneksi,"INSERT INTO tblservis_barang
-                                                      (no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total)
+                                                      (kd_cabang, no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total)
                                                       VALUES
-                                                      ('$no_service', '$nobaris_brg', '{$detail['kode_barang']}', '{$detail['jumlah']}', '0', '{$detail['harga']}', '100', '0')");
+                                                      ('$kd_cabang', '$no_service', '$nobaris_brg', '{$detail['kode_barang']}', '{$detail['jumlah']}', '0', '{$detail['harga']}', '100', '0')");
                             }
                         }
                     }
@@ -1061,6 +1061,11 @@
 
             // F2-A: DP pending mengurangi sisa yang wajib dibayar sekarang (Q9)
             $dp_pending_total_pay = function_exists('getDpPendingTotal') ? getDpPendingTotal($koneksi, $no_service) : 0;
+            // DP dibatasi total item saat dicatat; diskon di kasir bisa membuat tagihan lebih kecil dari DP.
+            if ($dp_pending_total_pay > $net_pay + 0.5) {
+                echo "<script>window.alert('DP Rp " . number_format($dp_pending_total_pay, 0, ',', '.') . " melebihi total setelah diskon/PPN Rp " . number_format($net_pay, 0, ',', '.') . ". Batalkan DP, lalu catat ulang sesuai total.'); window.history.back();</script>";
+                exit;
+            }
             $total_akhir_required = max(0, $total_akhir - $dp_pending_total_pay);
             $kembalian = $jumlah_bayar - $total_akhir_required;
 

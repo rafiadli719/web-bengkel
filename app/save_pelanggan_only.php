@@ -100,15 +100,15 @@ try {
                        informasi_sumber = ?, 
                        bl_pajak = ?, 
                        th_pajak = ?, 
-                       merek_id = ?, 
-                       tipe_id = ?, 
-                       jenis_id = ?, 
-                       warna_id = ?";
+                       tipe_id = CASE WHEN ? IS NOT NULL THEN ? WHEN ? IS NULL OR ? = merek_id THEN tipe_id ELSE NULL END,
+                       merek_id = COALESCE(?, merek_id), 
+                       jenis_id = COALESCE(?, jenis_id), 
+                       warna_id = COALESCE(?, warna_id)";
         
         $params = [$nama, $alamat, $kota, $provinsi, $nowa, $patokan, $tgl_lahir_formatted, 
                   $gender, $valid_tgl_lahir, $info_sumber, $bulan_pajak, $tahun_pajak, 
-                  $merek_id, $tipe_id, $jenis_id, $warna_id];
-        $types = "ssssssssssssssss";
+                  $tipe_id, $tipe_id, $merek_id, $merek_id, $merek_id, $jenis_id, $warna_id];
+        $types = "sssssssssssssssssss";
         
         if (!empty($google_maps)) {
             $update_sql .= ", link_gmaps = ?";
@@ -209,8 +209,19 @@ try {
             throw new Exception("Gagal menyimpan data kendaraan: " . $vehicle_error);
         }
     } else {
-        $update_vehicle = mysqli_prepare($koneksi, "UPDATE tblkendaraan SET pemilik = ?, alamat = ?, kode_merek = ?, tipe = ?, kode_tipe = ?, jenis = ?, kode_jenis = ?, warna = ?, kode_warna = ?, tahun_buat = ? WHERE nopolisi = ?");
-        mysqli_stmt_bind_param($update_vehicle, "ssisisisiss", $customer_code, $alamat_kendaraan, $merek_id, $tipe_nama, $tipe_id, $jenis_nama, $jenis_id, $warna_nama, $warna_id, $tahun_buat, $nopol);
+        // Pilihan motor yang kosong tidak menimpa data lama. Tipe dikosongkan hanya kalau merek diganti.
+        // Urutan SET penting: MySQL menghitung dari kiri, tipe harus sebelum kode_merek.
+        $update_vehicle = mysqli_prepare($koneksi, "UPDATE tblkendaraan SET pemilik = ?, alamat = ?,
+                                        tipe = CASE WHEN ? <> 0 THEN ? WHEN ? = 0 OR ? = kode_merek THEN tipe ELSE '' END,
+                                        kode_tipe = CASE WHEN ? <> 0 THEN ? WHEN ? = 0 OR ? = kode_merek THEN kode_tipe ELSE 0 END,
+                                        kode_merek = COALESCE(NULLIF(?, 0), kode_merek),
+                                        jenis = COALESCE(NULLIF(?, ''), jenis), kode_jenis = COALESCE(NULLIF(?, 0), kode_jenis),
+                                        warna = COALESCE(NULLIF(?, ''), warna), kode_warna = COALESCE(NULLIF(?, 0), kode_warna),
+                                        tahun_buat = ? WHERE nopolisi = ?");
+        mysqli_stmt_bind_param($update_vehicle, "ssisiiiiiiisisiss", $customer_code, $alamat_kendaraan,
+                               $tipe_id, $tipe_nama, $merek_id, $merek_id,
+                               $tipe_id, $tipe_id, $merek_id, $merek_id,
+                               $merek_id, $jenis_nama, $jenis_id, $warna_nama, $warna_id, $tahun_buat, $nopol);
         mysqli_stmt_execute($update_vehicle);
         mysqli_stmt_close($update_vehicle);
     }

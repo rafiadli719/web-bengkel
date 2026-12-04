@@ -77,9 +77,8 @@
                                 $nama_service = "JEMPUT ANTAR MOTOR";
                             }
                         } else {
-                            $get_service = mysqli_query($koneksi,"SELECT nama_wo FROM tbworkorderheader WHERE kode_wo='{$tampil['no_item']}'");
-                            $service_data = mysqli_fetch_array($get_service);
-                            $nama_service = $service_data['nama_wo'] ?? $tampil['no_item'];
+                            require_once __DIR__ . '/../_include_nama_jasa.php';
+                            $nama_service = fm_nama_jasa($koneksi, $tampil['no_item']);
                         }
                 ?>
                 <tr id="row-jasa-<?php echo $tampil['id']; ?>">

@@ -115,6 +115,8 @@ $q_ref_jasa = mysqli_query($koneksi, "SELECT sj.*,
     ORDER BY sj.id ASC");
 if($q_ref_jasa) {
     while($row = mysqli_fetch_assoc($q_ref_jasa)) {
+        require_once __DIR__ . '/../_include_nama_jasa.php';
+        $row['nama_display'] = fm_nama_jasa($koneksi, $row['no_item']);
         $ref_jasa[] = $row;
         $ref_total_jasa += floatval($row['total'] ?? 0);
         $ref_total_waktu += intval($row['waktu'] ?? 0);

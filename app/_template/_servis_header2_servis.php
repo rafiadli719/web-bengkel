@@ -78,11 +78,8 @@
                                             while ($tampil = mysqli_fetch_array($sql)) {
                                                 $no++;
                                                 $no_item=$tampil['no_item'];
-                                                $cari_kd=mysqli_query($koneksi,"SELECT namaitem 
-                                                                                FROM tblitem_jasa 
-                                                                                WHERE noitem='$no_item'");			
-                                                $tm_cari=mysqli_fetch_array($cari_kd);
-                                                $namaitem_tbl=$tm_cari['namaitem'];				 
+                                                require_once __DIR__ . '/../_include_nama_jasa.php';
+                                                $namaitem_tbl=fm_nama_jasa($koneksi,$no_item);				 
                                         ?>
                                         <tr>
                                             <td class="center">

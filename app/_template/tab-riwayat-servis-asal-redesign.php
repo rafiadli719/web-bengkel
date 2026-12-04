@@ -24,6 +24,7 @@ $q_temuan = mysqli_query($koneksi, "SELECT * FROM tbservis_pending_items WHERE n
 $q_barang = mysqli_query($koneksi, "SELECT b.*, i.namaitem FROM tblservis_barang b
     LEFT JOIN tblitem i ON b.no_item = i.noitem
     WHERE b.no_service='$rs' ORDER BY b.nobaris");
+require_once __DIR__ . '/../_include_nama_jasa.php';
 $q_jasa = mysqli_query($koneksi, "SELECT j.*, i.namaitem FROM tblservis_jasa j
     LEFT JOIN tblitem i ON j.no_item = i.noitem
     WHERE j.no_service='$rs' ORDER BY j.nobaris");
@@ -236,7 +237,7 @@ $total_asal        = $total_barang_asal + $total_jasa_asal;
                 <tbody>
                 <?php foreach ($rows_jasa as $j): ?>
                     <tr>
-                        <td><?= htmlspecialchars($j['namaitem'] ?? $j['no_item']) ?></td>
+                        <td><?= htmlspecialchars(fm_nama_jasa($koneksi, $j['no_item'])) ?></td>
                         <td class="text-center"><?= (int)$j['waktu'] ?> mnt</td>
                         <td class="text-right">Rp <?= number_format((float)$j['harga'], 0, ',', '.') ?></td>
                         <td class="text-right"><strong>Rp <?= number_format((float)$j['total'], 0, ',', '.') ?></strong></td>

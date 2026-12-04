@@ -20,6 +20,8 @@ $count_jasa = 0;
 $items_jasa = [];
 if($sql_jasa) {
     while($row = mysqli_fetch_array($sql_jasa)) {
+        require_once __DIR__ . '/../_include_nama_jasa.php';
+        $row['nama_display'] = fm_nama_jasa($koneksi, $row['no_item']);
         $items_jasa[] = $row;
         $total_jasa += $row['total'];
         $total_waktu += $row['waktu'] ?? 0;

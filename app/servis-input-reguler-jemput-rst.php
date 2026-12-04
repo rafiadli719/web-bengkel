@@ -106,9 +106,9 @@
 
                         // Insert to tblservis_jasa
                         mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                                                (no_service, nobaris, no_item, harga, waktu, potongan, total)
+                                                (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total)
                                                 VALUES
-                                                ('$no_service', '$next_nobaris', 'JEMPUT-ANTAR', '$tarif_jemput', '0', '0', '$tarif_jemput')");
+                                                ('$kd_cabang', '$no_service', '$next_nobaris', 'JEMPUT-ANTAR', '$tarif_jemput', '0', '0', '$tarif_jemput')");
 
                         echo "<script>
                             alert('Tarif jemput antar berhasil ditambahkan ke Item Jasa!');
@@ -208,9 +208,9 @@
 
                             // 5. Simpan ke database
                             mysqli_query($koneksi, "INSERT INTO tblservis_barang
-                                                    (no_service, nobaris, no_item, harga_jual, quantity, qty_retur, potongan, total)
+                                                    (kd_cabang, no_service, nobaris, no_item, harga_jual, quantity, qty_retur, potongan, total)
                                                     VALUES
-                                                    ('$no_service', '$nobaris_brg', '$txtkdbarang', '$txthargabarang', '$txtqty', '0', '$txtpot', '$subtotal')");
+                                                    ('$kd_cabang', '$no_service', '$nobaris_brg', '$txtkdbarang', '$txthargabarang', '$txtqty', '0', '$txtpot', '$subtotal')");
 
                             echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=$no_service&kd=&kdjasa=$txtcarisrv&kdwo=$txtcariwo');</script>";
                         }
@@ -250,9 +250,9 @@
             $nobaris_jasa = $nobaris_jasa_data['next_nobaris'] ?? 1;
 
             mysqli_query($koneksi, "INSERT INTO tblservis_jasa
-                                    (no_service, nobaris, no_item, harga, waktu, potongan, total)
+                                    (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total)
                                     VALUES
-                                    ('$no_service', '$nobaris_jasa', '$txtkdsrv', '$txthargasrv', '$waktu', '$txtpotsrv', '$subtotal')");
+                                    ('$kd_cabang', '$no_service', '$nobaris_jasa', '$txtkdsrv', '$txthargasrv', '$waktu', '$txtpotsrv', '$subtotal')");
 
             echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=&kdwo=$txtcariwo');</script>";
         } else {
@@ -520,9 +520,9 @@
 
                         // Kolom waktu sudah pasti ada di tblservis_jasa
                         mysqli_query($koneksi,"INSERT INTO tblservis_jasa
-                                              (no_service, nobaris, no_item, harga, waktu, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
+                                              (kd_cabang, no_service, nobaris, no_item, harga, waktu, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
                                               VALUES
-                                              ('$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '$harga_jasa_wo', '$waktu', '$diskon_persen', '$total_jasa_wo', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
+                                              ('$kd_cabang', '$no_service', '$nobaris_jasa', '{$detail['kode_barang']}', '$harga_jasa_wo', '$waktu', '$diskon_persen', '$total_jasa_wo', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
                         if($diskon_source === 'promo' && isset($disc) && function_exists('wireLogPromoUsage')) { wireLogPromoUsage($koneksi, $disc, $no_service, 'jasa', $detail['kode_barang']); }
                     } else { // Barang
                         // Get next nobaris for barang
@@ -550,9 +550,9 @@
                         if($total_brg_wo < 0) { $total_brg_wo = 0; }
 
                         mysqli_query($koneksi,"INSERT INTO tblservis_barang
-                                              (no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
+                                              (kd_cabang, no_service, nobaris, no_item, quantity, qty_retur, harga_jual, potongan, total, diskon_source, diskon_persen, diskon_nominal, id_promo)
                                               VALUES
-                                              ('$no_service', '$nobaris_brg', '{$detail['kode_barang']}', '$qty_brg_wo', '0', '$harga_brg_wo', '$diskon_persen', '$total_brg_wo', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
+                                              ('$kd_cabang', '$no_service', '$nobaris_brg', '{$detail['kode_barang']}', '$qty_brg_wo', '0', '$harga_brg_wo', '$diskon_persen', '$total_brg_wo', '$diskon_source', '$diskon_persen', '$diskon_nominal', $id_promo)");
                         if($diskon_source === 'promo' && isset($disc) && function_exists('wireLogPromoUsage')) { wireLogPromoUsage($koneksi, $disc, $no_service, 'barang', $detail['kode_barang']); }
                     }
                 }

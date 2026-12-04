@@ -680,6 +680,11 @@
 
             // F2-A: DP pending mengurangi sisa yang wajib dibayar sekarang (Q9)
             $dp_pending_total_pay = function_exists('getDpPendingTotal') ? getDpPendingTotal($koneksi, $no_service) : 0;
+            // DP dibatasi total item saat dicatat; diskon di kasir bisa membuat tagihan lebih kecil dari DP.
+            if ($dp_pending_total_pay > $net_pay + 0.5) {
+                echo "<script>window.alert('DP Rp " . number_format($dp_pending_total_pay, 0, ',', '.') . " melebihi total setelah diskon/PPN Rp " . number_format($net_pay, 0, ',', '.') . ". Batalkan DP, lalu catat ulang sesuai total.'); window.history.back();</script>";
+                exit;
+            }
             $net_pay_required = max(0, $net_pay - $dp_pending_total_pay);
             $kembalian_pay = $txtbayar - $net_pay_required;
 
