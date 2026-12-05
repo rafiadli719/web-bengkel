@@ -20,6 +20,11 @@
 			@mysqli_query($koneksi, "SET @kd_cabang_filter = '$_kd_f'");
 		}
 	}
+	// Izin halaman Data Master (barang, pelanggan, supplier, dst.)
+	if ($koneksi && is_file(__DIR__ . '/../app/_include_izin_halaman_master.php')) {
+		require_once __DIR__ . '/../app/_include_izin_halaman_master.php';
+		fm_jaga_halaman_master($koneksi);
+	}
 	// Helper kop dokumen per cabang (fm_kop_query)
 	if (is_file(__DIR__ . '/kop_cabang.php')) { require_once __DIR__ . '/kop_cabang.php'; }
 	if (mysqli_connect_errno()){
