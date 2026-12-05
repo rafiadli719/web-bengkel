@@ -12,6 +12,12 @@ return [
         'permission' => 'dashboard_read'
     ],
     [
+        'title' => 'Cek Harga',
+        'url' => 'cek-harga.php',
+        'icon' => 'fa-tags',
+        'permission' => 'dashboard_read'
+    ],
+    [
         'title' => 'Lapor Masalah',
         'url' => 'issue_add.php',
         'icon' => 'fa-exclamation-triangle',
