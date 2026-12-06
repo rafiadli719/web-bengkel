@@ -1,4 +1,5 @@
 <?php
+// Penjaga izin halaman. Peta transaksi/laporan/AJAX ada di _include_izin_halaman_transaksi.php.
 // Izin lihat/pakai halaman Data Master. Izin tulis barang/supplier tetap di _include_guard_master.php.
 // Dipanggil dari config/koneksi.php, jadi berlaku
 // untuk file di app/ yang terdaftar di bawah (halaman, tambah, edit, hapus, simpan).
@@ -33,7 +34,8 @@ if (!function_exists('fm_jaga_halaman_master')) {
             'master_karyawan_read' => 'master_karyawan master_karyawan_add master_karyawan_edit',
             'master_keluhan_read' => 'master-keluhan-crud',
             'master_posisi_read' => 'master-posisi',
-            'master_read' => 'access-sync access-sync-monitor access-sync-report master_perusahaan',
+            'master_read' => 'access-sync access-sync-monitor master_perusahaan',
+            'master_read|laporan_menu_read' => 'access-sync-report',
             'master_temuan_mapping_jasa_read' => 'master-temuan-mapping-jasa master-temuan-mapping-jasa-add',
             'master_temuan_mapping_read' => 'master-temuan-mapping master-temuan-mapping-add',
             'master_temuan_read' => 'master-temuan',
@@ -70,11 +72,19 @@ if (!function_exists('fm_jaga_halaman_master')) {
     function fm_jaga_halaman_master($koneksi)
     {
         $script = realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? ''));
-        if ($script === false || strcasecmp(dirname($script), (string) realpath(__DIR__)) !== 0) {
+        $app = (string) realpath(__DIR__);
+        if ($script === false || strncasecmp($script, $app . DIRECTORY_SEPARATOR, strlen($app) + 1) !== 0) {
             return;
         }
         // strtolower: di Windows BARANG.PHP menjalankan file yang sama.
-        $butuh = fm_izin_halaman_master(strtolower(basename($script, '.' . pathinfo($script, PATHINFO_EXTENSION))));
+        $rel = strtolower(str_replace('\\', '/', substr($script, strlen($app) + 1)));
+        $nama = substr($rel, 0, strlen($rel) - strlen(pathinfo($rel, PATHINFO_EXTENSION)) - 1);
+        $ajax = strncmp($nama, '_ajax/', 6) === 0;
+        if (strpos($nama, '/') !== false && !$ajax) {
+            return;
+        }
+        require_once __DIR__ . '/_include_izin_halaman_transaksi.php';
+        $butuh = fm_izin_halaman_master($nama) ?: fm_izin_halaman_transaksi($nama);
         if (!$butuh) {
             return;
         }
@@ -82,17 +92,26 @@ if (!function_exists('fm_jaga_halaman_master')) {
             session_start();
         }
         if (empty($_SESSION['_iduser'])) {
-            header('Location: ../login.php');
+            if ($ajax) {
+                http_response_code(401);
+                exit('Silakan login terlebih dahulu.');
+            }
+            header('Location: ' . (strpos($nama, '/') === false ? '' : '../') . '../login.php');
             exit;
         }
         require_once __DIR__ . '/_include_menu_rbac.php';
         $punya = getUserPermissions($koneksi, $_SESSION['_iduser']);
         foreach ($butuh as $izin) {
-            if (hasRbacPermission($punya, $izin)) {
+            if ($izin === '@approver' ? fm_approver_pembelian($koneksi, $_SESSION['_iduser']) : hasRbacPermission($punya, $izin)) {
                 return;
             }
         }
-        $tujuan = '403.php?permission=' . urlencode($butuh[0]);
+        if ($ajax) {
+            http_response_code(403);
+            header('Content-Type: application/json');
+            exit(json_encode(['success' => false, 'status' => 'error', 'message' => 'Anda tidak punya izin untuk aksi ini.']));
+        }
+        $tujuan = (strpos($nama, '/') === false ? '' : '../') . '403.php?permission=' . urlencode($butuh[0]);
         if (headers_sent()) {
             echo '<script>window.location.replace(' . json_encode($tujuan) . ');</script>';
         } else {

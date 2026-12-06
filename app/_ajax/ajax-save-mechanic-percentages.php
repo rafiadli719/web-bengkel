@@ -9,7 +9,7 @@ if(empty($_SESSION['_iduser'])){
 
 $kd_cabang = $_SESSION['_cabang'];
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_POST['no_service']) || empty($_POST['no_service'])) {
     echo json_encode(['success' => false, 'message' => 'Nomor service tidak valid']);

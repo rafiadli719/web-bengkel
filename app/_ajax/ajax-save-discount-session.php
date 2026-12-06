@@ -8,6 +8,7 @@
  * @author Claude AI
  * @date 2026-01-05
  */
+include __DIR__ . '/../../config/koneksi.php'; // penjaga izin halaman
 
 session_start();
 header('Content-Type: application/json');

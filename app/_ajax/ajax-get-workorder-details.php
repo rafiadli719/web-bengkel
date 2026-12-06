@@ -7,7 +7,7 @@ if(empty($_SESSION['_iduser'])){
     exit;
 }
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_POST['kode_wo']) || empty($_POST['kode_wo'])) {
     echo json_encode(['success' => false, 'message' => 'Kode work order tidak valid']);

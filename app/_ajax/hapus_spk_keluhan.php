@@ -7,7 +7,7 @@ if(empty($_SESSION['_iduser'])){
     exit();
 }
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 // Set header untuk JSON response
 header('Content-Type: application/json');

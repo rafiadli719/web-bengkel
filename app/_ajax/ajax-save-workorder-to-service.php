@@ -7,7 +7,7 @@ if(empty($_SESSION['_iduser'])){
     exit;
 }
 
-include "../config/koneksi.php";
+include __DIR__ . "/../../config/koneksi.php";
 
 if (!isset($_POST['kode_wo']) || !isset($_POST['no_service'])) {
     echo json_encode(['success' => false, 'message' => 'Parameter tidak lengkap']);
