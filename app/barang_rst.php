@@ -34,10 +34,10 @@
 		$bulan_skr=date('m');
 		$thn_skr=date('Y');
 
-        $txtkey= mysqli_real_escape_string($koneksi, $_GET['_key']);
-        $txtcari= mysqli_real_escape_string($koneksi, $_GET['_cari']);
-        $txturut= mysqli_real_escape_string($koneksi, $_GET['_urut']);
-        $txtflt= mysqli_real_escape_string($koneksi, $_GET['_flt']);
+        $txtkey= mysqli_real_escape_string($koneksi, $_GET['_key'] ?? '');
+        $txtcari= mysqli_real_escape_string($koneksi, $_GET['_cari'] ?? '');
+        $txturut= mysqli_real_escape_string($koneksi, $_GET['_urut'] ?? '');
+        $txtflt= mysqli_real_escape_string($koneksi, $_GET['_flt'] ?? '');
 
 
         if($txtflt=='asc') {
@@ -50,6 +50,9 @@
 
 
     // Cari ================
+        // Tanpa parameter: cari di semua kolom, urut nama item.
+        $sql_cari="";
+        $sql_urut="namaitem";
         if($txtcari=='') {
             $sql_cari="";
         } else {
@@ -77,7 +80,7 @@
             $sql_urut="namaitem";
         }
         if($txturut=='36') {
-            $sql_urut="";
+            $sql_urut="namaitem";
         }
         if($txturut=='37') {
             $sql_urut="namajenis";
