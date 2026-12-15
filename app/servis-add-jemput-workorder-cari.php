@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -171,7 +172,7 @@
 								Cari Work Order
 								<small>
 									<i class="ace-icon fa fa-angle-double-right"></i>
-									Pilih work order untuk service jemput <?php echo $no_service; ?>
+									Pilih work order untuk service jemput <?php echo fm_h($no_service); ?>
 								</small>
 							</h1>
 						</div>
@@ -181,16 +182,16 @@
                                 <div class="row">
 									<div class="col-xs-6">
 										<form class="form-search" action="" method="get">
-                                            <input type="hidden" name="snoserv" value="<?php echo $no_service; ?>" />
-                                            <input type="hidden" name="_urut" value="<?php echo $_urut; ?>" />
-                                            <input type="hidden" name="_flt" value="<?php echo $_flt; ?>" />
+                                            <input type="hidden" name="snoserv" value="<?php echo fm_h($no_service); ?>" />
+                                            <input type="hidden" name="_urut" value="<?php echo fm_h($_urut); ?>" />
+                                            <input type="hidden" name="_flt" value="<?php echo fm_h($_flt); ?>" />
 											<span class="input-icon">
-												<input type="text" placeholder="Cari work order ..." class="nav-search-input" id="_cari" name="_cari" value="<?php echo $_cari; ?>" autocomplete="off" />
+												<input type="text" placeholder="Cari work order ..." class="nav-search-input" id="_cari" name="_cari" value="<?php echo fm_h($_cari); ?>" autocomplete="off" />
 												<i class="ace-icon fa fa-search nav-search-icon"></i>
 											</span>
-                                            <input type="text" class="hide" id="_key" name="_key" value="<?php echo $_key; ?>" />
+                                            <input type="text" class="hide" id="_key" name="_key" value="<?php echo fm_h($_key); ?>" />
 											<input class="btn btn-purple btn-sm" type="submit" value="Cari" />
-                                            <a href="servis-input-reguler-jemput.php?snoserv=<?php echo $no_service; ?>" class="btn btn-warning btn-sm">Kembali</a>
+                                            <a href="servis-input-reguler-jemput.php?snoserv=<?php echo fm_h($no_service); ?>" class="btn btn-warning btn-sm">Kembali</a>
 										</form>
 									</div>
 								</div>
@@ -198,7 +199,7 @@
 								<div class="row">
 									<div class="col-xs-12">
 										<div class="table-header">
-											Results for "<?php echo $_key; ?>"
+											Results for "<?php echo fm_h($_key); ?>"
 										</div>
 
 										<div>
@@ -246,7 +247,7 @@
                                                         <td class="center">
                                                             <div class="btn-group">
                                                                 <a class="btn btn-success btn-xs" 
-                                                                   href="servis-input-reguler-jemput.php?snoserv=<?php echo $no_service; ?>&kdwo=<?php echo $tampil['kode_wo']; ?>&tab=workorder">
+                                                                   href="servis-input-reguler-jemput.php?snoserv=<?php echo fm_h($no_service); ?>&kdwo=<?php echo $tampil['kode_wo']; ?>&tab=workorder">
                                                                     <i class="ace-icon fa fa-check bigger-120"></i>
                                                                     Pilih
                                                                 </a>

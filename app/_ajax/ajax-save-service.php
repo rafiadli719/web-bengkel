@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 include "../../config/koneksi.php";
 include "../function_servis.php";
@@ -16,25 +17,25 @@ try {
     // Get form data
     $no_service = $_POST['no_service'] ?? '';
     $tanggal = $_POST['tanggal'] ?? '';
-    $jam = $_POST['jam'] ?? '';
-    $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-    $no_polisi = $_POST['no_polisi'] ?? '';
-    $status_servis = $_POST['status_servis'] ?? 'datang';
-    $keluhan = $_POST['keluhan'] ?? '';
-    $catatan = $_POST['catatan'] ?? '';
+    $jam = fm_sql_str($_POST['jam'] ?? '');
+    $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+    $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
+    $status_servis = fm_sql_str($_POST['status_servis'] ?? 'datang');
+    $keluhan = fm_sql_str($_POST['keluhan'] ?? '');
+    $catatan = fm_sql_str($_POST['catatan'] ?? '');
     
     // Antrian data
-    $no_antrian = $_POST['no_antrian'] ?? '';
-    $prioritas_antrian = $_POST['prioritas_antrian'] ?? 'normal';
-    $estimasi_waktu = $_POST['estimasi_waktu'] ?? 0;
-    $catatan_antrian = $_POST['catatan_antrian'] ?? '';
+    $no_antrian = fm_sql_str($_POST['no_antrian'] ?? '');
+    $prioritas_antrian = fm_sql_str($_POST['prioritas_antrian'] ?? 'normal');
+    $estimasi_waktu = fm_sql_str($_POST['estimasi_waktu'] ?? 0);
+    $catatan_antrian = fm_sql_str($_POST['catatan_antrian'] ?? '');
     
     // Work order data
-    $no_workorder = $_POST['no_workorder'] ?? '';
+    $no_workorder = fm_sql_str($_POST['no_workorder'] ?? '');
     $tanggal_wo = $_POST['tanggal_wo'] ?? '';
     $estimasi_selesai = $_POST['estimasi_selesai'] ?? '';
     $prioritas_wo = $_POST['prioritas_wo'] ?? 'normal';
-    $deskripsi_pekerjaan = $_POST['deskripsi_pekerjaan'] ?? '';
+    $deskripsi_pekerjaan = fm_sql_str($_POST['deskripsi_pekerjaan'] ?? '');
     
     // Mechanic assignments
     $kepala_mekanik1 = $_POST['kepala_mekanik1'] ?? '';

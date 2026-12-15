@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
     session_start();
     if(empty($_SESSION['_iduser'])){
         header("location:../index.php");
@@ -172,7 +173,7 @@
                                                 <label>Dari Tanggal</label>
                                                 <div class="input-group">
                                                     <input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off"
-                                                        value="<?php echo $tgl_dari; ?>" data-date-format="dd/mm/yyyy" />
+                                                        value="<?php echo fm_h($tgl_dari); ?>" data-date-format="dd/mm/yyyy" />
                                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                                 </div>
                                             </div>
@@ -180,7 +181,7 @@
                                                 <label>Sampai Tanggal</label>
                                                 <div class="input-group">
                                                     <input class="form-control date-picker" id="id-date-picker-2" name="id-date-picker-2" type="text" autocomplete="off"
-                                                        value="<?php echo $tgl_sampai; ?>" data-date-format="dd/mm/yyyy" />
+                                                        value="<?php echo fm_h($tgl_sampai); ?>" data-date-format="dd/mm/yyyy" />
                                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                                 </div>
                                             </div>
@@ -205,7 +206,7 @@
                                                 <table class="table table-condensed">
                                                     <tr><td width="35%"><strong>Kode Barang</strong></td><td><?php echo htmlspecialchars($no_item_filter); ?></td></tr>
                                                     <tr><td><strong>Nama Barang</strong></td><td><?php echo htmlspecialchars($namaitem_result); ?></td></tr>
-                                                    <tr><td><strong>Periode</strong></td><td><?php echo $tgl_dari; ?> s/d <?php echo $tgl_sampai; ?></td></tr>
+                                                    <tr><td><strong>Periode</strong></td><td><?php echo fm_h($tgl_dari); ?> s/d <?php echo fm_h($tgl_sampai); ?></td></tr>
                                                     <tr><td><strong>Saldo Awal Periode</strong></td><td><strong class="text-primary"><?php echo number_format($saldo_awal,0,',','.'); ?></strong></td></tr>
                                                 </table>
                                             </div>

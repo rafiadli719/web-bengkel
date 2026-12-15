@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 /**
  * File: statistik_pelanggan_send_wa.php
  * Deskripsi: Handler untuk pengiriman WhatsApp ke pelanggan
@@ -14,7 +15,7 @@ include "../config/koneksi.php";
 include "class_whatsapp_automation.php";
 
 // Get parameter
-$no_pelanggan = $_GET['nopelanggan'] ?? '';
+$no_pelanggan = fm_sql_str($_GET['nopelanggan'] ?? '');
 
 if(empty($no_pelanggan)) {
     echo "<script>alert('Nomor pelanggan tidak valid!'); window.history.back();</script>";

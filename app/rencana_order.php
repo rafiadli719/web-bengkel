@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * RENCANA ORDER - Halaman List
  * Menampilkan daftar rencana order berdasarkan kalkulasi MIN/MAX
@@ -439,12 +440,12 @@ if(empty($_SESSION['_iduser'])){
                                     <ul class="pagination">
                                         <?php if ($page > 1) { ?>
                                         <li>
-                                            <a href="?page=1&limit=<?php echo $limit; ?>&status=<?php echo $filter_status; ?>">
+                                            <a href="?page=1&limit=<?php echo $limit; ?>&status=<?php echo fm_h($filter_status); ?>">
                                                 <i class="fa fa-angle-double-left"></i>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="?page=<?php echo $page - 1; ?>&limit=<?php echo $limit; ?>&status=<?php echo $filter_status; ?>">
+                                            <a href="?page=<?php echo $page - 1; ?>&limit=<?php echo $limit; ?>&status=<?php echo fm_h($filter_status); ?>">
                                                 <i class="fa fa-angle-left"></i>
                                             </a>
                                         </li>
@@ -457,7 +458,7 @@ if(empty($_SESSION['_iduser'])){
                                         for ($i = $start_page; $i <= $end_page; $i++) {
                                         ?>
                                         <li class="<?php echo $i == $page ? 'active' : ''; ?>">
-                                            <a href="?page=<?php echo $i; ?>&limit=<?php echo $limit; ?>&status=<?php echo $filter_status; ?>">
+                                            <a href="?page=<?php echo $i; ?>&limit=<?php echo $limit; ?>&status=<?php echo fm_h($filter_status); ?>">
                                                 <?php echo $i; ?>
                                             </a>
                                         </li>
@@ -465,12 +466,12 @@ if(empty($_SESSION['_iduser'])){
 
                                         <?php if ($page < $total_pages) { ?>
                                         <li>
-                                            <a href="?page=<?php echo $page + 1; ?>&limit=<?php echo $limit; ?>&status=<?php echo $filter_status; ?>">
+                                            <a href="?page=<?php echo $page + 1; ?>&limit=<?php echo $limit; ?>&status=<?php echo fm_h($filter_status); ?>">
                                                 <i class="fa fa-angle-right"></i>
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="?page=<?php echo $total_pages; ?>&limit=<?php echo $limit; ?>&status=<?php echo $filter_status; ?>">
+                                            <a href="?page=<?php echo $total_pages; ?>&limit=<?php echo $limit; ?>&status=<?php echo fm_h($filter_status); ?>">
                                                 <i class="fa fa-angle-double-right"></i>
                                             </a>
                                         </li>

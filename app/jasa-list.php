@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -193,10 +194,10 @@
 										<form class="form-search" action="" method="get">
 											<span class="input-icon">
 												<input type="text" placeholder="Cari jasa service ..." class="nav-search-input" 
-                                                       name="search" value="<?php echo $search; ?>" autocomplete="off" />
+                                                       name="search" value="<?php echo fm_h($search); ?>" autocomplete="off" />
 												<i class="ace-icon fa fa-search nav-search-icon"></i>
 											</span>
-											<input type="hidden" name="jenis" value="<?php echo $jenis_filter; ?>" />
+											<input type="hidden" name="jenis" value="<?php echo fm_h($jenis_filter); ?>" />
 											<input class="btn btn-purple btn-sm" type="submit" value="Cari" />
                                             <a href="jasa-list.php" class="btn btn-default btn-sm">Atur Ulang</a>
 										</form>
@@ -209,7 +210,7 @@
                                                 <option value="2" <?php echo ($jenis_filter=='2')?'selected':''; ?>>Jasa Perawatan</option>
                                                 <option value="3" <?php echo ($jenis_filter=='3')?'selected':''; ?>>Jasa Perbaikan</option>
                                             </select>
-                                            <input type="hidden" name="search" value="<?php echo $search; ?>" />
+                                            <input type="hidden" name="search" value="<?php echo fm_h($search); ?>" />
                                         </form>
                                     </div>
                                     <div class="col-xs-4 text-right">

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -29,7 +30,7 @@
         $tipe_cabang=$tm_cari['tipe_cabang'];	
     // --------------------
 
-        $kode_wo = $_GET['kode'] ?? '';
+        $kode_wo = fm_sql_str($_GET['kode'] ?? '');
         
         // Get work order data
         $cari_kd = mysqli_query($koneksi,"SELECT * FROM tbworkorderheader WHERE kode_wo='$kode_wo'");
@@ -221,7 +222,7 @@
 					<div class="page-content">
                         <div class="page-header">
                             <h1>
-                                Detail Work Order: <?php echo $kode_wo; ?>
+                                Detail Work Order: <?php echo fm_h($kode_wo); ?>
                                 <small>
                                     <i class="ace-icon fa fa-angle-double-right"></i>
                                     <?php echo $nama_wo; ?>
@@ -237,11 +238,11 @@
                                     Informasi Work Order
                                 </h4>
                                 <div class="widget-toolbar">
-                                    <a href="workorder-input.php?mode=edit&kode=<?php echo $kode_wo; ?>" class="btn btn-primary btn-xs">
+                                    <a href="workorder-input.php?mode=edit&kode=<?php echo fm_h($kode_wo); ?>" class="btn btn-primary btn-xs">
                                         <i class="ace-icon fa fa-pencil"></i>
                                         Edit
                                     </a>
-                                    <a href="workorder-print.php?kode=<?php echo $kode_wo; ?>" target="_blank" class="btn btn-success btn-xs">
+                                    <a href="workorder-print.php?kode=<?php echo fm_h($kode_wo); ?>" target="_blank" class="btn btn-success btn-xs">
                                         <i class="ace-icon fa fa-print"></i>
                                         Print
                                     </a>
@@ -259,7 +260,7 @@
                                                 <tr>
                                                     <td width="30%"><b>Kode Work Order</b></td>
                                                     <td>
-                                                        <span class="label label-info label-lg"><?php echo $kode_wo; ?></span>
+                                                        <span class="label label-info label-lg"><?php echo fm_h($kode_wo); ?></span>
                                                     </td>
                                                 </tr>
                                                 <tr>

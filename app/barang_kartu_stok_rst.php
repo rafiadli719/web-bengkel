@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -283,7 +284,7 @@
                                 <div class="widget-body">
                                     <div class="widget-main">	                                        
                                             <form class="form-horizontal" action="barang_kartu_stok_rst.php" method="post">
-                                            <input type="hidden" name="txtkd"  class="form-control" value="<?php echo $kdbrg; ?>"/>
+                                            <input type="hidden" name="txtkd"  class="form-control" value="<?php echo fm_h($kdbrg); ?>"/>
                                                 <div class="form-group">
                                                     <div class="col-sm-12">
                                                         <label class="col-xs-1 control-label no-padding-right" for="form-field-1"> Bulan &nbsp;</label>                                                    
@@ -352,7 +353,7 @@
 						<div class="row">
 							<div class="col-xs-12">
 								<div class="table-header">
-                                    [<?php echo $kdbrg; ?>]&nbsp;<?php echo $nama; ?>
+                                    [<?php echo fm_h($kdbrg); ?>]&nbsp;<?php echo $nama; ?>
 								</div>                            
                                 <table class="table table-bordered">
                                     <thead>

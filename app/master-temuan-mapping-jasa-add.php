@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
 $id_user = $_SESSION['_iduser'];
@@ -84,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $id = intval($_POST['id'] ?? 0);
         $kode_temuan = mysqli_real_escape_string($koneksi, trim($_POST['kode_temuan'] ?? ''));
         $noitem = mysqli_real_escape_string($koneksi, trim($_POST['noitem_single'] ?? ''));
-        $ip = isset($_POST['is_primary_single']) ? 1 : 0;
+        $ip = fm_sql_str(isset($_POST['is_primary_single']) ? 1 : 0);
         $pr = max(1, intval($_POST['prioritas_single'] ?? 1));
         $we = max(0, intval($_POST['waktu_estimasi_single'] ?? 0));
         $sa = intval($_POST['status_aktif_single'] ?? 1) ? 1 : 0;

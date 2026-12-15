@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -276,7 +277,7 @@
                                                     </button>                                                
                                                 </div>
                                                 <div class="col-xs-8 col-sm-4">                     		                                   
-                                                    <a target="_blank"  href="servis-reguler-struk.php?snoserv=<?php echo $no_service; ?>">                            
+                                                    <a target="_blank"  href="servis-reguler-struk.php?snoserv=<?php echo fm_h($no_service); ?>">                            
                                                         <button class="btn btn-primary btn-block" type="button" 
                                                         id="btncetak" name="btncetak">
                                                             Cetak Nota

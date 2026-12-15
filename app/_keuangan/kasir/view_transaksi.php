@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
+require_once __DIR__ . '/../../../config/sql_safe.php'; // fm_h / fm_sql_str
 // Sumber: web_kasir/view_transaksi.php — detail 1 transaksi kasir (versi
 // kasir/self-service, beda dari view_transaksi_admin.php yang modal admin).
 // Gerbang asli role IN (kasir,admin,super_admin) -> kasir_operate (Task 10:
@@ -8,7 +10,7 @@ requirePermission($koneksi, $id_user_aktif, 'kasir_operate');
 require_once __DIR__ . '/closing_revision_helpers.php';
 
 // Database connection
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Get user details dari RBAC fitmotor (Task 10/11 pola koneksi_kasir.php)
@@ -868,8 +870,8 @@ $formatRevisionDetailValue = static function (?string $valueLabel, $value): stri
             </table>
 
             <div class="btn-group mb-3">
-                <a href="export/export_pdf_closing_kasir.php?kode_transaksi=<?php echo $kode_transaksi; ?>" class="btn btn-info"><i class="fas fa-file-pdf"></i> Unduh PDF</a>
-                <a href="export/generate_excel.php?kode_transaksi=<?php echo $kode_transaksi; ?>" class="btn btn-success" download="Laporan_Closing_Kasir_<?php echo htmlspecialchars($kode_transaksi); ?>.xlsx"><i class="fas fa-file-excel"></i> Unduh Excel</a>
+                <a href="export/export_pdf_closing_kasir.php?kode_transaksi=<?php echo fm_h($kode_transaksi); ?>" class="btn btn-info"><i class="fas fa-file-pdf"></i> Unduh PDF</a>
+                <a href="export/generate_excel.php?kode_transaksi=<?php echo fm_h($kode_transaksi); ?>" class="btn btn-success" download="Laporan_Closing_Kasir_<?php echo htmlspecialchars($kode_transaksi); ?>.xlsx"><i class="fas fa-file-excel"></i> Unduh Excel</a>
                 <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-print"></i> Cetak</button>
                 <?php if ($canRequestRevision): ?>
                     <a href="closing_revisi.php?kode_transaksi=<?php echo urlencode($kode_transaksi); ?>" class="btn btn-warning"><i class="fas fa-code-branch"></i> Ajukan Revisi</a>

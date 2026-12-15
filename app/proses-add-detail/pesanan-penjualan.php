@@ -1,7 +1,8 @@
-<?php  
-			$txtkdbarang= $_POST['txtcaribrg'];
-			$txtqty= $_POST['txtqty'];
-            $txtpot= $_POST['txtpot'];
+<?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num  
+			$txtkdbarang = fm_sql_str($_POST['txtcaribrg']);
+			$txtqty = fm_sql_str($_POST['txtqty']);
+            $txtpot = fm_sql_str($_POST['txtpot']);
             
             $tgl_pilih= $_POST['id-date-picker-1'];
             $nopelanggan=$_POST['txtkey'];

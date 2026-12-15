@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/master_nama_transaksi.php — CRUD master nama transaksi
 // (dropdown pemasukan/pengeluaran, terikat kode_akun). Gerbang session mysqli
 // asli (['admin','super_admin']) diganti koneksi_kasir.php + requirePermission
@@ -20,7 +21,7 @@ $username       = $nama_karyawan_aktif;
 $cabang_user    = $nama_cabang_aktif;
 $role           = $legacy_session_kasir['role'] ?? 'User';
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 function is_duplicate_nama_transaksi(PDO $pdo, $nama_transaksi, $id = null) {

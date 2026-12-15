@@ -5,12 +5,15 @@ require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 
 	    
 	$txtid= mysqli_real_escape_string($koneksi, $_POST['txtid']);    
 	$txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']);    
-	$txtpwd= mysqli_real_escape_string($koneksi, $_POST['txtpwd']);
+	require_once __DIR__ . '/../config/password_helper.php';
+	// Kosong = password tidak diubah; isi = disimpan sebagai hash.
+	$txtpwd_plain = (string) ($_POST['txtpwd'] ?? '');
+	$txtpwd_sql = $txtpwd_plain === '' ? "password" : "'" . mysqli_real_escape_string($koneksi, fm_password_hash($txtpwd_plain)) . "'";
     $cbolevel= mysqli_real_escape_string($koneksi, $_POST['cbolevel']);
 
     
 	mysqli_query($koneksi,"UPDATE tbuser 
-                        SET nama_user='$txtuser', password='$txtpwd', 
+                        SET nama_user='$txtuser', password=$txtpwd_sql, 
                         user_akses='$cbolevel'  
                         WHERE id='$txtid'");
 								

@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
+require_once __DIR__ . '/../../../config/sql_safe.php'; // fm_h / fm_sql_str
 // Sumber: web_kasir/edit_pengeluaran1.php — tambah/list pengeluaran per
 // transaksi kasir (beda dari edit_pengeluaran.php yang edit 1 baris by
 // id). Gerbang asli role IN (kasir,admin,super_admin) -> kasir_operate
@@ -6,7 +8,7 @@
 require_once __DIR__ . '/koneksi_kasir.php';
 requirePermission($koneksi, $id_user_aktif, 'kasir_operate');
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 require_once __DIR__ . '/closing_revision_helpers.php';
@@ -117,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt_insert_pengeluaran->bindParam(':kategori', $kategori, PDO::PARAM_STR);
 
     if ($stmt_insert_pengeluaran->execute()) {
-        echo "<script>alert('Data pengeluaran berhasil ditambahkan.'); window.location.href='edit_pengeluaran1.php?kode_transaksi=$kode_transaksi';</script>";
+        echo "<script>alert('Data pengeluaran berhasil ditambahkan.'); window.location.href='edit_pengeluaran1.php?kode_transaksi=" . fm_h($kode_transaksi) . "';</script>";
     } else {
         echo "<script>alert('Terjadi kesalahan saat menambahkan data.');</script>";
     }

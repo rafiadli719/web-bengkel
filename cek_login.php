@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/security_bootstrap.php'; // cookie sesi + header keamanan
 session_start();
 include 'config/koneksi.php';
 include_once 'config/auth_session.php';
@@ -83,7 +84,7 @@ function getAccurateHostForLogin() {
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, __DIR__ . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor-Login/1.0');
         
         $response = curl_exec($ch);
@@ -157,12 +158,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $stmt = mysqli_prepare($koneksi, "SELECT id, user_akses FROM tbuser WHERE nama_user = ? AND password = ? AND status_row = '0' LIMIT 1");
-    mysqli_stmt_bind_param($stmt, "ss", $txtnama, $txtpass);
+    require_once __DIR__ . '/config/password_helper.php';
+    $stmt = mysqli_prepare($koneksi, "SELECT id, user_akses, password FROM tbuser WHERE nama_user = ? AND status_row = '0' LIMIT 1");
+    mysqli_stmt_bind_param($stmt, "s", $txtnama);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
     $tm_cari = mysqli_fetch_assoc($result);
     mysqli_stmt_close($stmt);
+    if ($tm_cari && !fm_password_verify($txtpass, $tm_cari['password'])) {
+        $tm_cari = null;
+    } elseif ($tm_cari && !fm_password_is_hash($tm_cari['password'])) {
+        // Upgrade bertahap: password lama (teks biasa) diganti hash setelah login berhasil.
+        $hashBaru = fm_password_hash($txtpass);
+        $up = mysqli_prepare($koneksi, "UPDATE tbuser SET password = ? WHERE id = ?");
+        if ($up) { $idUp = (int) $tm_cari['id']; mysqli_stmt_bind_param($up, "si", $hashBaru, $idUp); mysqli_stmt_execute($up); mysqli_stmt_close($up); }
+    }
 
     if ($tm_cari) {
         $id_user = (int) $tm_cari['id'];

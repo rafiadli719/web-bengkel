@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 ini_set('display_errors', 0);
 ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
@@ -8,9 +9,9 @@ require_once __DIR__ . '/koneksi_kasir.php';
 requirePermission($koneksi, $id_user_aktif, 'kasir_operate');
 
 // Query di bawah masih pakai PDO/mysqli persis source asli — koneksi terpisah ke DB yang sama.
-$conn = mysqli_connect(getenv('DB_HOST') ?: 'localhost', getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12', getenv('DB_NAME') ?: 'fitmotor_dbbengkel');
+$conn = mysqli_connect(getenv('DB_HOST') ?: 'localhost', getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass(), getenv('DB_NAME') ?: 'fitmotor_dbbengkel');
 if (!$conn) { die("Koneksi gagal: " . mysqli_connect_error()); }
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Set timezone sesuai zona waktu lokal

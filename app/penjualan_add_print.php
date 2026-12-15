@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -258,7 +259,7 @@
                                 <table class="table table-bordered">
                                     <tr>
                                         <td width="20%" bgcolor="beige">No. Penjualan</td>
-                                        <td width="30%"><?php echo $nobl; ?></td>
+                                        <td width="30%"><?php echo fm_h($nobl); ?></td>
                                         <td width="20%" bgcolor="beige">Pelanggan</td>
                                         <td width="30%"><?php echo $no_supplier; ?></td>
                                     </tr>
@@ -389,7 +390,7 @@
                                 </button>
                             </div>
 							<div class="col-xs-12 col-sm-2">
-                                <a target="_blank"  href="penjualan_struk.php?snobl=<?php echo $nobl; ?>">                            
+                                <a target="_blank"  href="penjualan_struk.php?snobl=<?php echo fm_h($nobl); ?>">                            
                                 <button type="submit" class="btn btn-primary btn-block">
                                     <i class="ace-icon fa fa-print icon-on-right bigger-110"></i>
                                     &nbsp;Cetak

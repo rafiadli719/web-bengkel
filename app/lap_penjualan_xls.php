@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
     session_start();
     if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
     include "../config/koneksi.php";
@@ -71,7 +72,7 @@ kd_cabang='".addslashes($_SESSION['_cabang'])."' AND                            
 
 											<b>
 											<h4>
-											Laporan Penjualan<br> Periode <?php echo $tgl_pilih_dari; ?>&nbsp;s/d&nbsp;<?php echo $tgl_pilih_sampai; ?>
+											Laporan Penjualan<br> Periode <?php echo fm_h($tgl_pilih_dari); ?>&nbsp;s/d&nbsp;<?php echo fm_h($tgl_pilih_sampai); ?>
 											</h4>
 											</b>
 

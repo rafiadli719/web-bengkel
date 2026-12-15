@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/export_setoran_excel.php — export Excel setoran keuangan/bank.
 // Gerbang asli role==='super_admin' -> kasir_approve (Task 10: ADM+KEU).
 ini_set('display_errors', 1);
@@ -23,7 +24,7 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 $dsn = 'mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel');
 try {
-    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     die("Koneksi database gagal: " . $e->getMessage());

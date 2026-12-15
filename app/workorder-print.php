@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -26,7 +27,7 @@
         $judul_doc         = 'WORK ORDER (PAKET SERVIS)';
     // --------------------
 
-        $kode_wo = $_GET['kode'] ?? '';
+        $kode_wo = fm_sql_str($_GET['kode'] ?? '');
         
         // Get work order data
         $cari_kd = mysqli_query($koneksi,"SELECT * FROM tbworkorderheader WHERE kode_wo='$kode_wo'");
@@ -48,7 +49,7 @@
 	<head>
 		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 		<meta charset="utf-8" />
-		<title>Print Work Order - <?php echo $kode_wo; ?></title>
+		<title>Print Work Order - <?php echo fm_h($kode_wo); ?></title>
 
 		<meta name="description" content="Print Work Order" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
@@ -89,7 +90,7 @@
 			<table class="info-table">
 				<tr>
 					<td width="20%" class="text-bold">Kode Work Order</td>
-					<td width="30%"><?php echo $kode_wo; ?></td>
+					<td width="30%"><?php echo fm_h($kode_wo); ?></td>
 					<td width="20%" class="text-bold">Total Waktu</td>
 					<td width="30%"><?php echo $total_waktu; ?> Menit</td>
 				</tr>

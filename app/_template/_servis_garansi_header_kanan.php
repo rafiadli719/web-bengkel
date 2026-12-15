@@ -8,7 +8,9 @@
                     <div class="row">
                         <div class="col-xs-8 col-sm-12">
                             <input type="text" class="form-control" 
-                            value="<?php echo $no_service; ?>" readonly="true" />
+                            value="<?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
+echo fm_h($no_service); ?>" readonly="true" />
                         </div>
                     </div>
                 </div>
@@ -365,7 +367,7 @@
                         <tbody>
                             <?php 
                                 $no = 0;
-                                $cari_keluhan = isset($_GET['cari_keluhan']) ? $_GET['cari_keluhan'] : '';
+                                $cari_keluhan = fm_sql_str(isset($_GET['cari_keluhan']) ? $_GET['cari_keluhan'] : '');
                                 
                                 if (!empty($cari_keluhan)) {
                                     $sql = mysqli_query($koneksi,"SELECT 

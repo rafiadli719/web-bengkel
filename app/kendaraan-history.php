@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -284,7 +285,7 @@
                                 <table class="table table-bordered">
                                     <tr>
                                         <td width="30%" bgcolor="beige"><b>No. Polisi</b></td>
-                                        <td width="70%"><?php echo $no_polisi; ?> / <?php echo $merek; ?></td>
+                                        <td width="70%"><?php echo fm_h($no_polisi); ?> / <?php echo $merek; ?></td>
                                     </tr>
                                     <tr>
                                         <td width="30%" bgcolor="beige"><b>Tipe</b></td>

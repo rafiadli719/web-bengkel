@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/security_bootstrap.php'; // cookie sesi + header keamanan
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -528,31 +529,7 @@ if (isset($_SESSION['_iduser'])) {
                                 <circle cx="12" cy="7" r="4"></circle>
                             </svg>
                         </span>
-                        <select class="form-control" id="txtnama" name="txtnama" required>
-                            <option value="">-- Pilih Username --</option>
-                            <?php
-                            // Query username dari database tbuser (gabungan)
-                            $query_user = "SELECT id, nama_user, nama_lengkap 
-                                          FROM tbuser
-                                          WHERE status_row='0' AND is_active='active' 
-                                          ORDER BY nama_lengkap ASC";
-                            $result_user = mysqli_query($koneksi, $query_user);
-                            
-                            if ($result_user && mysqli_num_rows($result_user) > 0) {
-                                while ($row_user = mysqli_fetch_assoc($result_user)) {
-                                    $display_name = $row_user['nama_lengkap'] ? 
-                                        htmlspecialchars($row_user['nama_lengkap']) . ' (' . htmlspecialchars($row_user['nama_user']) . ')' :
-                                        htmlspecialchars($row_user['nama_user']);
-                                    echo '<option value="' . htmlspecialchars($row_user['nama_user']) . '">' . $display_name . '</option>';
-                                }
-                            } else {
-                                // Fallback jika tidak ada user
-                                echo '<option value="admin">admin</option>';
-                                echo '<option value="cs">cs</option>';
-                                echo '<option value="kasir">kasir</option>';
-                            }
-                            ?>
-                        </select>
+                        <input type="text" class="form-control" id="txtnama" name="txtnama" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
                     </div>
                 </div>
 

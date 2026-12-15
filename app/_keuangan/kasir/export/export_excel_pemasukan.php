@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/export_excel_pemasukan.php — export Excel pemasukan.
 // Gerbang asli role IN (admin,super_admin) -> kasir_approve (Task 10).
 ob_start();
@@ -61,7 +62,7 @@ function parseFlexibleDate($date_string, $is_start = true) {
 // Koneksi database
 try {
     $dsn = 'mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel') . ';charset=utf8mb4';
-    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->exec("SET SESSION collation_connection = 'utf8mb4_unicode_ci'");
 } catch (PDOException $e) {

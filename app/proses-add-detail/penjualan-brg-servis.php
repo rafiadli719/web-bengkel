@@ -1,11 +1,12 @@
-<?php  
-            $no_service= $_POST['txtnosrv'];			
+<?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num  
+            $no_service = fm_sql_str($_POST['txtnosrv']);			
             $km_skr=$_POST['txtkm_skr'];
             $km_berikut=$_POST['txtkm_next'];           
             
-			$txtkdbarang= $_POST['txtcaribrg'];
-			$txtqty= $_POST['txtqty'];
-			$txtpot= $_POST['txtpot'];
+			$txtkdbarang = fm_sql_str($_POST['txtcaribrg']);
+			$txtqty = fm_sql_str($_POST['txtqty']);
+			$txtpot = fm_sql_str($_POST['txtpot']);
 
 			$txtcarisrv= $_POST['txtcarisrv'];
             

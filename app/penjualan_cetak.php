@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -331,7 +332,7 @@ if($carabayar<>'Kredit') {
                                                 </div>
                                                 <?php } ?>
                                                 <div class="col-xs-8 col-sm-3">
-                                                    <a target="_blank"  href="penjualan_struk.php?snobl=<?php echo $nojl; ?>">                            
+                                                    <a target="_blank"  href="penjualan_struk.php?snobl=<?php echo fm_h($nojl); ?>">                            
                                                         <button class="btn btn-primary btn-block" type="button" 
                                                         id="btncetak" name="btncetak">
                                                             Cetak

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -345,8 +346,8 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo $tgl_pilih; ?>"/>
-                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo $cbocabang; ?>"/>                        
+                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo fm_h($tgl_pilih); ?>"/>
+                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo fm_h($cbocabang); ?>"/>                        
                                                 <?php include "_template/_cari_item.php"; ?>
                                             </form>
                                         </div>
@@ -429,7 +430,7 @@
                                                                     <i class="ace-icon fa fa-ban"></i>
                                                                 </button>
                                                             <?php } else { ?>
-                                                                <a href="pesanan_penjualan_cab_add_rst.php?stgl=<?php echo $tgl_pilih; ?>&ssup=<?php echo $cbocabang; ?>&kd=<?php echo $tampil['noitem']; ?>" 
+                                                                <a href="pesanan_penjualan_cab_add_rst.php?stgl=<?php echo fm_h($tgl_pilih); ?>&ssup=<?php echo fm_h($cbocabang); ?>&kd=<?php echo $tampil['noitem']; ?>" 
                                                                    class="btn btn-xs btn-success" title="Pilih Item">
                                                                     <i class="ace-icon fa fa-check"></i>
                                                                     Pilih

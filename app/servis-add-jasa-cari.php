@@ -1,4 +1,5 @@
 ﻿<?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -323,7 +324,7 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txtnosrv"  class="form-control" value="<?php echo $no_service; ?>"/>
+                                                <input type="hidden" name="txtnosrv"  class="form-control" value="<?php echo fm_h($no_service); ?>"/>
                                                 <?php include "_template/_cari-jasa-service.php"; ?>
                                             </form>
                                         </div>
@@ -403,7 +404,7 @@
                                                             <?php if($disabled=="disabled"){ ?>
     <a href="#" class="text-muted" onclick="return false;" title="<?php echo $blocked_reason; ?>">Tidak Applicable</a>
 <?php } else { ?>
-    <a href="servis-input-reguler.php?snoserv=<?php echo $no_service; ?>&kdjasa=<?php echo $tampil['kode_wo']; ?>&kd=<?php echo $kd; ?>&tab=jasa">Pilih</a>
+    <a href="servis-input-reguler.php?snoserv=<?php echo fm_h($no_service); ?>&kdjasa=<?php echo $tampil['kode_wo']; ?>&kd=<?php echo $kd; ?>&tab=jasa">Pilih</a>
 <?php } ?>
                                                         </li>
                                                     </ul>

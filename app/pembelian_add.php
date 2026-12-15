@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -430,7 +431,7 @@
                     return (float)$val;
                 }
                 
-                $txttglpesan = ubahformatTgl($_POST['id-date-picker-1']); 
+                $txttglpesan = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
                 require_once __DIR__ . '/_include_inv_shadow.php'; if (inv_cabang_live($koneksi, $kd_cabang)) { $txttglpesan = date('Y-m-d'); } // Moving Average live: tanpa backdate (BR-06)
                 inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik (komit otomatis di akhir request)
                 $nopesanan= mysqli_real_escape_string($koneksi, $_POST['txtnopesanan']);
@@ -882,7 +883,7 @@
 																				<div class="col-sm-8">
 																					<div class="input-group">
 																						<input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off" 
-																						value="<?php echo $tgl_pilih; ?>" data-date-format="dd/mm/yyyy" />
+																						value="<?php echo fm_h($tgl_pilih); ?>" data-date-format="dd/mm/yyyy" />
 																						<span class="input-group-addon">
 																							<i class="fa fa-calendar bigger-110"></i>
 																						</span>

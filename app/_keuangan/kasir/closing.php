@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
+require_once __DIR__ . '/../../../config/sql_safe.php'; // fm_h / fm_sql_str
 require_once __DIR__ . '/koneksi_kasir.php';
 requirePermission($koneksi, $id_user_aktif, 'kasir_close');
 ini_set('display_errors', 0);
@@ -8,7 +10,7 @@ error_reporting(E_ALL);
 date_default_timezone_set('Asia/Jakarta');
 
 // Koneksi ke database dengan PDO (terpisah dari $koneksi mysqli RBAC di atas)
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 require_once __DIR__ . '/closing_revision_helpers.php';
@@ -805,7 +807,7 @@ $cabang = $nama_cabang ?? 'Unknown Cabang';
             <input type="hidden" name="omset" value="<?php echo $omset; ?>">
             <input type="hidden" name="data_setoran" value="<?php echo $setoran_data; ?>">
             <input type="hidden" name="selisih_setoran" value="<?php echo $selisih_setoran; ?>">
-            <input type="hidden" name="kode_transaksi" value="<?php echo $kode_transaksi; ?>">
+            <input type="hidden" name="kode_transaksi" value="<?php echo fm_h($kode_transaksi); ?>">
         </form>
     </div>
 
@@ -927,7 +929,7 @@ $cabang = $nama_cabang ?? 'Unknown Cabang';
 
         // Function untuk download data closing
         function downloadClosingData() {
-            const kodeTransaksi = '<?php echo $kode_transaksi; ?>';
+            const kodeTransaksi = '<?php echo fm_h($kode_transaksi); ?>';
             const downloadUrl = 'export_closing_kasir.php?kode_transaksi=' + encodeURIComponent(kodeTransaksi);
             
             // Buka URL download di tab baru
@@ -936,7 +938,7 @@ $cabang = $nama_cabang ?? 'Unknown Cabang';
 
         // Function untuk print data closing
         function printClosingData() {
-            const kodeTransaksi = '<?php echo $kode_transaksi; ?>';
+            const kodeTransaksi = '<?php echo fm_h($kode_transaksi); ?>';
             const printUrl = 'print_closing_kasir.php?kode_transaksi=' + encodeURIComponent(kodeTransaksi);
             
             // Buka halaman print di window baru
@@ -950,7 +952,7 @@ $cabang = $nama_cabang ?? 'Unknown Cabang';
 
         // Function untuk download PDF data closing
         function downloadPDFClosing() {
-            const kodeTransaksi = '<?php echo $kode_transaksi; ?>';
+            const kodeTransaksi = '<?php echo fm_h($kode_transaksi); ?>';
             const pdfUrl = 'export/export_pdf_closing_kasir.php?kode_transaksi=' + encodeURIComponent(kodeTransaksi);
             
             // Langsung download PDF

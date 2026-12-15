@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
     session_start();
     if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
     include "../config/koneksi.php";
@@ -17,8 +18,8 @@
 	$tgl_pilih_sampai= mysqli_real_escape_string($koneksi, $_GET['stgl2']);	
 	$nopelanggan= mysqli_real_escape_string($koneksi, $_GET['ssup']);	
     
-    $tglmulai = ubahformatTgl($_GET['stgl1']); 
-    $tglselesai = ubahformatTgl($_GET['stgl2']); 
+    $tglmulai = fm_sql_str(ubahformatTgl($_GET['stgl1'])); 
+    $tglselesai = fm_sql_str(ubahformatTgl($_GET['stgl2'])); 
                 
             $nopelanggan_esc = isset($nopelanggan) ? mysqli_real_escape_string($koneksi, $nopelanggan) : '';
             if($nopelanggan=='') {
@@ -94,7 +95,7 @@
 
 										<b>
 										<h4>
-										Laporan Service<br> Periode <?php echo $tgl_pilih_dari; ?>&nbsp;s/d&nbsp;<?php echo $tgl_pilih_sampai; ?>
+										Laporan Service<br> Periode <?php echo fm_h($tgl_pilih_dari); ?>&nbsp;s/d&nbsp;<?php echo fm_h($tgl_pilih_sampai); ?>
 										</h4>
 										</b> 
 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -33,17 +34,17 @@ if(empty($_SESSION['_iduser'])){
     $message_type = '';
     
     if(isset($_POST['btn_simpan'])) {
-        $id_kategori = $_POST['id_kategori'] ?? '';
+        $id_kategori = fm_sql_str($_POST['id_kategori'] ?? '');
         $nama_kategori = mysqli_real_escape_string($koneksi, $_POST['nama_kategori']);
         $tipe_kategori = mysqli_real_escape_string($koneksi, $_POST['tipe_kategori']);
         $min_value = mysqli_real_escape_string($koneksi, $_POST['min_value']);
-        $max_value = $_POST['max_value'] == '' ? NULL : $_POST['max_value'];
+        $max_value = fm_sql_str($_POST['max_value'] == '' ? NULL : $_POST['max_value']);
         $diskon_persen = mysqli_real_escape_string($koneksi, $_POST['diskon_persen']);
         $benefit_text = mysqli_real_escape_string($koneksi, $_POST['benefit_text']);
         $icon = mysqli_real_escape_string($koneksi, $_POST['icon']);
         $warna = mysqli_real_escape_string($koneksi, $_POST['warna']);
         $urutan = mysqli_real_escape_string($koneksi, $_POST['urutan']);
-        $is_active = isset($_POST['is_active']) ? 1 : 0;
+        $is_active = fm_sql_str(isset($_POST['is_active']) ? 1 : 0);
         
         if(empty($id_kategori)) {
             // Insert

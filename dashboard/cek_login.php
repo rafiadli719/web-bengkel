@@ -1,4 +1,5 @@
-<?php 
+<?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num 
 	session_start();
 	include '../config/koneksi.php';
  
@@ -14,11 +15,11 @@
 		return mysqli_stmt_get_result($st);
 	}
 
-	$data = fm_q($koneksi, "SELECT * FROM tbuser WHERE nama_user=? AND password=? AND status_row='0'", $txtnama, $txtpass);
-	$cek = $data ? mysqli_num_rows($data) : 0;
+	require_once __DIR__ . '/../config/password_helper.php';
+	$data = fm_q($koneksi, "SELECT id, user_akses, password FROM tbuser WHERE nama_user=? AND status_row='0' LIMIT 1", $txtnama);
+	$tm_cari = $data ? mysqli_fetch_array($data) : null;
+	$cek = ($tm_cari && fm_password_verify($txtpass, $tm_cari['password'])) ? 1 : 0;
 	if($cek > 0){		
-		$cari_kd=fm_q($koneksi, "SELECT id, user_akses FROM tbuser WHERE nama_user=? AND password=? AND status_row='0'", $txtnama, $txtpass);			
-		$tm_cari=mysqli_fetch_array($cari_kd);
 		$id_user=$tm_cari['id'];
 		$lvl_akses=$tm_cari['user_akses'];
         $_SESSION['_iduser']=$id_user;

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -60,7 +61,7 @@ if (empty($_SESSION['_iduser'])) {
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 5);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
 
             $response = curl_exec($ch);
             $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -304,7 +305,7 @@ if (empty($_SESSION['_iduser'])) {
                         <div class="row">
                             <div class="col-xs-12">
                                 <form class="form-horizontal" action="barang_kategori_edit_proses_updated.php" method="post">
-                                    <input type="hidden" name="txtid" class="form-control" value="<?php echo $kd; ?>"/>
+                                    <input type="hidden" name="txtid" class="form-control" value="<?php echo fm_h($kd); ?>"/>
                                     
                                     <h4><strong>DATA AWAL</strong></h4>
                                     <div class="alert alert-info">

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/export_excel_pengeluaran.php — export Excel pengeluaran.
 // Gerbang asli role IN (admin,super_admin) -> kasir_approve (Task 10).
 require_once __DIR__ . '/../koneksi_kasir.php';
@@ -18,7 +19,7 @@ $is_super_admin = ($legacy_session_kasir['role'] ?? '') === 'super_admin';
 // Koneksi ke database
 $dsn = 'mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel');
 try {
-    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     die("Koneksi database gagal: " . $e->getMessage());

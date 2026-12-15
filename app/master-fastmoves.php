@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -80,7 +81,7 @@ if(empty($_SESSION['_iduser'])){
     if(isset($_POST['btnaddmapping'])) {
         $kode_kategori = mysqli_real_escape_string($koneksi, $_POST['kode_kategori']);
         $kode_barang = mysqli_real_escape_string($koneksi, $_POST['kode_barang']);
-        $is_featured = isset($_POST['is_featured']) ? 1 : 0;
+        $is_featured = fm_sql_str(isset($_POST['is_featured']) ? 1 : 0);
         $urutan = mysqli_real_escape_string($koneksi, $_POST['urutan']);
         
         // Check duplicate

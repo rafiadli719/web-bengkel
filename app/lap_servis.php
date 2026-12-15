@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -78,8 +79,8 @@ kd_cabang='".addslashes($_SESSION['_cabang'])."' AND                            
             $tgl_pilih_sampai= mysqli_real_escape_string($koneksi, $_POST['id-date-picker-2']);            
             $nopelanggan= mysqli_real_escape_string($koneksi, $_POST['txtpelanggan']);
 
-            $tglmulai = ubahformatTgl($_POST['id-date-picker-1']); 
-            $tglselesai = ubahformatTgl($_POST['id-date-picker-2']); 
+            $tglmulai = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
+            $tglselesai = fm_sql_str(ubahformatTgl($_POST['id-date-picker-2'])); 
                 
             if($nopelanggan=='') {
             // ---- SQL Hasil Data -----

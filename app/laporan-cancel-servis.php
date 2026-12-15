@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -207,11 +208,11 @@ $query_top_alasan = mysqli_query($koneksi, "
                                         <form method="GET" class="form-inline">
                                             <div class="form-group">
                                                 <label>Tanggal Dari:</label>
-                                                <input type="date" name="tgl_dari" class="form-control" value="<?php echo $tanggal_dari; ?>">
+                                                <input type="date" name="tgl_dari" class="form-control" value="<?php echo fm_h($tanggal_dari); ?>">
                                             </div>
                                             <div class="form-group">
                                                 <label>Sampai:</label>
-                                                <input type="date" name="tgl_sampai" class="form-control" value="<?php echo $tanggal_sampai; ?>">
+                                                <input type="date" name="tgl_sampai" class="form-control" value="<?php echo fm_h($tanggal_sampai); ?>">
                                             </div>
                                             <div class="form-group">
                                                 <label>Kategori:</label>

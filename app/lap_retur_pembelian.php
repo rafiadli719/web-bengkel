@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
     session_start();
     if(empty($_SESSION['_iduser'])){
         header("location:../index.php");
@@ -167,7 +168,7 @@
                                                 <label>Dari Tanggal</label>
                                                 <div class="input-group">
                                                     <input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off"
-                                                        value="<?php echo $tgl_pilih_dari; ?>" data-date-format="dd/mm/yyyy" />
+                                                        value="<?php echo fm_h($tgl_pilih_dari); ?>" data-date-format="dd/mm/yyyy" />
                                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                                 </div>
                                             </div>
@@ -175,7 +176,7 @@
                                                 <label>Sampai Tanggal</label>
                                                 <div class="input-group">
                                                     <input class="form-control date-picker" id="id-date-picker-2" name="id-date-picker-2" type="text" autocomplete="off"
-                                                        value="<?php echo $tgl_pilih_sampai; ?>" data-date-format="dd/mm/yyyy" />
+                                                        value="<?php echo fm_h($tgl_pilih_sampai); ?>" data-date-format="dd/mm/yyyy" />
                                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                                 </div>
                                             </div>

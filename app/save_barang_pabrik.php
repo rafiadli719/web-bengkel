@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (!isset($_SESSION['_iduser']) || empty($_SESSION['_iduser'])) {
     header("Location: ../index.php");
@@ -14,7 +15,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-$txtnama = $_POST['txtnama'] ?? null;
+$txtnama = $_POST['txtnama'] ?? '';
 $txtdeskripsi = $_POST['txtdeskripsi'] ?? '';
 
 $log_file = 'accurate_brand_save_log.txt';
@@ -43,7 +44,7 @@ $check_result = mysqli_query($koneksi, $check_query);
 
 if (mysqli_num_rows($check_result) > 0) {
     file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] ❌ Error: Pabrik '$txtnama' sudah ada\n", FILE_APPEND | LOCK_EX);
-    echo "<script>alert('❌ Error: Pabrik Barang \"$txtnama\" sudah ada!');window.location='barang_pabrik_add.php';</script>";
+    echo "<script>alert('❌ Error: Pabrik Barang \"" . fm_h($txtnama) . "\" sudah ada!');window.location='barang_pabrik_add.php';</script>";
     exit;
 }
 
@@ -113,7 +114,7 @@ function getAccurateHost($log_file) {
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -256,7 +257,7 @@ function sendBrandToAccurate($brandName, $description, $log_file) {
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
             curl_setopt($ch, CURLOPT_TIMEOUT, 30);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
@@ -386,7 +387,7 @@ function createDummyItemWithBrand($brandName, $description, $log_file) {
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
@@ -458,17 +459,17 @@ if (isset($_SESSION['accurate_status']) && $_SESSION['accurate_status'] == 'conn
         file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - 🎉 ACCURATE BRAND SYNC SUCCESS!$method_info Brand synchronized via " . $result['endpoint'] . "\n", FILE_APPEND | LOCK_EX);
         
         if (isset($result['method']) && $result['method'] == 'dummy_item') {
-            echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Pabrik Barang tersimpan di database lokal\\n✅ Merek berhasil dibuat di Accurate Online sebagai kategori item\\n\\n📝 Catatan: Kategori dibuat melalui dummy item yang telah disuspend\\n\\nNama: $txtnama\\nDeskripsi: $txtdeskripsi\\nEndpoint: " . $result['endpoint'] . "');window.location='barang_pabrik.php';</script>";
+            echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Pabrik Barang tersimpan di database lokal\\n✅ Merek berhasil dibuat di Accurate Online sebagai kategori item\\n\\n📝 Catatan: Kategori dibuat melalui dummy item yang telah disuspend\\n\\nNama: " . fm_h($txtnama) . "\\nDeskripsi: " . fm_h($txtdeskripsi) . "\\nEndpoint: " . $result['endpoint'] . "');window.location='barang_pabrik.php';</script>";
         } else {
-            echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Pabrik Barang tersimpan di database lokal\\n✅ Merek berhasil disinkronisasi ke Accurate Online\\n\\nNama: $txtnama\\nDeskripsi: $txtdeskripsi\\nEndpoint: " . $result['endpoint'] . "');window.location='barang_pabrik.php';</script>";
+            echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Pabrik Barang tersimpan di database lokal\\n✅ Merek berhasil disinkronisasi ke Accurate Online\\n\\nNama: " . fm_h($txtnama) . "\\nDeskripsi: " . fm_h($txtdeskripsi) . "\\nEndpoint: " . $result['endpoint'] . "');window.location='barang_pabrik.php';</script>";
         }
     } else {
         file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - ❌ ACCURATE BRAND SYNC FAILED: " . $result['error'] . "\n", FILE_APPEND | LOCK_EX);
-        echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI MEREK KE ACCURATE\\n\\nError: " . addslashes($result['error']) . "\\nEndpoint: " . $result['endpoint'] . "\\n\\n💡 Tip: Anda dapat membuat kategori ini secara manual di:\\nAccurate Online > Master Data > Item > Kategori\\n\\nData tetap aman tersimpan di sistem lokal.\\nNama: $txtnama');window.location='barang_pabrik.php';</script>";
+        echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI MEREK KE ACCURATE\\n\\nError: " . addslashes($result['error']) . "\\nEndpoint: " . $result['endpoint'] . "\\n\\n💡 Tip: Anda dapat membuat kategori ini secara manual di:\\nAccurate Online > Master Data > Item > Kategori\\n\\nData tetap aman tersimpan di sistem lokal.\\nNama: " . fm_h($txtnama) . "');window.location='barang_pabrik.php';</script>";
     }
 } else {
     file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - ⚠️ ACCURATE BRAND SYNC SKIPPED: Not connected\n", FILE_APPEND | LOCK_EX);
-    echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n⚠️ Sinkronisasi Merek ke Accurate tidak dilakukan karena koneksi tidak tersedia\\n\\n💡 Tip: Setelah koneksi Accurate tersedia, Anda dapat membuat kategori secara manual di:\\nAccurate Online > Master Data > Item > Kategori\\n\\nNama: $txtnama');window.location='barang_pabrik.php';</script>";
+    echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n⚠️ Sinkronisasi Merek ke Accurate tidak dilakukan karena koneksi tidak tersedia\\n\\n💡 Tip: Setelah koneksi Accurate tersedia, Anda dapat membuat kategori secara manual di:\\nAccurate Online > Master Data > Item > Kategori\\n\\nNama: " . fm_h($txtnama) . "');window.location='barang_pabrik.php';</script>";
 }
 
 // Cleanup

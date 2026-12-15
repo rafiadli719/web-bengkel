@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -357,9 +358,9 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo $tgl_pilih; ?>"/>
-                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo $nopelanggan; ?>"/>                        
-                                                <input type="hidden" name="txtsales"  class="form-control" value="<?php echo $cbosales; ?>"/>                        
+                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo fm_h($tgl_pilih); ?>"/>
+                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo fm_h($nopelanggan); ?>"/>                        
+                                                <input type="hidden" name="txtsales"  class="form-control" value="<?php echo fm_h($cbosales); ?>"/>                        
                                                 <?php include "_template/_cari_item.php"; ?>
                                             </form>
                                         </div>
@@ -442,7 +443,7 @@
                                                                 </button>
                                                             <?php } else { ?>
                                                                 <div class="btn-group">
-                                                                    <a href="pesanan_penjualan_add_rst.php?stgl=<?php echo $tgl_pilih; ?>&ssup=<?php echo $nopelanggan; ?>&ssales=<?php echo $cbosales; ?>&kd=<?php echo $tampil['noitem']; ?>&tab=item-barang" 
+                                                                    <a href="pesanan_penjualan_add_rst.php?stgl=<?php echo fm_h($tgl_pilih); ?>&ssup=<?php echo fm_h($nopelanggan); ?>&ssales=<?php echo fm_h($cbosales); ?>&kd=<?php echo $tampil['noitem']; ?>&tab=item-barang" 
                                                                        class="btn btn-xs btn-success" title="Pilih Item">
                                                                         <i class="ace-icon fa fa-check"></i>
                                                                         Pilih

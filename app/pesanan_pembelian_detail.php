@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -262,7 +263,7 @@
                                 <table class="table table-bordered">
                                     <tr>
                                         <td width="20%" bgcolor="beige">No. Pesanan</td>
-                                        <td width="30%"><?php echo $nopesanan; ?></td>
+                                        <td width="30%"><?php echo fm_h($nopesanan); ?></td>
                                         <td width="20%" bgcolor="beige">Supplier</td>
                                         <td width="30%"><?php echo $no_supplier; ?></td>
                                     </tr>
@@ -298,18 +299,18 @@
                                         <p>Ditolak oleh: <?php echo htmlspecialchars($rejected_by); ?> pada <?php echo htmlspecialchars($rejected_date); ?></p>
                                         <p>Alasan: <?php echo htmlspecialchars($reject_reason); ?></p>
                                         <form method="post" action="po_approval_action.php" class="form-inline">
-                                            <input type="hidden" name="no_po" value="<?php echo $nopesanan; ?>" />
+                                            <input type="hidden" name="no_po" value="<?php echo fm_h($nopesanan); ?>" />
                                             <input type="hidden" name="action_type" value="submit" />
                                             <button type="submit" class="btn btn-warning">Submit Ulang untuk Approval</button>
                                         </form>
                                     <?php } elseif($status_approval == 'pending'){ ?>
                                         <form method="post" action="po_approval_action.php" class="form-inline" style="display:inline-block;margin-right:10px;">
-                                            <input type="hidden" name="no_po" value="<?php echo $nopesanan; ?>" />
+                                            <input type="hidden" name="no_po" value="<?php echo fm_h($nopesanan); ?>" />
                                             <input type="hidden" name="action_type" value="approve" />
                                             <button type="submit" class="btn btn-success">Approve</button>
                                         </form>
                                         <form method="post" action="po_approval_action.php" class="form-inline" style="display:inline-block;">
-                                            <input type="hidden" name="no_po" value="<?php echo $nopesanan; ?>" />
+                                            <input type="hidden" name="no_po" value="<?php echo fm_h($nopesanan); ?>" />
                                             <input type="hidden" name="action_type" value="reject" />
                                             <div class="form-group">
                                                 <input type="text" class="form-control" name="notes" placeholder="Alasan penolakan" style="width:300px;" />
@@ -318,7 +319,7 @@
                                         </form>
                                     <?php } else { /* draft or null */ ?>
                                         <form method="post" action="po_approval_action.php" class="form-inline">
-                                            <input type="hidden" name="no_po" value="<?php echo $nopesanan; ?>" />
+                                            <input type="hidden" name="no_po" value="<?php echo fm_h($nopesanan); ?>" />
                                             <input type="hidden" name="action_type" value="submit" />
                                             <button type="submit" class="btn btn-warning">Submit untuk Approval</button>
                                         </form>
@@ -386,13 +387,13 @@
                                 <div class="btn-group btn-group-justified">
                                     <?php if($status_approval == 'approved' || $status_approval == '' || $status_approval == 'draft' || is_null($status_approval)){ ?>
                                     <div class="btn-group">
-                                        <a href="pembelian_add.php?po=<?php echo $nopesanan; ?>" class="btn btn-success">
+                                        <a href="pembelian_add.php?po=<?php echo fm_h($nopesanan); ?>" class="btn btn-success">
                                             <i class="fa fa-shopping-cart"></i> Proses ke Pembelian
                                         </a>
                                     </div>
                                     <?php } ?>
                                     <div class="btn-group">
-                                        <a href="pesanan_pembelian_cetak.php?nopesanan=<?php echo $nopesanan; ?>" target="_blank" class="btn btn-info">
+                                        <a href="pesanan_pembelian_cetak.php?nopesanan=<?php echo fm_h($nopesanan); ?>" target="_blank" class="btn btn-info">
                                             <i class="fa fa-print"></i> Cetak PO
                                         </a>
                                     </div>

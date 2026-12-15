@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 
 // Handle AJAX delete request
@@ -41,7 +42,7 @@ if(empty($_SESSION['_iduser'])){
     include "../config/koneksi.php";
     
     // Get parameters
-    $keluhan_id = $_GET['kid'] ?? $_GET['sid'] ?? $_GET['id']; // Support multiple parameter names
+    $keluhan_id = fm_sql_str($_GET['kid'] ?? $_GET['sid'] ?? $_GET['id']); // Support multiple parameter names
     $no_service = mysqli_real_escape_string($koneksi, $_GET['snoserv']);
     
     if(!empty($keluhan_id)) {

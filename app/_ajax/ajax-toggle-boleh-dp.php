@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // F2-A: Toggle penanda "servis mesin besar / part inden" (boleh_dp) pada tblservice
 session_start();
 header('Content-Type: application/json');
@@ -13,7 +14,7 @@ $kd_cabang = $_SESSION['_cabang'];
 include __DIR__ . "/../../config/koneksi.php";
 
 $no_service = $_POST['no_service'] ?? '';
-$boleh_dp = !empty($_POST['boleh_dp']) ? 1 : 0;
+$boleh_dp = fm_sql_num(!empty($_POST['boleh_dp']) ? 1 : 0);
 
 if (empty($no_service)) {
     echo json_encode(['success' => false, 'message' => 'Nomor service tidak valid']);

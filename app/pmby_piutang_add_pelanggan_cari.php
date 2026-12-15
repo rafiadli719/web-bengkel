@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -364,8 +365,8 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo $tgl_pilih; ?>"/>
-                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo $nopelanggan; ?>"/>                        
+                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo fm_h($tgl_pilih); ?>"/>
+                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo fm_h($nopelanggan); ?>"/>                        
                                                 <?php include "_template/_cari_pelanggan.php"; ?>
                                             </form>
                                         </div>
@@ -407,7 +408,7 @@
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-default">
                                                         <li>
-                                                            <a href="pmby_piutang_add_rst.php?stgl=<?php echo $tgl_pilih; ?>&ssup=<?php echo $tampil['nopelanggan']; ?>">Pilih</a>
+                                                            <a href="pmby_piutang_add_rst.php?stgl=<?php echo fm_h($tgl_pilih); ?>&ssup=<?php echo $tampil['nopelanggan']; ?>">Pilih</a>
                                                         </li>
                                                     </ul>
                                                 </div><!-- /.btn-group -->                                                                                                    

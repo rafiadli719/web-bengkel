@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Delete Temuan
  * Menghapus temuan beserta penawaran part dan jasa terkait
@@ -24,7 +25,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM tbservis_temuan WHERE id = '$id'"
 $temuan = mysqli_fetch_array($query);
 
 if(!$temuan) {
-    echo "<script>alert('Temuan tidak ditemukan'); window.location.href='servis-input-reguler.php?snoserv=$snoserv&tab=temuan';</script>";
+    echo "<script>alert('Temuan tidak ditemukan'); window.location.href='servis-input-reguler.php?snoserv=" . fm_h($snoserv) . "&tab=temuan';</script>";
     exit;
 }
 
@@ -41,8 +42,8 @@ if($check_jasa_table && mysqli_num_rows($check_jasa_table) > 0) {
 $delete = mysqli_query($koneksi, "DELETE FROM tbservis_temuan WHERE id = '$id'");
 
 if($delete) {
-    echo "<script>alert('Temuan berhasil dihapus!'); window.location.href='servis-input-reguler.php?snoserv=$snoserv&tab=temuan';</script>";
+    echo "<script>alert('Temuan berhasil dihapus!'); window.location.href='servis-input-reguler.php?snoserv=" . fm_h($snoserv) . "&tab=temuan';</script>";
 } else {
-    echo "<script>alert('Gagal menghapus temuan: ".mysqli_error($koneksi)."'); window.location.href='servis-input-reguler.php?snoserv=$snoserv&tab=temuan';</script>";
+    echo "<script>alert('Gagal menghapus temuan: ".mysqli_error($koneksi)."'); window.location.href='servis-input-reguler.php?snoserv=" . fm_h($snoserv) . "&tab=temuan';</script>";
 }
 ?>

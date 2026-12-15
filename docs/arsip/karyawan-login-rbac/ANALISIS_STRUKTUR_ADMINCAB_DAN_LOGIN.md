@@ -228,7 +228,7 @@ Level 9 (HRD)        → _hrd/index.php
 **Code Structure:**
 ```php
 // 1. Database connection
-$mysqli = new mysqli('localhost', 'fitmotor_LOGIN', 'Sayalupa12', 
+$mysqli = new mysqli('localhost', 'fitmotor_LOGIN', '<DB_PASS>', 
                      'fitmotor_maintance-beta');
 
 // 2. Session start

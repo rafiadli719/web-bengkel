@@ -54,7 +54,7 @@ Rantai RBAC yang beneran jalan sekarang: `config/auth_session.php::auth_get_user
 
 **Interfaces:** Tidak ada — task ini investigasi & keputusan, bukan kode produksi.
 
-**Step 1-2 SUDAH DIKERJAKAN 2026-09-14 (bukan lagi rencana, ini hasil beneran):** Cross-database query BERHASIL — bukan dari `localhost` (WSL gak bisa), tapi dari gateway Windows-nya (`ip route show default`, IP `172.22.0.1` di sesi ini, bisa beda di mesin lain) pakai kredensial `fitmotor_LOGIN`/`Sayalupa12` yang sama. `fitmotor_maintance-beta` dan `fitmotor_dbbengkel` ada di **server MySQL yang sama** (Windows/Laragon), jadi cross-database JOIN langsung bisa, gak perlu export/import manual.
+**Step 1-2 SUDAH DIKERJAKAN 2026-09-14 (bukan lagi rencana, ini hasil beneran):** Cross-database query BERHASIL — bukan dari `localhost` (WSL gak bisa), tapi dari gateway Windows-nya (`ip route show default`, IP `172.22.0.1` di sesi ini, bisa beda di mesin lain) pakai kredensial `fitmotor_LOGIN`/`<DB_PASS>` yang sama. `fitmotor_maintance-beta` dan `fitmotor_dbbengkel` ada di **server MySQL yang sama** (Windows/Laragon), jadi cross-database JOIN langsung bisa, gak perlu export/import manual.
 
 **Hasil nyata:**
 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Handler untuk Update Status Keluhan & Work Order
  * Include file ini di servis-input-*.php
@@ -86,7 +87,7 @@ if(isset($_POST['btnupdatestatuskeluhan'])) {
     
     // Validate: keterangan wajib jika status tidak_selesai
     if($status_pengerjaan == 'tidak_selesai' && empty($keterangan)) {
-        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
         exit;
     }
     
@@ -123,9 +124,9 @@ if(isset($_POST['btnupdatestatuskeluhan'])) {
             mysqli_query($koneksi, "UPDATE tblservice SET catatan = '$catatan_escaped' WHERE no_service = '$no_service' AND kd_cabang = '$kd_cabang'");
         }
         
-        echo "<script>alert('Status keluhan berhasil diupdate!'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Status keluhan berhasil diupdate!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
     } else {
-        echo "<script>alert('Gagal update status keluhan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Gagal update status keluhan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
     }
     exit;
 }
@@ -153,7 +154,7 @@ if(isset($_POST['btnapprove_wo_bulk'])) {
         $ok++;
     }
     $msg = 'Bulk approve selesai. Berhasil: ' . $ok . ', Gagal: ' . $fail;
-    echo "<script>alert('" . addslashes($msg) . "'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+    echo "<script>alert('" . addslashes($msg) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
     exit;
 }
 
@@ -190,7 +191,7 @@ if(isset($_POST['btnreject_wo_bulk'])) {
         mysqli_query($koneksi, "UPDATE tblservice SET catatan = '$catatan_escaped' WHERE no_service = '$no_service'");
     }
     $msg = 'Bulk reject selesai. Ditolak: ' . $ok . ', Gagal: ' . $fail;
-    echo "<script>alert('" . addslashes($msg) . "'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+    echo "<script>alert('" . addslashes($msg) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
     exit;
 }
 
@@ -206,7 +207,7 @@ if(isset($_POST['btnupdatestatuswo'])) {
     
     // Validate: keterangan wajib jika status tidak_selesai
     if($status_pengerjaan == 'tidak_selesai' && empty($keterangan)) {
-        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
         exit;
     }
     
@@ -247,9 +248,9 @@ if(isset($_POST['btnupdatestatuswo'])) {
             mysqli_query($koneksi, "UPDATE tblservice SET catatan = '$catatan_escaped' WHERE no_service = '$no_service' AND kd_cabang = '$kd_cabang'");
         }
         
-        echo "<script>alert('Status work order berhasil diupdate!'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Status work order berhasil diupdate!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
     } else {
-        echo "<script>alert('Gagal update status work order: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=workorder-details';</script>";
+        echo "<script>alert('Gagal update status work order: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=workorder-details';</script>";
     }
     exit;
 }
@@ -283,12 +284,12 @@ if(isset($_POST['btnsetujuiitem'])) {
                                        approved_at=NOW()
                                    WHERE id='$item_id'");
 
-            echo "<script>alert('Item $tipe_readable berhasil disetujui dan ditambahkan ke service!'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+            echo "<script>alert('Item $tipe_readable berhasil disetujui dan ditambahkan ke service!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
         } else {
-            echo "<script>alert('Gagal menambahkan item $tipe_readable: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+            echo "<script>alert('Gagal menambahkan item $tipe_readable: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
         }
     } else {
-        echo "<script>alert('Item tidak ditemukan!'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+        echo "<script>alert('Item tidak ditemukan!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
     }
     exit;
 }
@@ -306,7 +307,7 @@ if(isset($_POST['btntolakitem'])) {
     
     // Validate alasan
     if(empty($alasan_tolak)) {
-        echo "<script>alert('Alasan penolakan harus dipilih!'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+        echo "<script>alert('Alasan penolakan harus dipilih!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
         exit;
     }
     
@@ -347,12 +348,12 @@ if(isset($_POST['btntolakitem'])) {
             $catatan_escaped = mysqli_real_escape_string($koneksi, $catatan_baru);
             mysqli_query($koneksi, "UPDATE tblservice SET catatan = '$catatan_escaped' WHERE no_service = '$no_service' AND kd_cabang = '$kd_cabang'");
             
-            echo "<script>alert('Item ditolak dan dicatat!'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+            echo "<script>alert('Item ditolak dan dicatat!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
         } else {
-            echo "<script>alert('Gagal menolak item: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+            echo "<script>alert('Gagal menolak item: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
         }
     } else {
-        echo "<script>alert('Item tidak ditemukan!'); window.location.href='?snoserv=$no_service&tab=temuan-penawaran';</script>";
+        echo "<script>alert('Item tidak ditemukan!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan-penawaran';</script>";
     }
     exit;
 }

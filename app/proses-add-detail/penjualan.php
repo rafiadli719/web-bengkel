@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../../config/require_login.php'; fm_require_login_if_direct(__FILE__);
-			$txtkdbarang= $_POST['txtcaribrg'];
-			$txtqty= $_POST['txtqty'];
+			$txtkdbarang = fm_sql_str($_POST['txtcaribrg']);
+			$txtqty = fm_sql_str($_POST['txtqty']);
             if (!is_numeric($txtqty) || (float)$txtqty <= 0) { echo "<script>window.alert('Qty harus lebih dari 0.');window.history.back();</script>"; exit; }
-            $txtpot= $_POST['txtpot'];
+            $txtpot = fm_sql_str($_POST['txtpot']);
             
             $tgl_pilih= $_POST['id-date-picker-1'];
             $nopesanan= $_POST['txtnopesanan'];            

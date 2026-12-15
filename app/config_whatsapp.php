@@ -21,7 +21,7 @@ define('WA_API_ENABLED', true); // Ubah ke true jika sudah setup API
 
 // WhatsApp API Key
 // Dapatkan dari dashboard WhatsApp Gateway Anda
-define('WA_API_KEY', 'nv5colO4cvgkAbVqtxWo5tBzSlIrMy'); // API Key dari TechArea Gateway
+define('WA_API_KEY', getenv('WA_API_KEY') ?: ''); // isi lewat env/db_env.php: putenv('WA_API_KEY=...'); jangan tulis di kode // API Key dari TechArea Gateway
 
 // WhatsApp Sender Number (nomor pengirim)
 define('WA_SENDER_NUMBER', '6281229608542'); // Ganti dengan nomor device Anda

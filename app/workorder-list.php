@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -30,7 +31,7 @@
     // --------------------
 
         // Filter pencarian
-        $search = $_GET['search'] ?? '';
+        $search = fm_sql_str($_GET['search'] ?? '');
 ?>
 
 <!DOCTYPE html>
@@ -192,7 +193,7 @@
 										<form class="form-search" action="" method="get">
 											<span class="input-icon">
 												<input type="text" placeholder="Cari work order ..." class="nav-search-input" 
-                                                       name="search" value="<?php echo $search; ?>" autocomplete="off" />
+                                                       name="search" value="<?php echo fm_h($search); ?>" autocomplete="off" />
 												<i class="ace-icon fa fa-search nav-search-icon"></i>
 											</span>
 											<input class="btn btn-purple btn-sm" type="submit" value="Cari" />

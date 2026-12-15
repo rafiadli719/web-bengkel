@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/view_transaksi_admin.php — detail view 1 transaksi
 // closing kasir (dipanggil dari modal/AJAX halaman lain). Gerbang asli
 // ['admin','super_admin'] -> kasir_approve (Task 10: persis ADM+KEU).
@@ -6,7 +7,7 @@ require_once __DIR__ . '/koneksi_kasir.php';
 requirePermission($koneksi, $id_user_aktif, 'kasir_approve');
 require_once __DIR__ . '/closing_revision_helpers.php';
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $kode_transaksi = $_GET['kode_transaksi'] ?? null; // Get transaction code from URL

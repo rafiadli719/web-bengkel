@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -344,9 +345,9 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">        
-                                                <input type="hidden" name="txtnamawo"  class="form-control" value="<?php echo $snamawo; ?>"/>                        
-                                                <input type="hidden" name="txtketwo"  class="form-control" value="<?php echo $sketwo; ?>"/>                                                                        
-                                                <input type="hidden" name="txtwaktu"  class="form-control" value="<?php echo $swaktu; ?>"/>                                                                                                                                                                        
+                                                <input type="hidden" name="txtnamawo"  class="form-control" value="<?php echo fm_h($snamawo); ?>"/>                        
+                                                <input type="hidden" name="txtketwo"  class="form-control" value="<?php echo fm_h($sketwo); ?>"/>                                                                        
+                                                <input type="hidden" name="txtwaktu"  class="form-control" value="<?php echo fm_h($swaktu); ?>"/>                                                                                                                                                                        
                                                 <?php include "_template/pembelian/_cari_item.php"; ?>
                                             </form>
                                         </div>
@@ -392,7 +393,7 @@
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-default">
                                                         <li>
-                                                            <a href="paket_add_rst.php?snamawo=<?php echo $snamawo; ?>&kd=<?php echo $kdbrg; ?>&kdjasa=<?php echo $tampil['noitem']; ?>&sketwo=<?php echo $sketwo; ?>&swaktu=<?php echo $swaktu; ?>">Pilih</a>
+                                                            <a href="paket_add_rst.php?snamawo=<?php echo fm_h($snamawo); ?>&kd=<?php echo $kdbrg; ?>&kdjasa=<?php echo $tampil['noitem']; ?>&sketwo=<?php echo fm_h($sketwo); ?>&swaktu=<?php echo fm_h($swaktu); ?>">Pilih</a>
                                                         </li>
                                                     </ul>
                                                 </div><!-- /.btn-group -->                                                                                                    

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -8,7 +9,7 @@ $id_user = $_SESSION['_iduser'];
 $kd_cabang = isset($_SESSION['_cabang']) ? $_SESSION['_cabang'] : '';
 include "../config/koneksi.php";
 
-$no_do = isset($_GET['no_do']) ? trim($_GET['no_do']) : '';
+$no_do = fm_sql_str(isset($_GET['no_do']) ? trim($_GET['no_do']) : '');
 if($no_do===''){
     header('Location: do_list.php');
     exit;

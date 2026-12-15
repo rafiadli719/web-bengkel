@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
     include "../config/koneksi.php";
     
@@ -11,7 +12,7 @@ require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 		return $satukan;
 	}
     
-	$txttgl = ubahformatTgl($_POST['id-date-picker-1']); 
+	$txttgl = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
 	$txtcabang= mysqli_real_escape_string($koneksi, $_POST['txtcabang']);
     $txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']); 
             

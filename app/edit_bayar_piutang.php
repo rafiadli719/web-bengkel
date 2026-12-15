@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -220,24 +221,24 @@
 						<div class="row">
 							<div class="col-xs-12">
 								<form class="form-horizontal" action="edit_bayar_piutang_proses.php" method="post">
-									<input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo $nobyr; ?>"/>
-									<input type="hidden" name="txtnobl"  class="form-control" value="<?php echo $nobl; ?>"/>
+									<input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo fm_h($nobyr); ?>"/>
+									<input type="hidden" name="txtnobl"  class="form-control" value="<?php echo fm_h($nobl); ?>"/>
 
-									<input type="hidden" name="txttgl"  class="form-control" value="<?php echo $tgl_pilih; ?>"/>
-                                    <input type="hidden" name="txtsup"  class="form-control" value="<?php echo $no_supplier; ?>"/>
+									<input type="hidden" name="txttgl"  class="form-control" value="<?php echo fm_h($tgl_pilih); ?>"/>
+                                    <input type="hidden" name="txtsup"  class="form-control" value="<?php echo fm_h($no_supplier); ?>"/>
                                                                         
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> No. Bayar </label>
 										<div class="col-sm-9">
 											<input type="text" class="col-xs-10 col-sm-6" 
-											value="<?php echo $nobyr; ?>" disabled />
+											value="<?php echo fm_h($nobyr); ?>" disabled />
 										</div>
 									</div>
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> Faktur Penjualan </label>
 										<div class="col-sm-9">
 											<input type="text" class="col-xs-10 col-sm-6" 
-											value="<?php echo $nobl; ?>" disabled />
+											value="<?php echo fm_h($nobl); ?>" disabled />
 										</div>
 									</div>
 									<div class="form-group">
@@ -252,7 +253,7 @@
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> Jumlah Bayar </label>
 										<div class="col-sm-9">
 											<input type="text" id="txtbyr" name="txtbyr" class="col-xs-10 col-sm-6" 
-											value="<?php echo $jml; ?>" autocomplete="off" />
+											value="<?php echo fm_h($jml); ?>" autocomplete="off" />
 										</div>
 									</div>
 									

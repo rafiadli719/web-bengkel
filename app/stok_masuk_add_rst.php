@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -76,7 +77,7 @@ if (empty($_SESSION['_iduser'])) {
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 10);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
             curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
             $response = curl_exec($ch);
@@ -240,7 +241,7 @@ if (empty($_SESSION['_iduser'])) {
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($accurate_data));
             curl_setopt($ch, CURLOPT_TIMEOUT, 30);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
             curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
@@ -322,7 +323,7 @@ if (empty($_SESSION['_iduser'])) {
         } else {
             $cbocari = "";
             $cbourut = "35";
-            echo "<script>window.location=('stok_masuk_add_item_cari.php?stgl=$tgl_pilih&_key=$txtcaribrg&_cari=$cbocari&_urut=$cbourut&_flt=asc');</script>";
+            echo "<script>window.location=('stok_masuk_add_item_cari.php?stgl=" . fm_h($tgl_pilih) . "&_key=$txtcaribrg&_cari=$cbocari&_urut=$cbourut&_flt=asc');</script>";
         }
 
         $cari_kd = mysqli_query($koneksi, "SELECT sum(total) as tot FROM tbitem_masuk_detail WHERE user='$_nama' and kd_cabang='$kd_cabang' and status_trx='0'");
@@ -356,7 +357,7 @@ if (empty($_SESSION['_iduser'])) {
             $cek = mysqli_num_rows($data);
             if ($cek > 0) {
                 $kdbrg = "";
-                echo "<script>window.alert('Item Barang sudah ada!');window.location=('stok_masuk_add_rst.php?stgl=$tgl_pilih&kd=$kdbrg');</script>";
+                echo "<script>window.alert('Item Barang sudah ada!');window.location=('stok_masuk_add_rst.php?stgl=" . fm_h($tgl_pilih) . "&kd=$kdbrg');</script>";
             } else {
                 mysqli_query($koneksi, "INSERT INTO tbitem_masuk_detail (no_transaksi, no_item, harga, quantity, total, user, kd_cabang) VALUES ('', '$txtkdbarang','$txthargabarang', '$txtqty','$subtotal', '$_nama','$kd_cabang')");
             }
@@ -394,7 +395,7 @@ if (empty($_SESSION['_iduser'])) {
                 return $satukan;
             }
 
-            $txttglpesan = ubahformatTgl($_POST['id-date-picker-1']);
+            $txttglpesan = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1']));
             require_once __DIR__ . '/_include_inv_shadow.php'; if (inv_cabang_live($koneksi, $kd_cabang)) { $txttglpesan = date('Y-m-d'); } // Moving Average live: tanpa backdate (BR-06)
             inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik sampai stok lokal selesai
             $txttglpesan_accurate = ubahformatTglToAccurate($_POST['id-date-picker-1']);
@@ -692,7 +693,7 @@ if (empty($_SESSION['_iduser'])) {
                                                         <label class="col-sm-4 control-label no-padding-right" for="form-field-1"> Tanggal :</label>
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
-                                                                <input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off" value="<?php echo $tgl_pilih; ?>" data-date-format="dd/mm/yyyy" />
+                                                                <input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off" value="<?php echo fm_h($tgl_pilih); ?>" data-date-format="dd/mm/yyyy" />
                                                                 <span class="input-group-addon">
                                                                     <i class="fa fa-calendar bigger-110"></i>
                                                                 </span>

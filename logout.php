@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/security_bootstrap.php'; // cookie sesi + header keamanan
 /**
  * Logout Handler
  * Menghapus semua session dan redirect ke login page

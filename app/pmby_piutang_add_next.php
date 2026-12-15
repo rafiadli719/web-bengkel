@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -63,7 +64,7 @@
                     return $satukan;
                 }
                 
-                $txttglpesan = ubahformatTgl($_POST['id-date-picker-1']); 
+                $txttglpesan = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
                 $txtnobyr= mysqli_real_escape_string($koneksi, $_POST['txtnobyr']);
                 $nopelanggan=mysqli_real_escape_string($koneksi, $_POST['txtkey']);
 

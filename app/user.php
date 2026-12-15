@@ -217,7 +217,6 @@
 													<tr>
 														<th class="center" width="5%">No</th>
 														<th width="20%">Nama User</th>
-														<th width="20%">Password</th>
 														<th width="45%">Level</th>                                                        
 														<th class="center" width="10%">Aksi</th>
 													</tr>
@@ -239,7 +238,6 @@
 													<tr>
 														<td class="center"><?php echo $no ?></td>
 														<td><?php echo $tampil['nama_user']?></td>														
-														<td><?php echo $tampil['password']?></td>														
 														<td><?php echo $level_name; ?></td>														                                                        
 														<td class="center">													
 															<a class="green" data-rel="tooltip" title="Edit" 
@@ -324,7 +322,7 @@
 					bAutoWidth: false,
 					"aoColumns": [
 					  { "bSortable": false },
-					  null, null,null, null, null,
+					  null, null,
 					  { "bSortable": false }
 					],
 					"aaSorting": [],

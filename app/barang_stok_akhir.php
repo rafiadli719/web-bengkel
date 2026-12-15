@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -221,7 +222,7 @@
 						<div class="row">
 							<div class="col-xs-6">
 								<div class="table-header">
-                                    [<?php echo $kdbrg; ?>]&nbsp;<?php echo $nama; ?>
+                                    [<?php echo fm_h($kdbrg); ?>]&nbsp;<?php echo $nama; ?>
 								</div>                            
                                 <table class="table table-bordered">
                                     <thead>

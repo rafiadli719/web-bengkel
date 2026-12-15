@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -339,7 +340,7 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txtnosrv"  class="form-control" value="<?php echo $no_service; ?>"/>
+                                                <input type="hidden" name="txtnosrv"  class="form-control" value="<?php echo fm_h($no_service); ?>"/>
                                                 <?php include "_template/_cari-item-service.php"; ?>
                                             </form>
                                         </div>
@@ -422,7 +423,7 @@
                                                         <i class="ace-icon fa fa-ban"></i>
                                                     </button>
                                                 <?php } else { ?>
-                                                    <a href="servis-input-reguler-jemput-rst.php?snoserv=<?php echo $no_service; ?>&kd=<?php echo $tampil['noitem']; ?>&tab=<?php echo $tab_param; ?>" 
+                                                    <a href="servis-input-reguler-jemput-rst.php?snoserv=<?php echo fm_h($no_service); ?>&kd=<?php echo $tampil['noitem']; ?>&tab=<?php echo fm_h($tab_param); ?>" 
                                                        class="btn btn-minier btn-success" title="Pilih Item">
                                                         <i class="ace-icon fa fa-check"></i>
                                                     </a>

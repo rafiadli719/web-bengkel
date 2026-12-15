@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if(empty($_SESSION['_iduser'])){ header("location:../index.php"); exit; }
 
@@ -135,12 +136,12 @@ if($result){
                             <form method="get" class="form-inline">
                                 <div class="form-group">
                                     <label>Dari:&nbsp;</label>
-                                    <input type="date" name="tgl_dari" class="form-control input-sm" value="<?php echo $tgl_dari; ?>"/>
+                                    <input type="date" name="tgl_dari" class="form-control input-sm" value="<?php echo fm_h($tgl_dari); ?>"/>
                                 </div>
                                 &nbsp;
                                 <div class="form-group">
                                     <label>s/d:&nbsp;</label>
-                                    <input type="date" name="tgl_sampai" class="form-control input-sm" value="<?php echo $tgl_sampai; ?>"/>
+                                    <input type="date" name="tgl_sampai" class="form-control input-sm" value="<?php echo fm_h($tgl_sampai); ?>"/>
                                 </div>
                                 &nbsp;
                                 <div class="form-group">

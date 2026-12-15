@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -217,13 +218,13 @@
 							<div class="col-xs-12">
 								<form class="form-horizontal" action="akun_kel_biaya_edit_proses.php" method="post">
 									<input type="hidden" name="txtkdakun"  
-                                    class="form-control" value="<?php echo $kdakun; ?>"/>
+                                    class="form-control" value="<?php echo fm_h($kdakun); ?>"/>
         
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> Kode Akun </label>
 										<div class="col-sm-9">
 											<input type="text" class="col-xs-10 col-sm-6" 
-											value="<?php echo $kdakun; ?>" disabled />
+											value="<?php echo fm_h($kdakun); ?>" disabled />
 										</div>
 									</div>
 									<div class="form-group">

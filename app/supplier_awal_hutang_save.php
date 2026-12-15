@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	include "../config/koneksi.php";
 	require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'supplier_write');
 
@@ -11,7 +12,7 @@
 		return $satukan;
 	}
     
-	$txttglpesan = ubahformatTgl($_POST['id-date-picker-1']); 	    
+	$txttglpesan = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 	    
 	$txtkd= mysqli_real_escape_string($koneksi, $_POST['txtkd']);
 	$txtsaldo= mysqli_real_escape_string($koneksi, $_POST['txtsaldo']);
 	//$txtnote= mysqli_real_escape_string($koneksi, $_POST['txtnote']);    

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -233,7 +234,7 @@ $no_sales=$tm_cari['no_sales'];
                                                     <div class="form-group">
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Penjualan :</label>									
                                                         <div class="col-sm-7">
-                                                            <input type="text" class="form-control" value="<?php echo $nobl; ?>" disabled />
+                                                            <input type="text" class="form-control" value="<?php echo fm_h($nobl); ?>" disabled />
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
@@ -302,7 +303,7 @@ $no_sales=$tm_cari['no_sales'];
                                             <div class="row">
                                                 <form class="form-horizontal" action="cari_item_penjualan_jl.php" method="post" role="form">                                            
                                                     <input type="hidden" name="txtnoorder" 
-                                                    class="form-control" value="<?php echo $nobl; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($nobl); ?>"/>
                                                     <div class="col-xs-12 col-sm-3">
                                                         <div class="input-group">
                                                             <input type="text" id="txtcaribrg" name="txtcaribrg" 

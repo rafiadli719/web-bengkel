@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 
 if(empty($_SESSION['_iduser'])){
@@ -719,8 +720,8 @@ if(empty($_SESSION['_iduser'])){
                     <div class="nav-search" id="nav-search">
                         <form class="form-search" method="GET" action="">
                             <input type="hidden" name="filter_tanggal" value="<?php echo $filter_tanggal; ?>">
-                            <input type="hidden" name="filter_status" value="<?php echo $filter_status; ?>">
-                            <input type="hidden" name="filter_prioritas" value="<?php echo $filter_prioritas; ?>">
+                            <input type="hidden" name="filter_status" value="<?php echo fm_h($filter_status); ?>">
+                            <input type="hidden" name="filter_prioritas" value="<?php echo fm_h($filter_prioritas); ?>">
                             <span class="input-icon">
                                 <input type="text" name="search" placeholder="Search No.Antrian, No.Service, Pelanggan, Nopol..."
                                        class="nav-search-input" id="nav-search-input" autocomplete="off"

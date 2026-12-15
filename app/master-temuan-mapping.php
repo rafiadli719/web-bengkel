@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
 $id_user = $_SESSION['_iduser'];
@@ -59,11 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = intval($_POST['id'] ?? 0);
     $kode_temuan = mysqli_real_escape_string($koneksi, trim($_POST['kode_temuan'] ?? ''));
     $noitem = mysqli_real_escape_string($koneksi, trim($_POST['noitem'] ?? ''));
-    $is_primary = isset($_POST['is_primary']) ? 1 : 0;
+    $is_primary = fm_sql_str(isset($_POST['is_primary']) ? 1 : 0);
     $prioritas = intval($_POST['prioritas'] ?? 1);
     $qty_default = max(1, intval($_POST['qty_default'] ?? 1));
     $keterangan = mysqli_real_escape_string($koneksi, trim($_POST['keterangan'] ?? ''));
-    $status_aktif = isset($_POST['status_aktif']) ? 1 : 0;
+    $status_aktif = fm_sql_str(isset($_POST['status_aktif']) ? 1 : 0);
 
     if ($mode === 'create') {
         if ($kode_temuan === '' || $noitem === '') {

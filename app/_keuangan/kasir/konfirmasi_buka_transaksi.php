@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/konfirmasi_buka_transaksi.php — approve/reject permintaan
 // buka kembali transaksi closing (dikirim CS dari setoran_keuangan_cs.php,
 // tabel konfirmasi_buka_transaksi_closing_kasir sudah ada isinya sejak
@@ -20,7 +21,7 @@ date_default_timezone_set('Asia/Jakarta');
 
 $dsn = 'mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel');
 try {
-    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+    $pdo = new PDO($dsn, getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     die("Koneksi database gagal: " . $e->getMessage());

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/keuangan_pusat.php — dashboard pemasukan/pengeluaran
 // kas pusat. Gerbang asli baris ke-2 (kode_karyawan+role!=='super_admin')
 // yang beneran nentuin akses (cek admin/super_admin di atasnya jadi
@@ -11,7 +12,7 @@ ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 date_default_timezone_set('Asia/Jakarta');
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $is_super_admin = true;

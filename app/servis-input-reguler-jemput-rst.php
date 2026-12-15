@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 
 	if(empty($_SESSION['_iduser'])){
@@ -82,7 +83,7 @@
 
     // Handler untuk auto-add tarif jemput ke Item Jasa
     if(isset($_POST['btnaddtarifjemput'])) {
-        $no_service = $_POST['txtnosrv'] ?? '';
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
         if(!empty($no_service)) {
             // Get tarif jemput from tblservice
             $query_get_tarif = mysqli_query($koneksi, "SELECT tarif_jemput, jarak_jemput, kondisi_motor FROM tblservice WHERE no_service='$no_service'");
@@ -212,7 +213,7 @@
                                                     VALUES
                                                     ('$kd_cabang', '$no_service', '$nobaris_brg', '$txtkdbarang', '$txthargabarang', '$txtqty', '0', '$txtpot', '$subtotal')");
 
-                            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=$no_service&kd=&kdjasa=$txtcarisrv&kdwo=$txtcariwo');</script>";
+                            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=" . fm_h($no_service) . "&kd=&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo');</script>";
                         }
                     }
                 }
@@ -254,9 +255,9 @@
                                     VALUES
                                     ('$kd_cabang', '$no_service', '$nobaris_jasa', '$txtkdsrv', '$txthargasrv', '$waktu', '$txtpotsrv', '$subtotal')");
 
-            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=&kdwo=$txtcariwo');</script>";
+            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=" . fm_h($no_service) . "&kd=" . fm_h($txtcaribrg) . "&kdjasa=&kdwo=$txtcariwo');</script>";
         } else {
-            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=&kdwo=$txtcariwo');</script>";
+            echo "<script>window.location=('servis-input-reguler-jemput-rst.php?snoserv=" . fm_h($no_service) . "&kd=" . fm_h($txtcaribrg) . "&kdjasa=&kdwo=$txtcariwo');</script>";
         }
     }
 
@@ -269,22 +270,22 @@
             $txtcariwo = $_POST['txtcariwo'] ?? '';
 
             // Get mechanic data from form
-            $kepala_mekanik1 = $_POST['cbokepala_mekanik1'] ?? '';
-            $persen_kepala1 = $_POST['txtpersen_kepala1'] ?? 0;
-            $kepala_mekanik2 = $_POST['cbokepala_mekanik2'] ?? '';
-            $persen_kepala2 = $_POST['txtpersen_kepala2'] ?? 0;
+            $kepala_mekanik1 = fm_sql_str($_POST['cbokepala_mekanik1'] ?? '');
+            $persen_kepala1 = fm_sql_str($_POST['txtpersen_kepala1'] ?? 0);
+            $kepala_mekanik2 = fm_sql_str($_POST['cbokepala_mekanik2'] ?? '');
+            $persen_kepala2 = fm_sql_str($_POST['txtpersen_kepala2'] ?? 0);
             $admin1 = $_POST['cboadmin1'] ?? '';
             $persen_admin1 = $_POST['txtpersen_admin1'] ?? 0;
             $admin2 = $_POST['cboadmin2'] ?? '';
             $persen_admin2 = $_POST['txtpersen_admin2'] ?? 0;
-            $mekanik1 = $_POST['cbomekanik1'] ?? '';
-            $persen_mekanik1 = $_POST['txtpersen_mekanik1'] ?? 0;
-            $mekanik2 = $_POST['cbomekanik2'] ?? '';
-            $persen_mekanik2 = $_POST['txtpersen_mekanik2'] ?? 0;
-            $mekanik3 = $_POST['cbomekanik3'] ?? '';
-            $persen_mekanik3 = $_POST['txtpersen_mekanik3'] ?? 0;
-            $mekanik4 = $_POST['cbomekanik4'] ?? '';
-            $persen_mekanik4 = $_POST['txtpersen_mekanik4'] ?? 0;
+            $mekanik1 = fm_sql_str($_POST['cbomekanik1'] ?? '');
+            $persen_mekanik1 = fm_sql_str($_POST['txtpersen_mekanik1'] ?? 0);
+            $mekanik2 = fm_sql_str($_POST['cbomekanik2'] ?? '');
+            $persen_mekanik2 = fm_sql_str($_POST['txtpersen_mekanik2'] ?? 0);
+            $mekanik3 = fm_sql_str($_POST['cbomekanik3'] ?? '');
+            $persen_mekanik3 = fm_sql_str($_POST['txtpersen_mekanik3'] ?? 0);
+            $mekanik4 = fm_sql_str($_POST['cbomekanik4'] ?? '');
+            $persen_mekanik4 = fm_sql_str($_POST['txtpersen_mekanik4'] ?? 0);
 
             // Update mechanic data in tblservice - Fixed column names
             $update_mechanic = "UPDATE tblservice SET
@@ -345,7 +346,7 @@
     if(isset($_POST['btnupdatestatuskeluhan'])) {
         $keluhan_id = mysqli_real_escape_string($koneksi, $_POST['keluhan_id']);
         $status_keluhan = mysqli_real_escape_string($koneksi, $_POST['status_keluhan']);
-        $keterangan = $_POST['keterangan_keluhan'] ?? '';
+        $keterangan = fm_sql_str($_POST['keterangan_keluhan'] ?? '');
 
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -364,10 +365,10 @@
 
     // Handler untuk update keluhan dan catatan di tblservice
     if(isset($_POST['btnupdatekeluhan'])) {
-        $no_service = $_POST['txtnosrv'] ?? '';
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
         if(!empty($no_service)) {
-            $keluhan = $_POST['keluhan'] ?? '';
-            $catatan = $_POST['catatan'] ?? '';
+            $keluhan = fm_sql_str($_POST['keluhan'] ?? '');
+            $catatan = fm_sql_str($_POST['catatan'] ?? '');
 
             $txtcarisrv = $_POST['txtcarisrv'] ?? '';
             $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -422,9 +423,9 @@
             $tanggal_input = $_POST['id-date-picker-1'] ?? date('d/m/Y');
             $tanggal_service = date('Y-m-d', strtotime(str_replace('/', '-', $tanggal_input)));
             $jam_input = $_POST['jam_service'] ?? date('H:i');
-            $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-            $no_polisi = $_POST['no_polisi'] ?? '';
-            $keluhan = $_POST['keluhan'] ?? '';
+            $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+            $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
+            $keluhan = fm_sql_str($_POST['keluhan'] ?? '');
 
             $query_insert_service = "INSERT INTO tblservice (
                 no_service, tanggal, jam, no_pelanggan, no_polisi, keluhan,
@@ -651,7 +652,7 @@
             // Always redirect to workorder search page for browsing and selection with tab parameter
             $cbocari = "";
             $cbourut = "52";
-            echo "<script>window.location='servis-add-jemput-workorder-cari.php?snoserv=$no_service&_key=$txtcariwo&_cari=$cbocari&_urut=$cbourut&_flt=asc&_tab=workorder';</script>";
+            echo "<script>window.location='servis-add-jemput-workorder-cari.php?snoserv=" . fm_h($no_service) . "&_key=" . fm_h($txtcariwo) . "&_cari=$cbocari&_urut=$cbourut&_flt=asc&_tab=workorder';</script>";
         } else {
             echo "<script>alert('Nomor service harus diisi terlebih dahulu!');</script>";
         }
@@ -972,7 +973,7 @@
 
     // Payment Processing for Jemput RST
     if(isset($_POST['btnbayar'])) {
-        $no_service= $_POST['txtnosrv'] ?? $no_service;
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
         require_once __DIR__ . '/_include_inv_shadow.php'; // Moving Average live BR-05
         $kurang_live = inv_live_cek_servis($koneksi, $kd_cabang, $no_service, false); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', dibutuhkan: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
         inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik sampai potong stok selesai
@@ -1080,7 +1081,7 @@
 
         if(!empty($err_msgs)) {
             $msg = implode("\\n- ", $err_msgs);
-            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-jemput-rst.php?snoserv=".addslashes($no_service)."&tab=actions#service-actions';</script>";
+            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-jemput-rst.php?snoserv=".urlencode($no_service)."&tab=actions#service-actions';</script>";
             exit;
         }
 

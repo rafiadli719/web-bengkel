@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
+require_once __DIR__ . '/../../../config/sql_safe.php'; // fm_h / fm_sql_str
 // Sumber: web_kasir/setoran_keuangan.php (8515 baris) — dashboard admin
 // verifikasi & approval setoran keuangan cabang. Gerbang asli baris
 // pertama sudah redirect kalau role bukan persis 'super_admin' (cek
@@ -13,7 +15,7 @@ ini_set('display_startup_errors', 0);
 error_reporting(E_ALL);
 date_default_timezone_set('Asia/Jakarta');
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Helper: pastikan trigger tr_update_setoran_status ada (idempotent, aman dipanggil ulang).
@@ -3989,7 +3991,7 @@ body.tab-setor_bank #setorBankTableWrapper {
 }
     </style>
 </head>
-<body class="tab-<?php echo $tab; ?>">
+<body class="tab-<?php echo fm_h($tab); ?>">
 <!-- Sidebar Toggle Button -->
 <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
     <i class="fas fa-bars"></i>
@@ -4254,7 +4256,7 @@ body.tab-setor_bank #setorBankTableWrapper {
     <?php if ($tab === 'histori_pengambilan_dana' || $tab === 'histori_hutang'): ?>
     <div class="filter-card">
         <form action="" method="GET" class="form-inline">
-            <input type="hidden" name="tab" value="<?php echo $tab; ?>">
+            <input type="hidden" name="tab" value="<?php echo fm_h($tab); ?>">
             <div class="form-group">
                 <label class="form-label">Tanggal Awal:</label>
                 <input type="date" name="tanggal_awal" class="form-control" value="<?php echo htmlspecialchars($tanggal_awal); ?>">
@@ -4290,7 +4292,7 @@ body.tab-setor_bank #setorBankTableWrapper {
     <?php else: ?>
     <div class="filter-card">
         <form action="" method="POST" class="form-inline">
-            <input type="hidden" name="tab_filter" value="<?php echo $tab; ?>">
+            <input type="hidden" name="tab_filter" value="<?php echo fm_h($tab); ?>">
             <div class="form-group">
                 <label class="form-label">Tanggal Awal:</label>
                 <input type="date" name="tanggal_awal" class="form-control" value="<?php echo htmlspecialchars($tanggal_awal); ?>">
@@ -4353,10 +4355,10 @@ body.tab-setor_bank #setorBankTableWrapper {
         <div class="content-header">
             <h3><i class="fas fa-download"></i> Terima Setoran dari CS/Kasir Cabang</h3>
             <div class="export-buttons">
-                <a href="export/export_excel_setoran.php?type=terima&tab=<?php echo $tab; ?>" class="btn btn-success btn-sm">
+                <a href="export/export_excel_setoran.php?type=terima&tab=<?php echo fm_h($tab); ?>" class="btn btn-success btn-sm">
                     <i class="fas fa-file-excel"></i> Export Excel
                 </a>
-                <a href="export/export_csv.php?type=terima&tab=<?php echo $tab; ?>" class="btn btn-info btn-sm">
+                <a href="export/export_csv.php?type=terima&tab=<?php echo fm_h($tab); ?>" class="btn btn-info btn-sm">
                     <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
@@ -4441,10 +4443,10 @@ body.tab-setor_bank #setorBankTableWrapper {
         <div class="content-header">
             <h3><i class="fas fa-university"></i> Aksi</h3>
             <div class="export-buttons">
-                <a href="export/export_excel_setoran.php?type=setor_bank&tab=<?php echo $tab; ?>&rekening_filter=<?php echo $rekening_filter; ?>" class="btn btn-success btn-sm">
+                <a href="export/export_excel_setoran.php?type=setor_bank&tab=<?php echo fm_h($tab); ?>&rekening_filter=<?php echo fm_h($rekening_filter); ?>" class="btn btn-success btn-sm">
                     <i class="fas fa-file-excel"></i> Export Excel
                 </a>
-                <a href="export/export_csv.php?type=setor_bank&tab=<?php echo $tab; ?>&rekening_filter=<?php echo $rekening_filter; ?>" class="btn btn-info btn-sm">
+                <a href="export/export_csv.php?type=setor_bank&tab=<?php echo fm_h($tab); ?>&rekening_filter=<?php echo fm_h($rekening_filter); ?>" class="btn btn-info btn-sm">
                     <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
@@ -5381,10 +5383,10 @@ body.tab-setor_bank #setorBankTableWrapper {
         <div class="content-header">
             <h3><i class="fas fa-search"></i> Validasi Fisik Uang per Transaksi - DIPERBAIKI UNTUK CLOSING</h3>
             <div class="export-buttons">
-                <a href="export/export_excel_setoran.php?type=validasi&tab=<?php echo $tab; ?>" class="btn btn-success btn-sm">
+                <a href="export/export_excel_setoran.php?type=validasi&tab=<?php echo fm_h($tab); ?>" class="btn btn-success btn-sm">
                     <i class="fas fa-file-excel"></i> Export Excel
                 </a>
-                <a href="export/export_csv.php?type=validasi&tab=<?php echo $tab; ?>" class="btn btn-info btn-sm">
+                <a href="export/export_csv.php?type=validasi&tab=<?php echo fm_h($tab); ?>" class="btn btn-info btn-sm">
                     <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
@@ -5523,10 +5525,10 @@ body.tab-setor_bank #setorBankTableWrapper {
         <div class="content-header">
             <h3><i class="fas fa-edit"></i> Edit Validasi Selisih - DIPERBAIKI UNTUK CLOSING</h3>
             <div class="export-buttons">
-                <a href="export/export_excel_setoran.php?type=validasi_selisih&tab=<?php echo $tab; ?>" class="btn btn-success btn-sm">
+                <a href="export/export_excel_setoran.php?type=validasi_selisih&tab=<?php echo fm_h($tab); ?>" class="btn btn-success btn-sm">
                     <i class="fas fa-file-excel"></i> Export Excel
                 </a>
-                <a href="export/export_csv.php?type=validasi_selisih&tab=<?php echo $tab; ?>" class="btn btn-info btn-sm">
+                <a href="export/export_csv.php?type=validasi_selisih&tab=<?php echo fm_h($tab); ?>" class="btn btn-info btn-sm">
                     <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
@@ -5698,10 +5700,10 @@ body.tab-setor_bank #setorBankTableWrapper {
         <div class="content-header">
             <h3><i class="fas fa-undo"></i> Transaksi Dikembalikan ke CS</h3>
             <div class="export-buttons">
-                <a href="export/export_excel_setoran.php?type=dikembalikan_cs&tab=<?php echo $tab; ?>" class="btn btn-success btn-sm">
+                <a href="export/export_excel_setoran.php?type=dikembalikan_cs&tab=<?php echo fm_h($tab); ?>" class="btn btn-success btn-sm">
                     <i class="fas fa-file-excel"></i> Export Excel
                 </a>
-                <a href="export/export_csv.php?type=dikembalikan_cs&tab=<?php echo $tab; ?>" class="btn btn-info btn-sm">
+                <a href="export/export_csv.php?type=dikembalikan_cs&tab=<?php echo fm_h($tab); ?>" class="btn btn-info btn-sm">
                     <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
@@ -6801,7 +6803,7 @@ function reinitializeTableScrolling() {
 
 // Auto-hide sidebar on bank_history tab
 document.addEventListener('DOMContentLoaded', function() {
-    const currentTab = '<?php echo $tab; ?>';
+    const currentTab = '<?php echo fm_h($tab); ?>';
     const sidebar = document.getElementById('sidebar');
     const mainContent = document.getElementById('mainContent');
     const sidebarToggle = document.getElementById('sidebarToggle');
@@ -7506,7 +7508,7 @@ if (serverNotification && serverNotification.message) {
 document.querySelectorAll('.modal').forEach(modal => {
     modal.addEventListener('click', function(e) {
         if (e.target === this) {
-            const currentTab = '<?php echo $tab; ?>';
+            const currentTab = '<?php echo fm_h($tab); ?>';
             const isClosingModal = this.querySelector('.closing-validation-info') !== null;
             
             if (isClosingModal) {
@@ -7711,7 +7713,7 @@ window.addEventListener('resize', function() {
     const sidebar = document.getElementById('sidebar');
     const mainContent = document.getElementById('mainContent');
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const currentTab = '<?php echo $tab; ?>';
+    const currentTab = '<?php echo fm_h($tab); ?>';
     
     if (window.innerWidth > 768) {
         // Desktop: restore normal layout except for bank_history
@@ -7780,7 +7782,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Export functionality helpers with closing transaction info
 function exportToExcel(type, additionalParams = '') {
-    const currentTab = '<?php echo $tab; ?>';
+    const currentTab = '<?php echo fm_h($tab); ?>';
     let url = `export_excel_setoran.php?type=${type}&tab=${currentTab}`;
     
     // Add additional parameters if provided
@@ -7808,7 +7810,7 @@ function exportToExcel(type, additionalParams = '') {
 }
 
 function exportToCSV(type, additionalParams = '') {
-    const currentTab = '<?php echo $tab; ?>';
+    const currentTab = '<?php echo fm_h($tab); ?>';
     let url = `export_csv.php?type=${type}&tab=${currentTab}`;
     
     // Add additional parameters if provided

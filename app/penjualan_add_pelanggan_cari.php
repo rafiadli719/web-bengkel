@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -382,10 +383,10 @@
 									<div class="widget-body">
 										<div class="widget-main">	
                                             <form class="form-horizontal" action="" method="post" role="form">
-                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo $tgl_pilih; ?>"/>
-                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo $nopelanggan; ?>"/>                        
-                                                <input type="hidden" name="txtsales"  class="form-control" value="<?php echo $cbosales; ?>"/>  
-                                                <input type="hidden" name="txtpesan"  class="form-control" value="<?php echo $spesan; ?>"/>                                                                        
+                                                <input type="hidden" name="txttgl"  class="form-control" value="<?php echo fm_h($tgl_pilih); ?>"/>
+                                                <input type="hidden" name="txtsup"  class="form-control" value="<?php echo fm_h($nopelanggan); ?>"/>                        
+                                                <input type="hidden" name="txtsales"  class="form-control" value="<?php echo fm_h($cbosales); ?>"/>  
+                                                <input type="hidden" name="txtpesan"  class="form-control" value="<?php echo fm_h($spesan); ?>"/>                                                                        
                                                 <?php include "_template/_cari_pelanggan.php"; ?>
                                             </form>
                                         </div>
@@ -434,7 +435,7 @@
                                                     <tr>
                                                         <td class="center">
                                                             <div class="btn-group">
-                                                                <a href="penjualan_add_rst.php?stgl=<?php echo $tgl_pilih; ?>&ssup=<?php echo $tampil['nopelanggan']; ?>&ssales=<?php echo $cbosales; ?>&kd=<?php echo $noitem; ?>&spesan=<?php echo $spesan; ?>" 
+                                                                <a href="penjualan_add_rst.php?stgl=<?php echo fm_h($tgl_pilih); ?>&ssup=<?php echo $tampil['nopelanggan']; ?>&ssales=<?php echo fm_h($cbosales); ?>&kd=<?php echo $noitem; ?>&spesan=<?php echo fm_h($spesan); ?>" 
                                                                    class="btn btn-xs btn-success" title="Pilih Pelanggan">
                                                                     <i class="ace-icon fa fa-check"></i>
                                                                     Pilih

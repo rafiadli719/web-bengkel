@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // Aktifkan error reporting
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -18,7 +19,7 @@ include "../config/accurate_config.php";
 $log_file = 'accurate_unit_delete_log.txt';
 
 // Ambil ID satuan dari parameter GET
-$txtid = $_GET['kd'] ?? null;
+$txtid = fm_sql_str($_GET['kd'] ?? null);
 
 if (empty($txtid)) {
     file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] ❌ ID satuan kosong\n", FILE_APPEND | LOCK_EX);
@@ -97,7 +98,7 @@ function getAccurateHost($log_file) {
             "Accept: application/json"
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -152,7 +153,7 @@ function findUnitInAccurate($host, $unit_name, $accurate_id, $log_file) {
                 "Accept: application/json"
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
             curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
             $response = curl_exec($ch);
@@ -193,7 +194,7 @@ function findUnitInAccurate($host, $unit_name, $accurate_id, $log_file) {
             "Accept: application/json"
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -300,7 +301,7 @@ function deleteUnitFromAccurate($host, $unit_id, $unit_name, $log_file) {
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($delete_data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);

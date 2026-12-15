@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -43,7 +44,7 @@
                 return $satukan;
             }
                 
-            $txttgl = ubahformatTgl($_POST['id-date-picker-1']);             
+            $txttgl = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1']));             
             require_once __DIR__ . '/_include_inv_shadow.php'; if (inv_cabang_live($koneksi, $kd_cabang)) { $txttgl = date('Y-m-d'); } // Moving Average live: tanpa backdate (BR-06)
             inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik (komit otomatis di akhir request)
             

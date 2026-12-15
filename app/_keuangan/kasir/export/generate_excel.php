@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/generate_excel.php — export Excel detail closing transaksi.
 // Source asli gak ada role-gate eksplisit (cuma cek session kode_karyawan) -
 // tambah kasir_operate (Task 10, sama pola view_transaksi.php pasangannya).
@@ -103,7 +104,7 @@ function applyRevisionExcelStamp($sheet, array $transaction): void
 }
 
 // Initialize the PDO connection
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Pastikan kode_transaksi tersedia

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -259,7 +260,7 @@
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Pembelian :</label>									
                                                         <div class="col-sm-7">
                                                             <input type="text" class="form-control" 
-                                                            value="<?php echo $nobl; ?>" readonly="true" />
+                                                            value="<?php echo fm_h($nobl); ?>" readonly="true" />
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
@@ -439,7 +440,7 @@
                                                 </div>
                                                 <?php } ?>
                                                 <div class="col-xs-8 col-sm-3">
-                                                    <a target="_blank"  href="pembelian_struk.php?snobl=<?php echo $nobl; ?>">                            
+                                                    <a target="_blank"  href="pembelian_struk.php?snobl=<?php echo fm_h($nobl); ?>">                            
                                                         <button class="btn btn-primary btn-block" type="button" 
                                                         id="btncetak" name="btncetak">
                                                             Cetak

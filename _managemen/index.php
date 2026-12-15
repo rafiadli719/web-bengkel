@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -36,8 +37,8 @@
 		$thn_skr=date('Y');
 
         if(isset($_POST['btnrst'])) {
-            $bulan_skr= $_POST['cbobulan'];
-            $thn_skr= $_POST['cbotahun'];            
+            $bulan_skr = fm_sql_str($_POST['cbobulan']);
+            $thn_skr = fm_sql_str($_POST['cbotahun']);            
         }        
 ?>
 

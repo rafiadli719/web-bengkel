@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -135,7 +136,7 @@ function getAccurateHostFixed($log_file) {
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
         
         $response = curl_exec($ch);
@@ -270,7 +271,7 @@ function sendCategoryToAccurateFixed($data, $log_file) {
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($accurate_data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
         
@@ -392,16 +393,16 @@ try {
     
     if ($sync_result['success']) {
         file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] 🎉 Sinkronisasi kategori ke Accurate berhasil\n", FILE_APPEND | LOCK_EX);
-        echo "<script>window.alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data kategori tersimpan di database lokal\\n✅ Data berhasil disinkronisasi ke Accurate Online\\n\\nKode: $txtkd\\nNama: $txtnama\\nEndpoint: {$sync_result['endpoint']}');window.location=('barang_kategori.php');</script>";
+        echo "<script>window.alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data kategori tersimpan di database lokal\\n✅ Data berhasil disinkronisasi ke Accurate Online\\n\\nKode: " . fm_h($txtkd) . "\\nNama: $txtnama\\nEndpoint: {$sync_result['endpoint']}');window.location=('barang_kategori.php');</script>";
     } else {
         file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] ⚠️ Sinkronisasi kategori ke Accurate gagal: {$sync_result['error']}\n", FILE_APPEND | LOCK_EX);
-        echo "<script>window.alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI KE ACCURATE\\n\\nError: {$sync_result['error']}\\nEndpoint: {$sync_result['endpoint']}\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: $txtkd\\nNama: $txtnama');window.location=('barang_kategori.php');</script>";
+        echo "<script>window.alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI KE ACCURATE\\n\\nError: {$sync_result['error']}\\nEndpoint: {$sync_result['endpoint']}\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: " . fm_h($txtkd) . "\\nNama: $txtnama');window.location=('barang_kategori.php');</script>";
     }
     
 } catch (Exception $e) {
     $error_msg = $e->getMessage();
     file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] ❌ Exception saat sinkronisasi: $error_msg\n", FILE_APPEND | LOCK_EX);
-    echo "<script>window.alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ EXCEPTION SAAT SINKRONISASI\\n\\nError: $error_msg\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: $txtkd\\nNama: $txtnama');window.location=('barang_kategori.php');</script>";
+    echo "<script>window.alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ EXCEPTION SAAT SINKRONISASI\\n\\nError: $error_msg\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: " . fm_h($txtkd) . "\\nNama: $txtnama');window.location=('barang_kategori.php');</script>";
 }
 
 // Log akhir eksekusi

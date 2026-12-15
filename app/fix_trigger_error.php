@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 /**
  * FIX TRIGGER ERROR
@@ -109,7 +110,7 @@ if(isset($_POST['drop_trigger'])) {
     $query = "DROP TRIGGER IF EXISTS `$trigger_name`";
     if(mysqli_query($koneksi, $query)) {
         echo "<div style='background: #d4edda; padding: 15px; border: 1px solid #c3e6cb;'>";
-        echo "✅ <strong>BERHASIL DROP TRIGGER: $trigger_name</strong><br>";
+        echo "✅ <strong>BERHASIL DROP TRIGGER: " . fm_h($trigger_name) . "</strong><br>";
         echo "Silakan refresh halaman dan test lagi.";
         echo "</div>";
     } else {

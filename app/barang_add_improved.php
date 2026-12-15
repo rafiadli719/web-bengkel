@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -32,8 +33,8 @@ if (empty($_SESSION['_iduser'])) {
         $satuan = mysqli_real_escape_string($koneksi, $_POST['cbosatuan']);
         $harga_beli = mysqli_real_escape_string($koneksi, $_POST['txthargabeli']);
         $harga_jual = mysqli_real_escape_string($koneksi, $_POST['txthargajual']);
-        $supplier = $_POST['cbosupplier'] ?? '';
-        $rak_barang = $_POST['cborak'] ?? '';
+        $supplier = fm_sql_str($_POST['cbosupplier'] ?? '');
+        $rak_barang = fm_sql_str($_POST['cborak'] ?? '');
         
         if ($tipe_item == 'ORI') {
             // ORI (Genuine Part) Processing

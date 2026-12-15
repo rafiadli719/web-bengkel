@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -33,7 +34,7 @@
 		$bulan_skr=date('m');
 		$thn_skr=date('Y');
 
-        $txtcaribrg= trim($_POST['txtcaribrg']);
+        $txtcaribrg = fm_sql_str(trim($_POST['txtcaribrg']));
         $txtnoorder= mysqli_real_escape_string($koneksi, $_POST['txtnoorder']);
 
         $txtcari="";
@@ -260,15 +261,15 @@
 										<div class="widget-main">	
 											<form class="form-horizontal" action="" method="post">	
                                                     <input type="hidden" name="txtnoorder" 
-                                                    class="form-control" value="<?php echo $txtnoorder; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($txtnoorder); ?>"/>
                                                     <input type="hidden" name="txtcaribrg" 
-                                                    class="form-control" value="<?php echo $txtcaribrg; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($txtcaribrg); ?>"/>
                                                     
 												<div class="form-group">
 													<label class="col-sm-4 control-label no-padding-right" for="form-field-1"> Masukkan Kata Kunci : </label>									
 													<div class="col-sm-8">
 														<input type="text" id="txtkey" name="txtkey" class="col-xs-10 col-sm-12" 
-                                                        value="<?php echo $txtcaribrg; ?>" />
+                                                        value="<?php echo fm_h($txtcaribrg); ?>" />
 													</div>
 												</div>																	
 												<div class="form-group">
@@ -368,7 +369,7 @@
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-default">
                                                         <li>
-                                                            <a href="pembelian_add_next_rst.php?kd=<?php echo $tampil['noitem']; ?>&noorder=<?php echo $txtnoorder; ?>">Pilih</a>
+                                                            <a href="pembelian_add_next_rst.php?kd=<?php echo $tampil['noitem']; ?>&noorder=<?php echo fm_h($txtnoorder); ?>">Pilih</a>
                                                         </li>
                                                     </ul>
                                                 </div><!-- /.btn-group -->                                                        

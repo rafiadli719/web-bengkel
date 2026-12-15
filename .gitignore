@@ -20,3 +20,6 @@ backups/*.sql
 
 # log PHP (berisi data pelanggan)
 app/stderr
+
+# Log respons API Accurate (berisi data lisensi/sesi); jangan di-commit
+app/accurate_*_log.txt

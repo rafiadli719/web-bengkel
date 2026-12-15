@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * GENERATE PDF ESTIMASI
  * PDF untuk estimasi servis berisi: Keluhan, Work Order, Temuan, dan Penawaran Part
@@ -139,7 +140,7 @@ ob_start();
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Estimasi Servis <?php echo $no_service; ?></title>
+    <title>Estimasi Servis <?php echo fm_h($no_service); ?></title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -332,7 +333,7 @@ ob_start();
             </svg>
             Kembali
         </a>
-        <a href="?no_service=<?php echo $no_service; ?>&download=1" class="btn btn-success" title="Download PDF">
+        <a href="?no_service=<?php echo fm_h($no_service); ?>&download=1" class="btn btn-success" title="Download PDF">
             <svg class="icon-pdf" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
             </svg>

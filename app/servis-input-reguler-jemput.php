@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
     session_start();
 
     // Helper function to build URLs with tab preservation
@@ -484,7 +485,7 @@
 
     // Handler untuk auto-add tarif jemput ke Item Jasa
     if(isset($_POST['btnaddtarifjemput'])) {
-        $no_service = $_POST['txtnosrv'] ?? '';
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
         if(!empty($no_service)) {
             // Get tarif jemput from tblservice
             $query_get_tarif = mysqli_query($koneksi, "SELECT tarif_jemput, jarak_jemput, kondisi_motor FROM tblservice WHERE no_service='$no_service'");
@@ -600,7 +601,7 @@
                                                  WHERE kd_cabang='$kd_cabang' AND no_item='$txtkdbarang'");
 
             if(!$cari_stok || mysqli_num_rows($cari_stok) == 0) {
-                echo "<script>alert('Item tidak ditemukan di stok cabang ini!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtkdbarang&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Item tidak ditemukan di stok cabang ini!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtkdbarang&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             }
 
@@ -609,12 +610,12 @@
 
             // Validate stock availability
             if($stok_akhir <= 0) {
-                echo "<script>alert('Stok barang kosong!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtkdbarang&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Stok barang kosong!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtkdbarang&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             }
 
             if($txtqty > $stok_akhir) {
-                echo "<script>alert('Stok barang tidak mencukupi! Stok tersedia: $stok_akhir'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtkdbarang&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Stok barang tidak mencukupi! Stok tersedia: $stok_akhir'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=" . fm_h($txtkdbarang) . "&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=" . fm_h($txtcariwo) . "';</script>";
                 exit;
             }
 
@@ -622,7 +623,7 @@
             $check_existing = mysqli_query($koneksi, "SELECT id FROM tblservis_barang WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='$txtkdbarang'");
 
             if(mysqli_num_rows($check_existing) > 0) {
-                echo "<script>alert('Item barang sudah ada!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Item barang sudah ada!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             }
 
@@ -748,14 +749,14 @@
                                         ('$kd_cabang', '$no_service', '$nobaris_brg', '$txtkdbarang', '$harga_jual', '$txtqty', '0', '$diskon_persen', '$subtotal', '$diskon_source', '$diskon_persen', '$diskon_nominal', '$id_promo')");
                 if($diskon_source === 'promo' && intval($id_promo) > 0 && function_exists('logPromoUsage')) { logPromoUsage($koneksi, $id_promo, $no_service, 'barang', $txtkdbarang, $diskon_nominal); }
 
-                echo "<script>window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             } else {
-                echo "<script>alert('Item tidak ditemukan di master!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtkdbarang&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Item tidak ditemukan di master!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtkdbarang&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             }
         } else {
-            echo "<script>alert('Kode barang dan qty harus diisi!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtkdbarang&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+            echo "<script>alert('Kode barang dan qty harus diisi!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtkdbarang&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
             exit;
         }
     }
@@ -786,8 +787,8 @@
 
     // Handler untuk Tambah Item Jasa
     if(isset($_POST['btnaddsrv'])) {
-        $no_service = $_POST['txtnosrv'] ?? '';
-        $txtcarisrv = $_POST['txtcarisrv'] ?? '';
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
+        $txtcarisrv = fm_sql_str($_POST['txtcarisrv'] ?? '');
         $txtpotsrv = $_POST['txtpotsrv'] ?? 0;
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
         $txtcariwo = $_POST['txtcariwo'] ?? '';
@@ -797,7 +798,7 @@
             $check_existing = mysqli_query($koneksi, "SELECT id FROM tblservis_jasa WHERE no_service='$no_service' AND kd_cabang IN ('{$_SESSION['_cabang']}','') AND no_item='$txtcarisrv'");
 
             if(mysqli_num_rows($check_existing) > 0) {
-                echo "<script>alert('Item jasa sudah ada!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Item jasa sudah ada!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=" . fm_h($txtcaribrg) . "&kdjasa=&kdwo=$txtcariwo';</script>";
                 exit;
             }
 
@@ -909,14 +910,14 @@
                                         ('$kd_cabang', '$no_service', '$next_nobaris', '$txtcarisrv', '$harga', '$waktu', '$diskon_persen', '$subtotal', '$diskon_source', '$diskon_persen', '$diskon_nominal', '$id_promo', '$keterangan_jasa')");
                 if($diskon_source === 'promo' && intval($id_promo) > 0 && function_exists('logPromoUsage')) { logPromoUsage($koneksi, $id_promo, $no_service, 'jasa', $txtcarisrv, $diskon_nominal); }
 
-                echo "<script>window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=&kdwo=$txtcariwo';</script>";
+                echo "<script>window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=" . fm_h($txtcaribrg) . "&kdjasa=&kdwo=$txtcariwo';</script>";
                 exit;
             } else {
-                echo "<script>alert('Jasa tidak ditemukan!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+                echo "<script>alert('Jasa tidak ditemukan!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtcaribrg&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
                 exit;
             }
         } else {
-            echo "<script>alert('Kode jasa harus diisi!'); window.location='servis-input-reguler-jemput.php?snoserv=$no_service&kd=$txtcaribrg&kdjasa=$txtcarisrv&kdwo=$txtcariwo';</script>";
+            echo "<script>alert('Kode jasa harus diisi!'); window.location='servis-input-reguler-jemput.php?snoserv=" . fm_h($no_service) . "&kd=$txtcaribrg&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=$txtcariwo';</script>";
             exit;
         }
     }
@@ -952,8 +953,8 @@
             $tanggal_input = $_POST['id-date-picker-1'] ?? date('d/m/Y');
             $tanggal_service = date('Y-m-d', strtotime(str_replace('/', '-', $tanggal_input)));
             $jam_input = $_POST['jam_service'] ?? date('H:i');
-            $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-            $no_polisi = $_POST['no_polisi'] ?? '';
+            $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+            $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
             $keluhan = $_POST['keluhan'] ?? '';
 
             $keluhan_esc = mysqli_real_escape_string($koneksi, $keluhan);
@@ -993,8 +994,8 @@
         $no_service = mysqli_real_escape_string($koneksi, $_POST['txtnosrv']);
         $kode_wo = mysqli_real_escape_string($koneksi, $_POST['txtcariwo']);
 
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
 
@@ -1381,7 +1382,7 @@
             // Always redirect to workorder search page for browsing and selection
             $cbocari = "";
             $cbourut = "52";
-            echo "<script>window.location='servis-add-jemput-workorder-cari.php?snoserv=$no_service&_key=$txtcariwo&_cari=$cbocari&_urut=$cbourut&_flt=asc';</script>";
+            echo "<script>window.location='servis-add-jemput-workorder-cari.php?snoserv=" . fm_h($no_service) . "&_key=" . fm_h($txtcariwo) . "&_cari=$cbocari&_urut=$cbourut&_flt=asc';</script>";
         } else {
             echo "<script>alert('Nomor service harus diisi terlebih dahulu!');</script>";
         }
@@ -2294,21 +2295,21 @@
     // ========== HANDLER: SAVE SERVICE (NO PAYMENT) ==========
     if(isset($_POST['btnsave']) || (isset($_POST['btnsimpan']) && !empty($_POST['txtnosrv'] ?? ''))) {
         $no_service = $_POST['txtnosrv'] ?? $no_service;
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         // Get mechanic data (Manual extraction to ensure we capture all fields)
-        $kepala_mekanik1 = $_POST['cbokepala_mekanik1'] ?? '';
-        $persen_kepala1 = $_POST['txtpersen_kepala1'] ?? 0;
-        $kepala_mekanik2 = $_POST['cbokepala_mekanik2'] ?? '';
-        $persen_kepala2 = $_POST['txtpersen_kepala2'] ?? 0;
-        $admin1 = $_POST['cboadmin1'] ?? '';
-        $persen_admin1 = $_POST['txtpersen_admin1'] ?? 0;
-        $admin2 = $_POST['cboadmin2'] ?? '';
-        $persen_admin2 = $_POST['txtpersen_admin2'] ?? 0;
-        $mekanik1 = $_POST['cbomekanik1'] ?? '';
+        $kepala_mekanik1 = fm_sql_str($_POST['cbokepala_mekanik1'] ?? '');
+        $persen_kepala1 = fm_sql_str($_POST['txtpersen_kepala1'] ?? 0);
+        $kepala_mekanik2 = fm_sql_str($_POST['cbokepala_mekanik2'] ?? '');
+        $persen_kepala2 = fm_sql_str($_POST['txtpersen_kepala2'] ?? 0);
+        $admin1 = fm_sql_str($_POST['cboadmin1'] ?? '');
+        $persen_admin1 = fm_sql_str($_POST['txtpersen_admin1'] ?? 0);
+        $admin2 = fm_sql_str($_POST['cboadmin2'] ?? '');
+        $persen_admin2 = fm_sql_str($_POST['txtpersen_admin2'] ?? 0);
+        $mekanik1 = fm_sql_str($_POST['cbomekanik1'] ?? '');
         $persen_mekanik1 = $_POST['txtpersen_mekanik1'] ?? 0;
-        $mekanik2 = $_POST['cbomekanik2'] ?? '';
+        $mekanik2 = fm_sql_str($_POST['cbomekanik2'] ?? '');
         $persen_mekanik2 = $_POST['txtpersen_mekanik2'] ?? 0;
         $mekanik3 = $_POST['cbomekanik3'] ?? '';
         $persen_mekanik3 = $_POST['txtpersen_mekanik3'] ?? 0;
@@ -2356,7 +2357,7 @@
     }
 
     if(isset($_POST['btnbayar'])) {
-        $no_service= $_POST['txtnosrv'] ?? $no_service;
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
         require_once __DIR__ . '/_include_inv_shadow.php'; // Moving Average live BR-05
         $kurang_live = inv_live_cek_servis($koneksi, $kd_cabang, $no_service, true); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', dibutuhkan: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
         inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik sampai potong stok selesai
@@ -2471,7 +2472,7 @@
 
         if(!empty($err_msgs)) {
             $msg = implode("\\n- ", $err_msgs);
-            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-jemput.php?snoserv=".addslashes($no_service)."&tab=actions#service-actions';</script>";
+            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-jemput.php?snoserv=".urlencode($no_service)."&tab=actions#service-actions';</script>";
             exit;
         }
 

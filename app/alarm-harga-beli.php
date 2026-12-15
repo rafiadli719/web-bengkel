@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -154,12 +155,12 @@ if(empty($_SESSION['_iduser'])){
                                                     </td>
                                                     <td>
                                                         <?php if($row['status_review']==='belum_direview'): ?>
-                                                        <form method="POST" action="alarm-harga-beli.php?filter=<?php echo $filter; ?>" style="display:inline;">
+                                                        <form method="POST" action="alarm-harga-beli.php?filter=<?php echo fm_h($filter); ?>" style="display:inline;">
                                                             <input type="hidden" name="id" value="<?php echo (int)$row['id']; ?>">
                                                             <input type="hidden" name="aksi" value="harga_disesuaikan">
                                                             <button type="submit" name="btnaksi" class="btn btn-xs btn-success" onclick="return confirm('Tandai harga jual sudah disesuaikan?');">Sudah Disesuaikan</button>
                                                         </form>
-                                                        <form method="POST" action="alarm-harga-beli.php?filter=<?php echo $filter; ?>" style="display:inline;">
+                                                        <form method="POST" action="alarm-harga-beli.php?filter=<?php echo fm_h($filter); ?>" style="display:inline;">
                                                             <input type="hidden" name="id" value="<?php echo (int)$row['id']; ?>">
                                                             <input type="hidden" name="aksi" value="diabaikan">
                                                             <button type="submit" name="btnaksi" class="btn btn-xs btn-default" onclick="return confirm('Abaikan alarm ini?');">Abaikan</button>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -233,7 +234,7 @@
 							<div class="col-xs-12">
 								<form class="form-horizontal" action="save_sub_akun.php" method="post">
 									<input type="hidden" name="txtkdakun_induk"  
-                                    class="form-control" value="<?php echo $kdkel; ?>"/>
+                                    class="form-control" value="<?php echo fm_h($kdkel); ?>"/>
 									<input type="hidden" name="txtkdakun"  
                                     class="form-control" value="<?php echo $no_urut; ?>"/>
         

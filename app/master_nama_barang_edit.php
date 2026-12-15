@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -41,12 +42,12 @@
 
 	// Proses update data
 	if(isset($_POST['update'])){
-		$nama_barang = trim($_POST['nama_barang']);
-		$sinonim_1 = trim($_POST['sinonim_1']);
-		$sinonim_2 = trim($_POST['sinonim_2']);
-		$sinonim_3 = trim($_POST['sinonim_3']);
-		$ukuran = trim($_POST['ukuran']);
-		$keterangan = trim($_POST['keterangan']);
+		$nama_barang = fm_sql_str(trim($_POST['nama_barang']));
+		$sinonim_1 = fm_sql_str(trim($_POST['sinonim_1']));
+		$sinonim_2 = fm_sql_str(trim($_POST['sinonim_2']));
+		$sinonim_3 = fm_sql_str(trim($_POST['sinonim_3']));
+		$ukuran = fm_sql_str(trim($_POST['ukuran']));
+		$keterangan = fm_sql_str(trim($_POST['keterangan']));
 
 		// Validasi input sesuai Excel requirements
 		if(empty($nama_barang)) {

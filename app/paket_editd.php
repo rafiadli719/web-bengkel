@@ -1,4 +1,5 @@
  <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -445,13 +446,13 @@
 					<div class="page-content">
 						<br>
                         <form class="form-horizontal" action="" method="post">
-                            <input type="hidden" name="txtkdwo" class="form-control" value="<?php echo $no_wo; ?>"/>
+                            <input type="hidden" name="txtkdwo" class="form-control" value="<?php echo fm_h($no_wo); ?>"/>
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12">
                                     <table class="table table-bordered">
                                         <tr>
                                             <td width="20%" bgcolor="beige"><b>Kode</b></td>
-                                            <td width="80%"><?php echo $no_wo; ?></td>
+                                            <td width="80%"><?php echo fm_h($no_wo); ?></td>
                                         </tr>
                                         <tr>
                                             <td width="20%" bgcolor="beige"><b>Nama Work Order/Paket</b></td>

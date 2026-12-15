@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -220,7 +221,7 @@
 					<div class="page-content">
                         
                         <form class="form-horizontal" action="kas_masuk_edit_proses.php" method="post">
-                        <input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo $nokm; ?>"/>
+                        <input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo fm_h($nokm); ?>"/>
 						
                         <br>
                         <div class="row">
@@ -230,7 +231,7 @@
                                     <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Bayar :</label>									
                                     <div class="col-sm-8">
                                         <input type="text" class="form-control" 
-                                        value="<?php echo $nokm; ?>" disabled />
+                                        value="<?php echo fm_h($nokm); ?>" disabled />
                                     </div>
                                 </div>
                                                     

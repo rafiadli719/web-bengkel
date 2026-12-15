@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -31,7 +32,7 @@
 
         // Mode edit atau add new
         $mode = $_GET['mode'] ?? 'add';
-        $kode_wo = $_GET['kode'] ?? '';
+        $kode_wo = fm_sql_str($_GET['kode'] ?? '');
         
         // Inisialisasi variabel
         $nama_wo = '';
@@ -136,8 +137,8 @@
             $kode_wo = mysqli_real_escape_string($koneksi, $_POST['kode_wo']);
             $kode_barang = mysqli_real_escape_string($koneksi, $_POST['kode_barang']);
             $jumlah = mysqli_real_escape_string($koneksi, $_POST['jumlah']);
-            $is_gratis = isset($_POST['is_gratis']) ? 1 : 0;
-            $harga_barang = $is_gratis ? 0 : $_POST['harga_barang'];
+            $is_gratis = fm_sql_str(isset($_POST['is_gratis']) ? 1 : 0);
+            $harga_barang = fm_sql_str($is_gratis ? 0 : $_POST['harga_barang']);
             $total = $is_gratis ? 0 : ($jumlah * $harga_barang);
 
             $insert_detail = mysqli_query($koneksi,"INSERT INTO tbworkorderdetail
@@ -357,7 +358,7 @@
                         </div>
 
                         <form class="form-horizontal" action="" method="post" role="form">                                            
-                            <input type="hidden" name="kode_wo" value="<?php echo $kode_wo; ?>"/>
+                            <input type="hidden" name="kode_wo" value="<?php echo fm_h($kode_wo); ?>"/>
                         
                             <!-- Work Order Header -->
                             <div class="widget-box">
@@ -371,14 +372,14 @@
                                                 <div class="form-group">
                                                     <label class="col-sm-3 control-label no-padding-right">Kode WO</label>
                                                     <div class="col-sm-9">
-                                                        <input type="text" class="form-control" value="<?php echo $kode_wo; ?>" readonly />
+                                                        <input type="text" class="form-control" value="<?php echo fm_h($kode_wo); ?>" readonly />
                                                     </div>
                                                 </div>
                                                 <div class="form-group">
                                                     <label class="col-sm-3 control-label no-padding-right">Nama WO</label>
                                                     <div class="col-sm-9">
                                                         <input type="text" class="form-control" name="nama_wo" 
-                                                               value="<?php echo $nama_wo; ?>" required 
+                                                               value="<?php echo fm_h($nama_wo); ?>" required 
                                                                placeholder="Contoh: PAKET SERVIS LENGKAP" />
                                                     </div>
                                                 </div>
@@ -404,7 +405,7 @@
                                             <label class="col-sm-2 control-label no-padding-right">Keterangan</label>
                                             <div class="col-sm-10">
                                                 <textarea class="form-control" name="keterangan" rows="3" 
-                                                          placeholder="Deskripsi work order..."><?php echo $keterangan; ?></textarea>
+                                                          placeholder="Deskripsi work order..."><?php echo fm_h($keterangan); ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -606,7 +607,7 @@
                                                             <td><?php echo $tampil['nama_wo']; ?></td>
                                                             <td class="right"><?php echo number_format($tampil['total'], 0, ',', '.'); ?></td>
                                                             <td class="center">
-                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo $kode_wo; ?>" 
+                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo fm_h($kode_wo); ?>" 
                                                                    class="red" onclick="return confirm('Hapus item ini?')">
                                                                     <i class="ace-icon fa fa-trash-o"></i>
                                                                 </a>
@@ -660,7 +661,7 @@
                                                             <td class="center"><?php echo $tampil['jumlah']; ?></td>
                                                             <td class="right"><?php echo number_format($tampil['total'], 0, ',', '.'); ?></td>
                                                             <td class="center">
-                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo $kode_wo; ?>"
+                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo fm_h($kode_wo); ?>"
                                                                    class="red" onclick="return confirm('Hapus item ini?')">
                                                                     <i class="ace-icon fa fa-trash-o"></i>
                                                                 </a>
@@ -709,7 +710,7 @@
                                                             <td><?php echo $tampil['nama_wo']; ?></td>
                                                             <td class="right"><?php echo number_format($tampil['harga_wo'], 0, ',', '.'); ?></td>
                                                             <td class="center">
-                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo $kode_wo; ?>"
+                                                                <a href="workorder-detail-hapus.php?id=<?php echo $tampil['id']; ?>&kode=<?php echo fm_h($kode_wo); ?>"
                                                                    class="red" onclick="return confirm('Hapus kombinasi ini?')">
                                                                     <i class="ace-icon fa fa-trash-o"></i>
                                                                 </a>

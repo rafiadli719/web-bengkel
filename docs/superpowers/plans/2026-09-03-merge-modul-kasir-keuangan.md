@@ -77,7 +77,7 @@ PHPUnit/Playwright config (belum ada di repo).
   file ditulis di dalam project dir (bukan `/tmp`), dihapus (`rm -f`)
   setelah dipakai kalau memang disposable.
 - DB kredensial: host `localhost`, user `fitmotor_LOGIN`, pass
-  `Sayalupa12`, DB tujuan `fitmotor_dbbengkel`, DB sumber
+  `<DB_PASS>`, DB tujuan `fitmotor_dbbengkel`, DB sumber
   `fitmotor_maintance-beta` — SELALU baca dari `getenv()`/`config/koneksi.php`
   di kode final, kredensial literal cuma boleh di script migrasi
   sekali-pakai yang dihapus setelah dipakai (lihat memory
@@ -191,11 +191,11 @@ ada varian `_asli`/`1`/`_fixed`/`_enhanced` yang harus dipilih dulu).
 
 Jalankan dari WSL (Laragon mysqldump ada di PATH Windows, panggil lewat cmd.exe kalau `mysqldump` gak ada di WSL — cek dulu):
 ```bash
-mysqldump -h localhost -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel > backups/pre-merge-kasir-$(date +%Y%m%d_%H%M%S).sql
+mysqldump -h localhost -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel > backups/pre-merge-kasir-$(date +%Y%m%d_%H%M%S).sql
 ```
 Kalau `mysqldump` WSL gak connect (kemungkinan besar, sama kayak `mysql` CLI), pakai `mysqldump.exe` bawaan Laragon:
 ```bash
-"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysqldump.exe" -h localhost -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel > backups/pre-merge-kasir-$(date +%Y%m%d_%H%M%S).sql
+"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysqldump.exe" -h localhost -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel > backups/pre-merge-kasir-$(date +%Y%m%d_%H%M%S).sql
 ```
 (path binary mysqldump.exe: cek dulu versi persis via `ls "/mnt/c/laragon/bin/mysql/"` kalau path di atas gak ada).
 
@@ -206,7 +206,7 @@ Expected: file `.sql` terbuat, size beberapa puluh-ratus MB (328 tabel), tidak k
 ```php
 <?php
 // _tmp_validate_kasir_mapping.php — disposable, hapus setelah dipakai
-$host='localhost'; $user='fitmotor_LOGIN'; $pass='Sayalupa12';
+$host='localhost'; $user='fitmotor_LOGIN'; $pass='<DB_PASS>';
 $dst = mysqli_connect($host,$user,$pass,'fitmotor_dbbengkel');
 $src = mysqli_connect($host,$user,$pass,'fitmotor_maintance-beta');
 if(!$dst || !$src){ die("connect fail\n"); }
@@ -287,7 +287,7 @@ git commit -m "chore: backup fitmotor_dbbengkel sebelum merge modul kasir"
 ```php
 <?php
 // _tmp_show_create.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
 foreach(['master_akun','master_nama_transaksi','master_rekening_cabang','kas_awal_config'] as $t){
     $r = mysqli_query($src, "SHOW CREATE TABLE `$t`");
     $row = mysqli_fetch_assoc($r);
@@ -319,7 +319,7 @@ Buka `docs/sql/tblkasir_schema_master.sql`, untuk tiap `CREATE TABLE`:
 - [ ] **Step 3: Eksekusi DDL ke `fitmotor_dbbengkel`**
 
 ```bash
-"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe" -h localhost -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel < docs/sql/tblkasir_schema_master.sql
+"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe" -h localhost -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel < docs/sql/tblkasir_schema_master.sql
 ```
 (sesuaikan path `mysql.exe` kalau versi beda dari Task 1)
 
@@ -328,7 +328,7 @@ Buka `docs/sql/tblkasir_schema_master.sql`, untuk tiap `CREATE TABLE`:
 ```php
 <?php
 // _tmp_verify_ddl.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 foreach(['master_akun_closing_kasir','master_nama_transaksi_closing_kasir','master_rekening_cabang_closing_kasir','kas_awal_config_closing_kasir'] as $t){
     $r = mysqli_query($c, "SELECT COUNT(*) n FROM `$t`");
     $row = mysqli_fetch_assoc($r);
@@ -418,8 +418,8 @@ git commit -m "feat(keuangan-kasir): DDL tabel transaksional *_closing_kasir"
 ```php
 <?php
 // _tmp_migrate_kasir_master.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
-$dst = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
+$dst = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 mysqli_set_charset($dst, 'latin1');
 
 function copyTable($src, $dst, $srcTable, $dstTable){
@@ -497,8 +497,8 @@ copyTable($src, $dst, 'kasir_transactions', 'kasir_transactions_closing_kasir');
 ```php
 <?php
 // _tmp_verify_count_transaksi.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
-$dst = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
+$dst = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $pairs = [
     ['kas_awal','kas_awal_closing_kasir'],
     ['kas_akhir','kas_akhir_closing_kasir'],
@@ -520,8 +520,8 @@ yang error.
 ```php
 <?php
 // _tmp_verify_nominal_sample.php — disposable, sample 5 kode_transaksi random
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
-$dst = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
+$dst = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($src, "SELECT kode_transaksi, kas_awal, kas_akhir, omset FROM kasir_transactions ORDER BY RAND() LIMIT 5");
 while($row = mysqli_fetch_assoc($r)){
     $kt = $row['kode_transaksi'];
@@ -659,8 +659,8 @@ CREATE TABLE keping_closing_kasir (
 ```php
 <?php
 // _tmp_migrate_keping.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
-$dst = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
+$dst = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 mysqli_set_charset($dst, 'latin1');
 $r = mysqli_query($src, "SELECT id, nominal FROM keping ORDER BY id");
 $n = 0;
@@ -676,7 +676,7 @@ echo "$n baris masuk (expected: 10)\n";
 ```php
 <?php
 // _tmp_verify_keping.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT * FROM keping_closing_kasir ORDER BY nominal DESC");
 while($row = mysqli_fetch_assoc($r)) echo json_encode($row)."\n";
 ```
@@ -705,7 +705,7 @@ git commit -m "feat(keuangan-kasir): migrasi tabel keping -> keping_closing_kasi
 ```php
 <?php
 // _tmp_show_view.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
 $views = ['v_transaksi_ada_selisih','v_transaksi_dikembalikan_cs','v_transaksi_perlu_validasi','view_pemasukan_combined','view_pemasukan_kasir','view_pemasukan_pusat','view_pemasukan_with_closing','view_pengeluaran_kasir','view_pengeluaran_pusat','view_setoran_with_closing'];
 foreach($views as $v){
     $r = mysqli_query($src, "SHOW CREATE VIEW `$v`");
@@ -728,12 +728,12 @@ Di tiap `CREATE VIEW`, ganti:
 - [ ] **Step 3: Eksekusi & verifikasi**
 
 ```bash
-"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe" -h localhost -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel < docs/sql/tblkasir_views.sql
+"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysql.exe" -h localhost -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel < docs/sql/tblkasir_views.sql
 ```
 ```php
 <?php
 // _tmp_verify_views.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 foreach(['v_transaksi_ada_selisih_closing_kasir','v_transaksi_dikembalikan_cs_closing_kasir','v_transaksi_perlu_validasi_closing_kasir','view_pemasukan_combined_closing_kasir','view_pemasukan_kasir_closing_kasir','view_pemasukan_pusat_closing_kasir','view_pemasukan_with_closing_closing_kasir','view_pengeluaran_kasir_closing_kasir','view_pengeluaran_pusat_closing_kasir','view_setoran_with_closing_closing_kasir'] as $v){
     $r = mysqli_query($c, "SELECT COUNT(*) n FROM `$v`");
     echo "$v: ".($r ? "OK, ".mysqli_fetch_assoc($r)['n']." baris" : "ERROR: ".mysqli_error($c))."\n";
@@ -815,7 +815,7 @@ row `tbuser` dengan posisi KSR).
 ```php
 <?php
 // _tmp_backup_master_posisi_permissions.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT kode_posisi, permissions FROM tb_master_posisi WHERE kode_posisi IN ('ADM','KEU','KSR')");
 while($row = mysqli_fetch_assoc($r)) {
     file_put_contents(__DIR__ . "/backups/master_posisi_{$row['kode_posisi']}_before_kasir.json", $row['permissions']);
@@ -832,7 +832,7 @@ mkdir -p backups
 ```php
 <?php
 // _tmp_seed_kasir_permissions.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 
 $additions = [
     'ADM' => ['kasir_menu_read', 'kasir_operate', 'kasir_close', 'kasir_approve', 'kasir_admin'],
@@ -864,7 +864,7 @@ permission count naik sesuai jumlah kode baru yang ditambahkan
 ```php
 <?php
 // _tmp_verify_kasir_permissions.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT kode_posisi, permissions FROM tb_master_posisi WHERE kode_posisi IN ('ADM','KEU','KSR')");
 while($row = mysqli_fetch_assoc($r)) {
     $perms = json_decode($row['permissions'], true);
@@ -1048,7 +1048,7 @@ cuma tampilan UI — lihat memory `feedback_wajib_alur_kerja_5_langkah`):
 ```php
 <?php
 // _tmp_verify_kas_awal_test.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT * FROM kas_awal_closing_kasir ORDER BY id DESC LIMIT 1");
 echo json_encode(mysqli_fetch_assoc($r), JSON_PRETTY_PRINT)."\n";
 ```
@@ -1283,7 +1283,7 @@ di sini)
 ```php
 <?php
 // _tmp_verify_e2e.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT kode_transaksi, kode_cabang, deposit_status, omset FROM kasir_transactions_closing_kasir WHERE tanggal_transaksi = CURDATE() ORDER BY id DESC");
 while($row = mysqli_fetch_assoc($r)) echo json_encode($row)."\n";
 ```
@@ -1336,7 +1336,7 @@ perlu, cuma diblokir aksesnya)
 // web_kasir cuma match dump SQL mentah yang sudah dihapus Task 33, NOL
 // match di kode aktif) — aman drop, gak perlu "cek dulu, kalau ternyata
 // dipakai stop" kayak draft awal.
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
 foreach(['hpp_api_keys','hpp_bypass','hpp_bypass_request','hpp_sync_log','hpp_sync_status','dynamic_sidebars','user_sidebar_settings'] as $t){
     $ok = mysqli_query($c, "DROP TABLE IF EXISTS `$t`");
     echo "$t: ".($ok ? "dropped" : mysqli_error($c))."\n";
@@ -1380,7 +1380,7 @@ total 9 tabel + 1 file tambahan.
 - [ ] **Step 1: Dump 9 tabel kasir mati fitmotor**
 
 ```bash
-"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysqldump.exe" -h localhost -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel tbkas_kasir_header tbkas_kasir_detail tbkas_kasir tblakunkas tbakun tbakun_pos tblkas_keluar_masuk tb_bank master_bank > backups/tbkas_kasir_legacy_dump_$(date +%Y%m%d_%H%M%S).sql
+"/mnt/c/laragon/bin/mysql/mysql-8.0.30-winx64/bin/mysqldump.exe" -h localhost -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel tbkas_kasir_header tbkas_kasir_detail tbkas_kasir tblakunkas tbakun tbakun_pos tblkas_keluar_masuk tb_bank master_bank > backups/tbkas_kasir_legacy_dump_$(date +%Y%m%d_%H%M%S).sql
 ```
 
 - [ ] **Step 2: Drop 9 tabel**
@@ -1388,7 +1388,7 @@ total 9 tabel + 1 file tambahan.
 ```php
 <?php
 // _tmp_drop_legacy_kasir.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 foreach(['tbkas_kasir_header','tbkas_kasir_detail','tbkas_kasir','tblakunkas','tbakun','tbakun_pos','tblkas_keluar_masuk','tb_bank','master_bank'] as $t){
     $ok = mysqli_query($c, "DROP TABLE IF EXISTS `$t`");
     echo "$t: ".($ok ? "dropped" : mysqli_error($c))."\n";
@@ -1553,7 +1553,7 @@ bandingkan manual beberapa baris dengan hasil query lama.
 ```php
 <?php
 // _tmp_drop_users_masterkeys.php — disposable, jalankan HANYA setelah Step 3 dikonfirmasi OK oleh priori-tech
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
 foreach(['users','masterkeys'] as $t){
     $ok = mysqli_query($c, "DROP TABLE IF EXISTS `$t`");
     echo "$t: ".($ok ? "dropped" : mysqli_error($c))."\n";
@@ -1586,7 +1586,7 @@ git repo, commit perubahan asalnya di situ juga)
 ```php
 <?php
 // _tmp_add_kode_kasir.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $ok = mysqli_query($c, "ALTER TABLE tbuser ADD COLUMN kode_kasir VARCHAR(3) NULL UNIQUE AFTER kode_karyawan");
 echo $ok ? "kolom ditambahkan\n" : mysqli_error($c)."\n";
 ```
@@ -1596,8 +1596,8 @@ echo $ok ? "kolom ditambahkan\n" : mysqli_error($c)."\n";
 ```php
 <?php
 // _tmp_migrate_kode_kasir.php — disposable
-$src = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_maintance-beta');
-$dst = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$src = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_maintance-beta');
+$dst = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($src, "SELECT kode_user, kode_karyawan FROM users WHERE kode_user IS NOT NULL AND kode_user != ''");
 $n = 0; $skip = 0;
 while($row = mysqli_fetch_assoc($r)){
@@ -2025,7 +2025,7 @@ cp -r "/mnt/c/laragon/www/web_kasir/website_kasir/uploads/pelunasan_hutang/"* ap
 ```php
 <?php
 // _tmp_migrate_uploads.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT id, mutasi_dokumen_path FROM pengambilan_setoran_closing_kasir WHERE mutasi_dokumen_path IS NOT NULL AND mutasi_dokumen_path != ''");
 $n = 0;
 while($row = mysqli_fetch_assoc($r)){
@@ -2044,7 +2044,7 @@ echo "$n path terupdate\n";
 ```php
 <?php
 // _tmp_verify_uploads.php — disposable
-$c = mysqli_connect('localhost','fitmotor_LOGIN','Sayalupa12','fitmotor_dbbengkel');
+$c = mysqli_connect('localhost','fitmotor_LOGIN','<DB_PASS>','fitmotor_dbbengkel');
 $r = mysqli_query($c, "SELECT id, mutasi_dokumen_path FROM pengambilan_setoran_closing_kasir WHERE mutasi_dokumen_path IS NOT NULL AND mutasi_dokumen_path != ''");
 $missing = 0;
 while($row = mysqli_fetch_assoc($r)){

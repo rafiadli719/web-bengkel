@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 
 // Sumber: web_kasir/api_edit_nominal_pengambilan.php + api_pelunasan_manual.php +
 // api_validate_pelunasan_document.php — 3 endpoint JSON POST-only terpisah di
@@ -19,7 +20,7 @@ if (!in_array($legacy_session_kasir['role'] ?? '', ['kasir', 'admin', 'super_adm
     exit;
 }
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 require_once __DIR__ . '/process_pengadaan_verification.php';

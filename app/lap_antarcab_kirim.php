@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Laporan Pengiriman Antar Cabang
  * Menampilkan laporan pengiriman barang ke cabang lain
@@ -156,9 +157,9 @@ if(empty($_SESSION['_iduser'])){
                                             </div>
                                             <div class="form-group">
                                                 <label>Periode:</label>
-                                                <input type="date" name="tgl_dari" class="form-control input-sm" value="<?php echo $filter_tgl_dari; ?>">
+                                                <input type="date" name="tgl_dari" class="form-control input-sm" value="<?php echo fm_h($filter_tgl_dari); ?>">
                                                 <span>s/d</span>
-                                                <input type="date" name="tgl_sampai" class="form-control input-sm" value="<?php echo $filter_tgl_sampai; ?>">
+                                                <input type="date" name="tgl_sampai" class="form-control input-sm" value="<?php echo fm_h($filter_tgl_sampai); ?>">
                                             </div>
                                             <button type="submit" class="btn btn-sm btn-info">
                                                 <i class="fa fa-search"></i> Filter

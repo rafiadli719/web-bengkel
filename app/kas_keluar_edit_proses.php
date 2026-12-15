@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 if (session_status() === PHP_SESSION_NONE) { session_start(); } // kd_cabang dari sesi (Fase K)
     include "../config/koneksi.php";
@@ -12,7 +13,7 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); } // kd_cabang dar
 		return $satukan;
 	}
     
-	$txttgl = ubahformatTgl($_POST['id-date-picker-1']); 
+	$txttgl = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
 	//$txtcabang= mysqli_real_escape_string($koneksi, $_POST['txtcabang']);
     //$txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']); 
             

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -236,14 +237,14 @@
 					<div class="page-content">
 						<br>
                         <form class="form-horizontal" action="supplier_edit_proses.php" method="post">
-                        <input type="hidden" name="txtkd"  class="form-control" value="<?php echo $nosupplier; ?>"/>
+                        <input type="hidden" name="txtkd"  class="form-control" value="<?php echo fm_h($nosupplier); ?>"/>
 						<div class="row">
 							<div class="col-xs-6">
                                 <div class="form-group">
                                     <label class="col-sm-3 control-label no-padding-right" for="form-field-1"> Kode </label>
                                     <div class="col-sm-8">
                                         <input type="text" class="col-xs-10 col-sm-12" 
-                                        value="<?php echo $nosupplier; ?>" disabled />
+                                        value="<?php echo fm_h($nosupplier); ?>" disabled />
                                     </div>
                                 </div>
                                 <div class="form-group">

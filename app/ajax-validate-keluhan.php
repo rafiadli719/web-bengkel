@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: ajax-validate-keluhan.php
 // AJAX endpoint untuk validasi keluhan (duplicate check)
 
@@ -14,8 +15,8 @@ if(empty($_SESSION['_iduser'])){
 include "../config/koneksi.php";
 
 // Get input parameters
-$kode_keluhan = isset($_POST['kode_keluhan']) ? trim($_POST['kode_keluhan']) : '';
-$nama_keluhan = isset($_POST['nama_keluhan']) ? trim($_POST['nama_keluhan']) : '';
+$kode_keluhan = fm_sql_str(isset($_POST['kode_keluhan']) ? trim($_POST['kode_keluhan']) : '');
+$nama_keluhan = fm_sql_str(isset($_POST['nama_keluhan']) ? trim($_POST['nama_keluhan']) : '');
 $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
 
 if(empty($kode_keluhan) || empty($nama_keluhan)) {

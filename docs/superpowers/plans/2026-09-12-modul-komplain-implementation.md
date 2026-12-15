@@ -110,7 +110,7 @@ VALUES ('KACAB', 'Kepala Cabang', 'Management',
 - [ ] **Step 2: Verifikasi insert**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "SELECT * FROM tb_master_posisi WHERE kode_posisi='KACAB';"
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "SELECT * FROM tb_master_posisi WHERE kode_posisi='KACAB';"
 ```
 Expected: 1 baris, `permissions` berisi 3 kode di atas.
 
@@ -232,13 +232,13 @@ CREATE TABLE tblkomplain_export_log (
 - [ ] **Step 2: Jalankan migration di DB live**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel < db/migrations/2026-09-12_komplain_schema.sql
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel < db/migrations/2026-09-12_komplain_schema.sql
 ```
 
 - [ ] **Step 3: Verifikasi 4 tabel + seed 6 kategori**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "SHOW TABLES LIKE 'tblkomplain%'; SELECT COUNT(*) FROM tblkomplain_kategori;"
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "SHOW TABLES LIKE 'tblkomplain%'; SELECT COUNT(*) FROM tblkomplain_kategori;"
 ```
 Expected: 4 tabel, count = 6.
 
@@ -266,7 +266,7 @@ git commit -m "feat(komplain): DDL tabel inti + master kategori + audit log + ex
 session_start();
 $DB_HOST = getenv('DB_HOST') ?: 'localhost';
 $DB_USER = getenv('DB_USER') ?: 'fitmotor_LOGIN';
-$DB_PASS = getenv('DB_PASS') ?: 'Sayalupa12';
+$DB_PASS = getenv('DB_PASS') ?: '<DB_PASS>';
 $DB_NAME = getenv('DB_NAME') ?: 'fitmotor_dbbengkel';
 
 try {
@@ -348,7 +348,7 @@ Expected: `No syntax errors detected`
 
 ```bash
 php -r '
-putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=Sayalupa12"); putenv("DB_NAME=fitmotor_dbbengkel");
+putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=<DB_PASS>"); putenv("DB_NAME=fitmotor_dbbengkel");
 session_start(); $_SESSION["kode_karyawan"] = "TEST";
 require "app/_komplain/koneksi_komplain.php";
 var_dump(getPicRework($koneksi_komplain, "PST"));
@@ -473,7 +473,7 @@ Expected: `No syntax errors detected` untuk ketiganya.
 
 ```bash
 php -r '
-putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=Sayalupa12"); putenv("DB_NAME=fitmotor_dbbengkel");
+putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=<DB_PASS>"); putenv("DB_NAME=fitmotor_dbbengkel");
 session_start(); $_SESSION["kode_karyawan"]="TEST"; $_SESSION["kode_cabang"]="PST"; $_SESSION["permissions"]=["komplain_input"];
 $_POST = ["nama_pelanggan"=>"Budi","no_hp"=>"08123","nopol"=>"G1234XX","kode_kategori"=>"HARGA","channel_lapor"=>"WA","detail_keluhan"=>"Harga kemahalan"];
 require "app/_komplain/ajax_submit_komplain.php";
@@ -565,7 +565,7 @@ php -l app/_komplain/ajax_submit_usulan.php
 
 ```bash
 php -r '
-putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=Sayalupa12"); putenv("DB_NAME=fitmotor_dbbengkel");
+putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=<DB_PASS>"); putenv("DB_NAME=fitmotor_dbbengkel");
 session_start(); $_SESSION["kode_karyawan"]="TEST"; $_SESSION["permissions"]=["komplain_review"];
 $_POST = ["komplain_id"=>1,"jenis_usulan"=>"Terima"];
 require "app/_komplain/ajax_submit_usulan.php";
@@ -709,7 +709,7 @@ php -l app/_komplain/ajax_close_nonrework.php
 
 ```bash
 php -r '
-putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=Sayalupa12"); putenv("DB_NAME=fitmotor_dbbengkel");
+putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=<DB_PASS>"); putenv("DB_NAME=fitmotor_dbbengkel");
 session_start(); $_SESSION["kode_karyawan"]="TEST"; $_SESSION["permissions"]=["komplain_approve_rework"];
 require "app/_komplain/koneksi_komplain.php";
 $koneksi_komplain->exec("UPDATE tblkomplain SET jumlah_revisi = 2, status = \"Diajukan\", jenis_usulan = \"Terima\" WHERE id = 1");
@@ -773,7 +773,7 @@ php -l app/_komplain/detail.php
 
 ```bash
 php -r '
-putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=Sayalupa12"); putenv("DB_NAME=fitmotor_dbbengkel");
+putenv("DB_HOST=172.22.0.1"); putenv("DB_USER=fitmotor_LOGIN"); putenv("DB_PASS=<DB_PASS>"); putenv("DB_NAME=fitmotor_dbbengkel");
 session_start(); $_SESSION["kode_karyawan"]="TEST"; $_SESSION["kode_cabang"]="PACUL"; $_SESSION["permissions"]=[];
 $_GET["id"]=1;
 require "app/_komplain/detail.php";
@@ -931,7 +931,7 @@ php -l app/_komplain/dashboard_manajemen.php
 - [ ] **Step 4: Smoke test query langsung, pastikan gak error dengan 0 baris**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "SELECT kode_cabang, kode_kategori, COUNT(*) FROM tblkomplain GROUP BY kode_cabang, kode_kategori;"
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "SELECT kode_cabang, kode_kategori, COUNT(*) FROM tblkomplain GROUP BY kode_cabang, kode_kategori;"
 ```
 
 - [ ] **Step 5: Commit**
@@ -1016,7 +1016,7 @@ Expected: "Tidak punya akses export."
 - [ ] **Step 4: Verifikasi log export tercatat**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "SELECT * FROM tblkomplain_export_log ORDER BY id DESC LIMIT 1;"
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "SELECT * FROM tblkomplain_export_log ORDER BY id DESC LIMIT 1;"
 ```
 
 - [ ] **Step 5: Commit**
@@ -1049,7 +1049,7 @@ php -l app/_komplain/master_kategori.php
 - [ ] **Step 3: Smoke test tambah kategori baru**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "
 INSERT INTO tblkomplain_kategori (kode_kategori, nama_kategori, pic_role, jenis_penyelesaian) VALUES ('TESTKAT','Test Kategori','KEPALA_CABANG','Test');
 SELECT * FROM tblkomplain_kategori WHERE kode_kategori='TESTKAT';
 DELETE FROM tblkomplain_kategori WHERE kode_kategori='TESTKAT';
@@ -1094,7 +1094,7 @@ WHERE kode_posisi = 'ADM';
 - [ ] **Step 2: Verifikasi**
 
 ```bash
-mysql -h 172.22.0.1 -u fitmotor_LOGIN -pSayalupa12 fitmotor_dbbengkel -e "SELECT kode_posisi, permissions FROM tb_master_posisi WHERE kode_posisi IN ('MNG','ADM');"
+mysql -h 172.22.0.1 -u fitmotor_LOGIN -p<DB_PASS> fitmotor_dbbengkel -e "SELECT kode_posisi, permissions FROM tb_master_posisi WHERE kode_posisi IN ('MNG','ADM');"
 ```
 
 - [ ] **Step 3: Tambah 4 item menu tahap 2**

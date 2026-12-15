@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -168,7 +169,7 @@ $kd_cabang=$_SESSION['_cabang'];
             $cbosales = mysqli_real_escape_string($koneksi, $_POST['cbosales']); 
             $txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']);
         
-			echo"<script>window.location=('cari_pelanggan_jl_pesan_rst.php?_key=$txtkey&_cari=$cbocari&_urut=$cbourut&_flt=asc&stgl=<?php echo $txttgljl; ?>&ssales=<?php echo $cbosales; ?>&suser=<?php echo $txtuser; ?>');</script>";            
+			echo"<script>window.location=('cari_pelanggan_jl_pesan_rst.php?_key=$txtkey&_cari=$cbocari&_urut=$cbourut&_flt=asc&stgl=<?php echo fm_h($txttgljl); ?>&ssales=<?php echo fm_h($cbosales); ?>&suser=<?php echo fm_h($txtuser); ?>');</script>";            
         }
 
 		if(isset($_POST['btndesc'])) {				
@@ -180,7 +181,7 @@ $kd_cabang=$_SESSION['_cabang'];
             $cbosales = mysqli_real_escape_string($koneksi, $_POST['cbosales']); 
             $txtuser= mysqli_real_escape_string($koneksi, $_POST['txtuser']);
             
-			echo"<script>window.location=('cari_pelanggan_jl_pesan_rst.php?_key=$txtkey&_cari=$cbocari&_urut=$cbourut&_flt=desc&stgl=<?php echo $txttgljl; ?>&ssales=<?php echo $cbosales; ?>&suser=<?php echo $txtuser; ?>');</script>";            
+			echo"<script>window.location=('cari_pelanggan_jl_pesan_rst.php?_key=$txtkey&_cari=$cbocari&_urut=$cbourut&_flt=desc&stgl=<?php echo fm_h($txttgljl); ?>&ssales=<?php echo fm_h($cbosales); ?>&suser=<?php echo fm_h($txtuser); ?>');</script>";            
         }
 ?>
 
@@ -367,17 +368,17 @@ $kd_cabang=$_SESSION['_cabang'];
 										<div class="widget-main">	
 											<form class="form-horizontal" action="" method="post">	
                                                     <input type="hidden" name="id-date-picker-1" 
-                                                    class="form-control" value="<?php echo $txttgljl; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($txttgljl); ?>"/>
                                                     <input type="hidden" name="cbosales" 
-                                                    class="form-control" value="<?php echo $cbosales; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($cbosales); ?>"/>
                                                     <input type="hidden" name="txtuser" 
-                                                    class="form-control" value="<?php echo $txtuser; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($txtuser); ?>"/>
                                                     
 												<div class="form-group">
 													<label class="col-sm-4 control-label no-padding-right" for="form-field-1"> Masukkan Kata Kunci : </label>									
 													<div class="col-sm-8">
 														<input type="text" id="txtkey" name="txtkey" class="col-xs-10 col-sm-12" 
-                                                        value="<?php echo $txtkey; ?>" />
+                                                        value="<?php echo fm_h($txtkey); ?>" />
 													</div>
 												</div>																	
 												<div class="form-group">
@@ -477,7 +478,7 @@ $kd_cabang=$_SESSION['_cabang'];
                                                     </button>
                                                     <ul class="dropdown-menu dropdown-default">
                                                         <li>
-                                                            <a href="save_pesanan_penjualan_h.php?kdpel=<?php echo $tampil['nopelanggan']; ?>&stgl=<?php echo $txttgljl; ?>&suser=<?php echo $txtuser; ?>&ssales=<?php echo $cbosales; ?>">Pilih</a>
+                                                            <a href="save_pesanan_penjualan_h.php?kdpel=<?php echo $tampil['nopelanggan']; ?>&stgl=<?php echo fm_h($txttgljl); ?>&suser=<?php echo fm_h($txtuser); ?>&ssales=<?php echo fm_h($cbosales); ?>">Pilih</a>
                                                         </li>
                                                     </ul>
                                                 </div><!-- /.btn-group -->                                                        

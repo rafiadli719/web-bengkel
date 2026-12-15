@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -26,7 +27,7 @@ if (empty($_SESSION['_iduser'])) {
     $nama_cabang = $tm_cari['nama_cabang'];
 
     // Get item to edit
-    $kd_item = $_GET['kd'] ?? '';
+    $kd_item = fm_sql_str($_GET['kd'] ?? '');
     if (empty($kd_item)) {
         header("location: barang.php");
         exit;

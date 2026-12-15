@@ -8,8 +8,18 @@ if (!function_exists('rbac_permissions')) {
         global $koneksi;
         $perms = [];
         $roleCode = null;
-        $q = mysqli_query($koneksi, "SELECT user_akses FROM tbuser WHERE id='".mysqli_real_escape_string($koneksi, $userId)."' LIMIT 1");
-        if ($q && ($r = mysqli_fetch_assoc($q))) { $roleCode = (int)$r['user_akses']; }
+        $q = mysqli_query($koneksi, "SELECT user_akses, kode_posisi FROM tbuser WHERE id='".mysqli_real_escape_string($koneksi, $userId)."' LIMIT 1");
+        $kodePosisi = '';
+        if ($q && ($r = mysqli_fetch_assoc($q))) { $roleCode = (int)$r['user_akses']; $kodePosisi = (string)($r['kode_posisi'] ?? ''); }
+        // Sumber utama = kode_posisi (sama dengan RBAC menu). user_akses hanya cadangan untuk akun lama:
+        // sebagian akun KSR/ADM punya user_akses NULL, dan MNG/KACAB sama-sama level 7.
+        if ($kodePosisi !== '') {
+            $resPos = @mysqli_query($koneksi, "SELECT permissions FROM tb_master_posisi WHERE kode_posisi='".mysqli_real_escape_string($koneksi, $kodePosisi)."' AND is_active='active' LIMIT 1");
+            if ($resPos && ($rowPos = mysqli_fetch_assoc($resPos))) {
+                $decodedPos = json_decode($rowPos['permissions'], true);
+                if (is_array($decodedPos) && !empty($decodedPos)) { $perms = $decodedPos; return $perms; }
+            }
+        }
         if ($roleCode === null) { return $perms; }
 
         // Modified to use tb_master_posisi

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
     include "../config/koneksi.php";
     
@@ -11,9 +12,9 @@ require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 		return $satukan;
 	}
     
-	$txttglpesan = ubahformatTgl($_GET['stgl']); 
-	$kdpel= $_GET['kdpel'];
-    $txtuser= $_GET['suser']; 
+	$txttglpesan = fm_sql_str(ubahformatTgl($_GET['stgl'])); 
+	$kdpel = fm_sql_str($_GET['kdpel']);
+    $txtuser = fm_sql_str($_GET['suser']); 
  
     
     include "function_pmby_piutang.php";

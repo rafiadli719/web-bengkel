@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 include "../../config/koneksi.php";
 
@@ -9,12 +10,12 @@ if(empty($_SESSION['_iduser'])){
 $response = array('success' => false, 'message' => '', 'antrian_id' => '');
 
 try {
-    $no_antrian = $_POST['no_antrian'] ?? '';
-    $no_service = $_POST['no_service'] ?? '';
+    $no_antrian = fm_sql_str($_POST['no_antrian'] ?? '');
+    $no_service = fm_sql_str($_POST['no_service'] ?? '');
     $kd_cabang_ns = mysqli_real_escape_string($koneksi, $_SESSION['_cabang'] ?? ''); // identitas servis = (no_service, kd_cabang)
-    $prioritas = $_POST['prioritas'] ?? 'normal';
-    $estimasi_waktu = $_POST['estimasi_waktu'] ?? 0;
-    $catatan = $_POST['catatan'] ?? '';
+    $prioritas = fm_sql_str($_POST['prioritas'] ?? 'normal');
+    $estimasi_waktu = fm_sql_str($_POST['estimasi_waktu'] ?? 0);
+    $catatan = fm_sql_str($_POST['catatan'] ?? '');
     
     if(empty($no_antrian) || empty($no_service)) {
         throw new Exception('Nomor antrian dan nomor service harus diisi');

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -47,8 +48,8 @@ $data = mysqli_fetch_assoc($result);
 
 // Process form submission
 if ($_POST) {
-    $kategori_item = strtoupper(trim($_POST['kategori_item']));
-    $keterangan = trim($_POST['keterangan']);
+    $kategori_item = fm_sql_str(strtoupper(trim($_POST['kategori_item'])));
+    $keterangan = fm_sql_str(trim($_POST['keterangan']));
     $margin_sesuai_jenis = mysqli_real_escape_string($koneksi, $_POST['margin_sesuai_jenis']);
     $margin_kategori = ($margin_sesuai_jenis == 'TIDAK' && !empty($_POST['margin_kategori'])) ?
                        (float)$_POST['margin_kategori'] : null;

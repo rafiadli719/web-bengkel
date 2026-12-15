@@ -16,7 +16,7 @@ ACCESS_MDB_DEFAULT = r"E:\BENGKEL 2.0\FITMOTOR GABUNG.MDB"
 MYSQL_EXE_DEFAULT = r"C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe"
 MYSQL_HOST_DEFAULT = "localhost"
 MYSQL_USER_DEFAULT = "fitmotor_LOGIN"
-MYSQL_PASS_DEFAULT = "Sayalupa12"
+MYSQL_PASS_DEFAULT = __import__("os").environ.get("DB_PASS", "")  # dari env; jangan tulis password di sini
 MYSQL_DB_DEFAULT = "fitmotor_gabung"
 
 

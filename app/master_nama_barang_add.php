@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -31,13 +32,13 @@
 
 	// Proses insert data
 	if(isset($_POST['simpan'])){
-		$nama_barang = trim(strtoupper($_POST['nama_barang']));
-		$sinonim_1 = trim(strtoupper($_POST['sinonim_1']));
-		$sinonim_2 = trim(strtoupper($_POST['sinonim_2']));
-		$sinonim_3 = trim(strtoupper($_POST['sinonim_3']));
+		$nama_barang = fm_sql_str(trim(strtoupper($_POST['nama_barang'])));
+		$sinonim_1 = fm_sql_str(trim(strtoupper($_POST['sinonim_1'])));
+		$sinonim_2 = fm_sql_str(trim(strtoupper($_POST['sinonim_2'])));
+		$sinonim_3 = fm_sql_str(trim(strtoupper($_POST['sinonim_3'])));
 		$perlu_ukuran = mysqli_real_escape_string($koneksi, $_POST['perlu_ukuran']);
 		$keterangan = trim($_POST['keterangan']);
-		$satuan = trim(strtoupper($_POST['satuan']));
+		$satuan = fm_sql_str(trim(strtoupper($_POST['satuan'])));
 
 		// Validasi input sesuai Excel requirements
 		if(empty($nama_barang)) {

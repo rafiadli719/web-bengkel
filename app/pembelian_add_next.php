@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -224,7 +225,7 @@
                                                     <div class="form-group">
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Pembelian :</label>									
                                                         <div class="col-sm-7">
-                                                            <input type="text" class="form-control" value="<?php echo $nobl; ?>" disabled />
+                                                            <input type="text" class="form-control" value="<?php echo fm_h($nobl); ?>" disabled />
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
@@ -286,7 +287,7 @@
                                             <div class="row">
                                                 <form class="form-horizontal" action="cari_item_pembelian_bl.php" method="post" role="form">                                            
                                                     <input type="hidden" name="txtnoorder" 
-                                                    class="form-control" value="<?php echo $nobl; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($nobl); ?>"/>
                                                     <div class="col-xs-12 col-sm-3">
                                                         <div class="input-group">
                                                             <input type="text" id="txtcaribrg" name="txtcaribrg" 

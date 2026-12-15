@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/serah_terima_kasir.php — koneksi & RBAC diganti ke koneksi_kasir.php
 // (fitmotor), sisanya logic INSERT/UPDATE/SELECT dipertahankan persis.
 require_once __DIR__ . '/koneksi_kasir.php';
@@ -11,7 +12,7 @@ error_reporting(E_ALL);
 date_default_timezone_set('Asia/Jakarta');
 
 // Koneksi ke database dengan PDO (terpisah dari $koneksi mysqli RBAC di atas)
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // Get user information

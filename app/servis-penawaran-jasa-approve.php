@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Approve Penawaran Jasa
  * Menyetujui penawaran jasa dan menambahkan ke tblservis_jasa
@@ -34,7 +35,7 @@ if($qts && ($rs = mysqli_fetch_assoc($qts))) {
 }
 
 if(!$penawaran) {
-    echo "<script>alert('Penawaran tidak ditemukan'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+    echo "<script>alert('Penawaran tidak ditemukan'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
     exit;
 }
 
@@ -104,11 +105,11 @@ if($update) {
 
     if($insert) {
         if($diskon_source === 'promo' && isset($disc) && function_exists('wireLogPromoUsage')) { wireLogPromoUsage($koneksi, $disc, $no_service, 'jasa', $kode_jasa); }
-        echo "<script>alert('Penawaran jasa disetujui dan ditambahkan ke servis!'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+        echo "<script>alert('Penawaran jasa disetujui dan ditambahkan ke servis!'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Penawaran disetujui, tapi gagal menambahkan ke servis: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+        echo "<script>alert('Penawaran disetujui, tapi gagal menambahkan ke servis: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
     }
 } else {
-    echo "<script>alert('Gagal menyetujui penawaran: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+    echo "<script>alert('Gagal menyetujui penawaran: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
 }
 ?>

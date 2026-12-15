@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -33,9 +34,9 @@
     // --------------------				        
         
 		$no_service=mysqli_real_escape_string($koneksi, $_GET['snoserv']);
-        $txtcaribrg=$_GET['kd'] ?? '';
-        $txtcarisrv=$_GET['kdjasa'] ?? '';
-        $txtcariwo=$_GET['kdwo'] ?? '';
+        $txtcaribrg = fm_sql_str($_GET['kd'] ?? '');
+        $txtcarisrv = fm_sql_str($_GET['kdjasa'] ?? '');
+        $txtcariwo = fm_sql_str($_GET['kdwo'] ?? '');
         
 		$cari_kd=mysqli_query($koneksi,"SELECT 
                                         tanggal, 
@@ -196,7 +197,7 @@
         if(isset($_POST['btnupdatestatuswo'])) {
             $wo_id = mysqli_real_escape_string($koneksi, $_POST['wo_id']);
             $status_wo = mysqli_real_escape_string($koneksi, $_POST['status_wo']);
-            $keterangan = $_POST['keterangan_wo'] ?? '';
+            $keterangan = fm_sql_str($_POST['keterangan_wo'] ?? '');
             
             mysqli_query($koneksi,"UPDATE tbservis_workorder 
                                    SET status_pengerjaan='$status_wo', 
@@ -231,7 +232,7 @@
         if(isset($_POST['btnupdatestatuskeluhan'])) {
             $keluhan_id = mysqli_real_escape_string($koneksi, $_POST['keluhan_id']);
             $status_keluhan = mysqli_real_escape_string($koneksi, $_POST['status_keluhan']);
-            $keterangan = $_POST['keterangan_keluhan'] ?? '';
+            $keterangan = fm_sql_str($_POST['keterangan_keluhan'] ?? '');
             
             mysqli_query($koneksi,"UPDATE tbservis_keluhan_status 
                                    SET status_pengerjaan='$status_keluhan', 
@@ -778,11 +779,11 @@
 
                         <form class="form-horizontal" action="" method="post" role="form">                                            
                             <input type="hidden" name="txtnosrv" 
-                            class="form-control" value="<?php echo $no_service; ?>"/>
+                            class="form-control" value="<?php echo fm_h($no_service); ?>"/>
                             <input type="hidden" name="txtcariwo" 
-                            class="form-control" value="<?php echo $txtcariwo; ?>"/>
+                            class="form-control" value="<?php echo fm_h($txtcariwo); ?>"/>
                             <input type="hidden" name="txtcarisrv" 
-                            class="form-control" value="<?php echo $txtcarisrv; ?>"/>
+                            class="form-control" value="<?php echo fm_h($txtcarisrv); ?>"/>
                             <input type="hidden" name="txtcaribrg" 
                             class="form-control" value="<?php echo $txtcaribrg; ?>"/>
                         

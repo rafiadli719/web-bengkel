@@ -1,10 +1,11 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 use Dompdf\Dompdf;
 use Dompdf\Options;
 
 include "../config/koneksi.php";
-$no_service = $_GET['snosrv'] ?? '';
+$no_service = fm_sql_str($_GET['snosrv'] ?? '');
 
 // Validasi parameter
 if (empty($no_service)) {

@@ -1,4 +1,5 @@
 ﻿<?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	
 	if(empty($_SESSION['_iduser'])){
@@ -416,8 +417,8 @@
                 $tanggal_input = $_POST['id-date-picker-1'] ?? date('d/m/Y');
                 $tanggal_service = date('Y-m-d', strtotime(str_replace('/', '-', $tanggal_input)));
                 $jam_input = $_POST['jam_service'] ?? date('H:i');
-                $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-                $no_polisi = $_POST['no_polisi'] ?? '';
+                $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+                $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
                 $keluhan = mysqli_real_escape_string($koneksi, mb_substr(trim($_POST['keluhan'] ?? ''), 0, 100)); // varchar(100), anti-injection
 
                 $query_insert_service = "INSERT INTO tblservice (
@@ -451,15 +452,15 @@
                 $tanggal_input = $_POST['id-date-picker-1'] ?? date('d/m/Y');
                 $tanggal_service = date('Y-m-d', strtotime(str_replace('/', '-', $tanggal_input)));
                 $jam_input = $_POST['jam_service'] ?? date('H:i');
-                $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-                $no_polisi = $_POST['no_polisi'] ?? '';
+                $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+                $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
                 // Form reguler tidak mengirim 'keluhan': jangan menimpa keterangan dengan kosong.
                 // Kolom keterangan varchar(100), jadi di-escape dan dipotong.
                 $keluhan_sql = isset($_POST['keluhan'])
                     ? "keterangan = '" . mysqli_real_escape_string($koneksi, mb_substr(trim($_POST['keluhan']), 0, 100)) . "',"
                     : '';
-                $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-                $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+                $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+                $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
                 // Capture Mechanic Data from POST for btnsimpan update
                 // Note: The form layout might have these fields outside the main form or in a different tab. 
@@ -541,7 +542,7 @@
         
         // ========== HANDLER: PAYMENT PROCESSING FOR REGULER SERVICE ==========
         if(isset($_POST['btnbayar'])) {
-            $no_service = $_POST['txtnosrv'] ?? $no_service;
+            $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
             require_once __DIR__ . '/_include_inv_shadow.php'; // Moving Average live BR-05
             $kurang_live = inv_live_cek_servis($koneksi, $kd_cabang, $no_service, true); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', dibutuhkan: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
             inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik sampai potong stok selesai
@@ -552,7 +553,7 @@
             $txtpotfaktur_persen = $_POST['txtpotfaktur_persen'] ?? 0;
             $total_diskon_persen = $diskon_member + $txtpotfaktur_persen;
             $txtpotfaktur_nom = str_replace(['.', ','], '', $_POST['txtpotfaktur_nom'] ?? '0');
-            $txtpajak_persen = $_POST['txtpajak_persen'] ?? 0;
+            $txtpajak_persen = fm_sql_str($_POST['txtpajak_persen'] ?? 0);
             $metode_pembayaran = $_POST['metode_pembayaran'] ?? 'Tunai';
             $bayar_tunai    = (float)str_replace(['.', ','], '', $_POST['bayar_tunai']    ?? '0');
             $bayar_transfer = (float)str_replace(['.', ','], '', $_POST['bayar_transfer'] ?? '0');
@@ -642,7 +643,7 @@
 
             if(!empty($err_msgs)) {
                 $msg = implode("\\n- ", $err_msgs);
-                echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler.php?snoserv=".addslashes($no_service)."&tab=actions#service-actions';</script>";
+                echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler.php?snoserv=".urlencode($no_service)."&tab=actions#service-actions';</script>";
                 exit;
             }
 
@@ -1458,8 +1459,8 @@
                 $txtcarisrv = mysqli_real_escape_string($koneksi, $_POST['txtcarisrv'] ?? '');
                 $txtcaribrg = mysqli_real_escape_string($koneksi, $_POST['txtcaribrg'] ?? '');
 
-                $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-                $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+                $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+                $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
                 // Update KM data before redirecting
                 if(!empty($no_service_post)) {
@@ -1469,7 +1470,7 @@
                 // Redirect to workorder search page
                 $cbocari = "";
                 $cbourut = "52";
-                echo "<script>window.location=('servis-add-workorder-cari.php?snoserv=$no_service_post&_key=$txtcariwo&_cari=$cbocari&_urut=$cbourut&_flt=asc&_tab=workorder');</script>";
+                echo "<script>window.location=('servis-add-workorder-cari.php?snoserv=" . fm_h($no_service_post) . "&_key=$txtcariwo&_cari=$cbocari&_urut=$cbourut&_flt=asc&_tab=workorder');</script>";
                 exit;
             }
 
@@ -1480,8 +1481,8 @@
                 $txtkeluhan = mysqli_real_escape_string($koneksi, mb_substr(trim($_POST['txtkeluhan'] ?? ''), 0, 255));
                 $kode_keluhan = mysqli_real_escape_string($koneksi, $_POST['kode_keluhan'] ?? '');
 
-                $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-                $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+                $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+                $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
                 $txtcarisrv = $_POST['txtcarisrv'] ?? '';
                 $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -1519,8 +1520,8 @@
                 $no_service_post = mysqli_real_escape_string($koneksi, $_POST['txtnosrv'] ?? '');
                 $kode_wo = mysqli_real_escape_string($koneksi, $_POST['txtcariwo'] ?? '');
 
-                $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-                $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+                $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+                $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
                 $txtcarisrv = $_POST['txtcarisrv'] ?? '';
                 $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -1536,7 +1537,7 @@
                             $exists_ok = mysqli_query($koneksi, "SELECT 1 FROM tbworkorder_jenis_motor WHERE kode_wo='{$kode_wo}' AND {$map_col}={$kd_kategori_motor_guard} LIMIT 1");
                             $is_ok = ($exists_ok && mysqli_num_rows($exists_ok) > 0);
                             if (!$is_ok) {
-                                echo "<script>alert('Work Order tidak sesuai kategori motor.');window.location.href='servis-input-reguler.php?snoserv={$no_service_post}&tab=workorder#workorder-details';</script>";
+                                echo "<script>alert('Work Order tidak sesuai kategori motor.');window.location.href='servis-input-reguler.php?snoserv=" . fm_h($no_service_post) . "&tab=workorder#workorder-details';</script>";
                                 exit;
                             }
                         }
@@ -2486,11 +2487,11 @@
                            WHERE id={$id_detail}";
                            
             if(mysqli_query($koneksi, $sql_update)){
-                 echo "<script>window.location='servis-input-reguler.php?snoserv=$no_service_post&tab=items';</script>";
+                 echo "<script>window.location='servis-input-reguler.php?snoserv=" . fm_h($no_service_post) . "&tab=items';</script>";
                  exit;
             } else {
                  $error_msg = addslashes(mysqli_error($koneksi));
-                 echo "<script>alert('Gagal update item: $error_msg'); window.location='servis-input-reguler.php?snoserv=$no_service_post&tab=items';</script>";
+                 echo "<script>alert('Gagal update item: $error_msg'); window.location='servis-input-reguler.php?snoserv=" . fm_h($no_service_post) . "&tab=items';</script>";
                  exit;
             }
         }
@@ -2531,11 +2532,11 @@
                        WHERE id={$id_detail}";
 
         if(mysqli_query($koneksi, $sql_update)){
-             echo "<script>window.location='servis-input-reguler.php?snoserv=$no_service_post&tab=jasa';</script>";
+             echo "<script>window.location='servis-input-reguler.php?snoserv=" . fm_h($no_service_post) . "&tab=jasa';</script>";
              exit;
         } else {
              $error_msg = addslashes(mysqli_error($koneksi));
-             echo "<script>alert('Gagal update jasa: $error_msg'); window.location='servis-input-reguler.php?snoserv=$no_service_post&tab=jasa';</script>";
+             echo "<script>alert('Gagal update jasa: $error_msg'); window.location='servis-input-reguler.php?snoserv=" . fm_h($no_service_post) . "&tab=jasa';</script>";
              exit;
         }
         exit;

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: process-keluhan.php
 // Handler untuk menambah keluhan service dengan integrasi master keluhan
 
@@ -86,7 +87,7 @@ function createKeluhanTracking($koneksi, $no_service, $keluhan_id, $kode_keluhan
 
 // Process form submission
 if(isset($_POST['btnaddkeluhan'])) {
-    $no_service = $_POST['txtnosrv'] ?? '';
+    $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
     $keluhan = trim($_POST['txtkeluhan'] ?? '');
     
     if(empty($no_service) || empty($keluhan)) {
@@ -143,8 +144,8 @@ if(isset($_POST['btnaddkeluhan'])) {
 // Process update status keluhan
 if(isset($_POST['btnupdatestatuskeluhan'])) {
     $no_service = $_POST['txtnosrv'] ?? '';
-    $keluhan_id = $_POST['keluhan_id'] ?? '';
-    $status_keluhan = $_POST['status_keluhan'] ?? '';
+    $keluhan_id = fm_sql_str($_POST['keluhan_id'] ?? '');
+    $status_keluhan = fm_sql_str($_POST['status_keluhan'] ?? '');
     $keterangan_keluhan = $_POST['keterangan_keluhan'] ?? '';
     
     if(empty($keluhan_id) || empty($status_keluhan)) {

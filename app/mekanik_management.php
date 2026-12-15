@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 
 if(empty($_SESSION['_iduser'])){
@@ -49,7 +50,7 @@ if(empty($_SESSION['_iduser'])){
         $keahlian = mysqli_real_escape_string($koneksi, $_POST['keahlian']);
         $status = mysqli_real_escape_string($koneksi, $_POST['status']);
         $tanggal_masuk = mysqli_real_escape_string($koneksi, $_POST['tanggal_masuk']);
-        $gaji_pokok = str_replace('.', '', $_POST['gaji_pokok']);
+        $gaji_pokok = fm_sql_str(str_replace('.', '', $_POST['gaji_pokok']));
         $spesialisasi = mysqli_real_escape_string($koneksi, $_POST['spesialisasi']);
         $sertifikat = mysqli_real_escape_string($koneksi, $_POST['sertifikat']);
 
@@ -69,7 +70,8 @@ if(empty($_SESSION['_iduser'])){
                 // Auto create user account if requested
                 if(isset($_POST['create_user_account']) && $_POST['create_user_account'] == 'yes') {
                     $username = strtolower($nomekanik);
-                    $password = '123456'; // Default password
+                    require_once __DIR__ . '/../config/password_helper.php';
+                    $password = fm_password_hash('123456'); // Default password (disimpan sebagai hash)
                     $user_akses = $keahlian == '1' ? 10 : 4; // 10 for head mechanic, 4 for regular mechanic
                     $role_name = $keahlian == '1' ? 'Kepala Mekanik' : 'Mekanik';
 
@@ -102,7 +104,7 @@ if(empty($_SESSION['_iduser'])){
         $keahlian = mysqli_real_escape_string($koneksi, $_POST['keahlian']);
         $status = mysqli_real_escape_string($koneksi, $_POST['status']);
         $tanggal_masuk = mysqli_real_escape_string($koneksi, $_POST['tanggal_masuk']);
-        $gaji_pokok = str_replace('.', '', $_POST['gaji_pokok']);
+        $gaji_pokok = fm_sql_str(str_replace('.', '', $_POST['gaji_pokok']));
         $spesialisasi = mysqli_real_escape_string($koneksi, $_POST['spesialisasi']);
         $sertifikat = mysqli_real_escape_string($koneksi, $_POST['sertifikat']);
 

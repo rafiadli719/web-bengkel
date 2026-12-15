@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -220,13 +221,13 @@
 					<div class="page-content">
                         <br>
                         <form class="form-horizontal" action="pelanggan_awal_piutang_save.php" method="post" role="form">
-                        <input type="hidden" name="txtkd"  class="form-control" value="<?php echo $nosupplier; ?>"/>
+                        <input type="hidden" name="txtkd"  class="form-control" value="<?php echo fm_h($nosupplier); ?>"/>
 						<div class="row">
 							<div class="col-xs-12 col-sm-6">
                                 <table class="table table-bordered">    
                                     <tr>
                                         <td bgcolor="gainsboro" width="25%">Kode</td>
-                                        <td width="75%"><?php echo $nosupplier; ?></td>
+                                        <td width="75%"><?php echo fm_h($nosupplier); ?></td>
                                     </tr>
                                     <tr>
                                         <td bgcolor="gainsboro" width="25%">Nama</td>

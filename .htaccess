@@ -9,3 +9,24 @@ RewriteRule ^app/.*\.php$ app/404.php [L,QSA]
 # Universal app entry point: expose /panel/... mapped to /app/
 RewriteRule ^panel$ panel/ [R=302,L]
 RewriteRule ^panel/(.*)$ app/$1 [L,QSA,NC]
+
+# --- Keamanan (audit 2026-12-06): tolak akses langsung ke berkas non-aplikasi ---
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+</IfModule>
+<IfModule mod_authz_core.c>
+    # Berkas konfigurasi, dokumentasi, log, dan skrip pengembangan tidak boleh diunduh dari web.
+    <FilesMatch "(^\.|^(composer\.(json|lock)|package(-lock)?\.json|Makefile|CLAUDE\.md|AGENTS\.md|skills-lock\.json|stderr|db_env\.php)$|\.(log|sql|md|mdb|sh|bak|env|vbs|rvf|db|idmap\.json|lock|pem|key|crt)$|_log\.txt$)">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^\.well-known$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(^\.|^(composer\.(json|lock)|package(-lock)?\.json|Makefile|CLAUDE\.md|AGENTS\.md|skills-lock\.json|stderr|db_env\.php)$|\.(log|sql|md|mdb|sh|bak|env|vbs|rvf|db|idmap\.json|lock|pem|key|crt)$|_log\.txt$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+RedirectMatch 404 ^/(?:.*/)?(vendor/composer|\.git|\.ai|\.claude|\.claude-flow|\.swarm|\.agents|graphify-out|audit)(/|$)

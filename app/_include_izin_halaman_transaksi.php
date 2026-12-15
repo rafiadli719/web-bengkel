@@ -44,6 +44,10 @@ if (!function_exists('fm_izin_halaman_transaksi')) {
             '#^(penjualan|pesanan_penjualan|pembelian|pesanan_pembelian)_(cab|antarcab|mitra)(_|$)#' => $antar,
             '#^(pengadaan_antarcab|antarcab_|penerimaan_(antarcab|mitra))#' => $antar,
 
+            // Kas lama (tanpa menu) dan setting diskon member
+            '#^(kas_masuk|kas_keluar)#' => 'akun_kas_read',
+            '#^setting_diskon_member_item$#' => 'member_loyalty_read',
+
             // Retur, struk bayar, saldo awal, paket
             '#^(save_retur_pembelian|ajax_get_items_retur_pembelian)$#' => $beli,
             '#^(save_retur_penjualan|ajax_get_items_retur_penjualan)$#' => $jual,

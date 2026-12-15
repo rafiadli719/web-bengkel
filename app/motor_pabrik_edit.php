@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -225,7 +226,7 @@
 						<div class="row">
 							<div class="col-xs-12">
 								<form class="form-horizontal" action="motor_pabrik_edit_proses.php" method="post">
-									<input type="hidden" name="txtid"  class="form-control" value="<?php echo $kd; ?>"/>
+									<input type="hidden" name="txtid"  class="form-control" value="<?php echo fm_h($kd); ?>"/>
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> Pabrik Motor </label>
 										<div class="col-sm-9">

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -313,7 +314,7 @@
 													<label class="col-sm-4 control-label no-padding-right" for="form-field-1"> Masukkan Kata Kunci : </label>									
 													<div class="col-sm-8">
 														<input type="text" id="txtkey" name="txtkey" class="col-xs-10 col-sm-12" 
-                                                        value="<?php echo $txtkey; ?>" />
+                                                        value="<?php echo fm_h($txtkey); ?>" />
 													</div>
 												</div>																	
 												<div class="form-group">

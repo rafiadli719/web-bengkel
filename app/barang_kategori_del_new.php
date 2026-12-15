@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // Aktifkan error reporting
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -18,7 +19,7 @@ include "../config/accurate_config.php";
 $log_file = 'accurate_category_delete_log.txt';
 
 // Ambil ID kategori dari parameter GET
-$txtid = $_GET['kd'] ?? null;
+$txtid = fm_sql_str($_GET['kd'] ?? null);
 $action = $_GET['action'] ?? 'delete'; // 'delete' or 'deactivate'
 
 if (empty($txtid)) {
@@ -104,7 +105,7 @@ function getAccurateHostOptimized($log_file) {
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);

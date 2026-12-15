@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -68,10 +69,10 @@
 		if(isset($_POST['btnrst'])) {				
             $tgl_pilih_dari= $_POST['id-date-picker-1'];
             $tgl_pilih_sampai= $_POST['id-date-picker-2'];            
-            $cbo_cabang= $_POST['cbocabang'];
+            $cbo_cabang = fm_sql_str($_POST['cbocabang']);
 
-            $tglmulai = ubahformatTgl($_POST['id-date-picker-1']); 
-            $tglselesai = ubahformatTgl($_POST['id-date-picker-2']); 
+            $tglmulai = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
+            $tglselesai = fm_sql_str(ubahformatTgl($_POST['id-date-picker-2'])); 
                 
             if($cbo_cabang=='') {
             // ---- SQL Hasil Data ----- 

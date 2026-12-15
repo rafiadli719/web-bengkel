@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if (!isset($_SESSION['_iduser']) || empty($_SESSION['_iduser'])) {
     header("Location: ../index.php");
@@ -16,11 +17,15 @@ error_reporting(E_ALL);
 
 $tgl_skr = date('Y/m/d');
 
-$txtkd = $_POST['txtkd'] ?? null;
-$txtbarcode = $_POST['txtbarcode'] ?? '';
-$txtnama = $_POST['txtnama'] ?? null;
-$cbojenis = $_POST['cbojenis'] ?? 'INVENTORY';
-$cbosatuan = $_POST['cbosatuan'] ?? '';
+$txtkd_raw = $_POST['txtkd'] ?? null;
+$txtkd = fm_sql_str($txtkd_raw);
+$txtbarcode_raw = $_POST['txtbarcode'] ?? '';
+$txtbarcode = fm_sql_str($txtbarcode_raw);
+$txtnama_raw = $_POST['txtnama'] ?? null;
+$txtnama = fm_sql_str($txtnama_raw);
+$cbojenis = fm_sql_str($_POST['cbojenis'] ?? 'INVENTORY');
+$cbosatuan_raw = $_POST['cbosatuan'] ?? '';
+$cbosatuan = fm_sql_str($cbosatuan_raw);
 $cbosatuan2 = $_POST['cbosatuan2'] ?? '';
 $txtratio2 = $_POST['txtratio2'] ?? '';
 $txtqty2 = $_POST['txtqty1b'] ?? 0;
@@ -39,7 +44,7 @@ $cborak = $_POST['cborak'] ?? '';
 $txthpokok = $_POST['txthpokok'] ?? 0;
 $cbostatus = $_POST['cbostatus'] ?? '1';
 $cbotipe = $_POST['cbotipe'] ?? '';
-$txtstokawal = $_POST['txtstokawal'] ?? 0;
+$txtstokawal = fm_sql_str($_POST['txtstokawal'] ?? 0);
 $txtstokmaks = $_POST['txtstokmaks'] ?? 0;
 $cbopabrik = $_POST['cbopabrik'] ?? '';
 $cboetalase = $_POST['cboetalase'] ?? '';
@@ -87,7 +92,7 @@ $result = mysqli_query($koneksi, "INSERT INTO tblitem
                         '$cbojenis','$cbosatuan',
                         '$txtqty2','$txtqty3','$txtqty4','$txtqty5',
                         '$txthj1','$txthj2','$txthj3',
-                        '$txtnote',
+                        '" . fm_sql_str($txtnote) . "',
                         '$cbosupplier1','$cbosupplier2','$cbosupplier3',
                         '$txtstokmin','$cborak','$txthpokok',
                         '$cbostatus','$cbotipe','$txtstokawal',
@@ -114,7 +119,7 @@ foreach ($fields as $field) {
     if (isset($_POST[$field]) && is_array($_POST[$field])) {
         $jumlah = count($_POST[$field]);
         for ($i = 0; $i < $jumlah; $i++) {
-            $nip = $_POST[$field][$i];
+            $nip = fm_sql_str($_POST[$field][$i]);
             if (!empty($nip)) {
                 mysqli_query($koneksi, "INSERT INTO tblitem_spart 
                                         (noitem, kode_tipe) 
@@ -168,7 +173,7 @@ function getAccurateHost($log_file) {
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 10);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -325,7 +330,7 @@ function sendToAccurate($data, $log_file) {
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
@@ -433,16 +438,16 @@ $category = ($cbojenis == 'AKIGEN') ? 'Default Category' : $cbojenis;
 
 $accurate_data = [
     'data[0].itemType' => $itemType,
-    'data[0].name' => $txtnama,
-    'data[0].no' => $txtkd,
-    'data[0].unit1Name' => $cbosatuan,
+    'data[0].name' => $txtnama_raw,
+    'data[0].no' => $txtkd_raw,
+    'data[0].unit1Name' => $cbosatuan_raw,
     'data[0].unitPrice' => number_format($txthj1, 6, '.', ''),
     'data[0].vendorPrice' => number_format($txthpokok, 6, '.', ''),
     'data[0].notes' => $txtnote,
     'data[0].controlQuantity' => ($itemType == 'INVENTORY') ? 'true' : 'false',
     'data[0].itemCategoryName' => $category,
-    'data[0].upcNo' => $txtbarcode,
-    'data[0].vendorUnitName' => $cbosatuan,
+    'data[0].upcNo' => $txtbarcode_raw,
+    'data[0].vendorUnitName' => $cbosatuan_raw,
     'data[0].minimumQuantity' => number_format($txtstokmin, 6, '.', ''),
     'data[0].minimumQuantityReorder' => number_format($txtstokmaks, 6, '.', '')
 ];
@@ -486,14 +491,14 @@ if (isset($_SESSION['accurate_status']) && $_SESSION['accurate_status'] == 'conn
 
     if ($result['success']) {
         file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - 🎉 ACCURATE SYNC SUCCESS! Item synchronized via " . $result['endpoint'] . "\n", FILE_APPEND | LOCK_EX);
-        echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Barang tersimpan di database lokal\\n✅ Data berhasil disinkronisasi ke Accurate Online\\n\\nKode: $txtkd\\nNama: $txtnama\\nEndpoint: " . $result['endpoint'] . "');window.location='barang.php';</script>";
+        echo "<script>alert('🎉 SUKSES TOTAL! 🎉\\n\\n✅ Data Barang tersimpan di database lokal\\n✅ Data berhasil disinkronisasi ke Accurate Online\\n\\nKode: " . fm_h($txtkd) . "\\nNama: " . fm_h($txtnama) . "\\nEndpoint: " . $result['endpoint'] . "');window.location='barang.php';</script>";
     } else {
         file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - ❌ ACCURATE SYNC FAILED: " . $result['error'] . "\n", FILE_APPEND | LOCK_EX);
-        echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI KE ACCURATE\\n\\nError: " . addslashes($result['error']) . "\\nEndpoint: " . $result['endpoint'] . "\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: $txtkd\\nNama: $txtnama');window.location='barang.php';</script>";
+        echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n❌ GAGAL SINKRONISASI KE ACCURATE\\n\\nError: " . addslashes($result['error']) . "\\nEndpoint: " . $result['endpoint'] . "\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: " . fm_h($txtkd) . "\\nNama: " . fm_h($txtnama) . "');window.location='barang.php';</script>";
     }
 } else {
     file_put_contents($log_file, date('Y-m-d H:i:s') . " WIB - ⚠️ ACCURATE SYNC SKIPPED: Not connected\n", FILE_APPEND | LOCK_EX);
-    echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n⚠️ Sinkronisasi ke Accurate tidak dilakukan karena koneksi tidak tersedia\\n\\nKode: $txtkd\\nNama: $txtnama');window.location='barang.php';</script>";
+    echo "<script>alert('✅ DATA TERSIMPAN DI DATABASE LOKAL\\n⚠️ Sinkronisasi ke Accurate tidak dilakukan karena koneksi tidak tersedia\\n\\nKode: " . fm_h($txtkd) . "\\nNama: $txtnama');window.location='barang.php';</script>";
 }
 
 if (ob_get_level()) {

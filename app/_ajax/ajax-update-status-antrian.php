@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 include "../../config/koneksi.php";
 
@@ -11,8 +12,8 @@ $kd_cabang = $_SESSION['_cabang'];
 $response = array('success' => false, 'message' => '');
 
 try {
-    $no_service = $_POST['no_service'] ?? '';
-    $status_baru = $_POST['status_baru'] ?? '';
+    $no_service = fm_sql_str($_POST['no_service'] ?? '');
+    $status_baru = fm_sql_str($_POST['status_baru'] ?? '');
     $jam_mulai = $_POST['jam_mulai'] ?? '';
     $jam_selesai = $_POST['jam_selesai'] ?? '';
     $catatan = $_POST['catatan'] ?? '';

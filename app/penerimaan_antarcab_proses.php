@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Proses Penerimaan Antar Cabang
  * Menampilkan detail pesanan dan memproses penerimaan (update stok)
@@ -277,7 +278,7 @@ if(isset($_POST['btn_terima'])){
                             Proses Penerimaan
                             <small>
                                 <i class="ace-icon fa fa-angle-double-right"></i>
-                                <?php echo $no_order; ?>
+                                <?php echo fm_h($no_order); ?>
                             </small>
                         </h1>
                     </div>

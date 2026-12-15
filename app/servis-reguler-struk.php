@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
     session_start();
     if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
     include "../config/koneksi.php";
@@ -12,7 +13,7 @@
     function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'ISO-8859-1'); }
 
 // Data Perusahaan ===========
-	$cari_kd=fm_kop_query($koneksi, (string)($_GET['cab'] ?? ''));
+	$cari_kd = fm_sql_str(fm_kop_query($koneksi, (string)($_GET['cab'] ?? '')));
 	$tm_cari=mysqli_fetch_array($cari_kd);
 	$nama_perusahaan=$tm_cari['nama_perusahaan'];
     $alamat=$tm_cari['alamat'];	

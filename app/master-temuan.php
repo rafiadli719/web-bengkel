@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: master-temuan.php
 // CRUD untuk master data temuan
 session_start();
@@ -38,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // maupun dump produksi tools/sql/fitmotor_dbbengkel.sql) -> tambah & edit
     // master temuan selalu gagal "Unknown column". Dibuang (E2E 2026-09-30).
     $tingkat_urgensi = mysqli_real_escape_string($koneksi, trim($_POST['tingkat_urgensi'] ?? 'sedang'));
-    $is_active = isset($_POST['is_active']) ? 1 : 0;
+    $is_active = fm_sql_str(isset($_POST['is_active']) ? 1 : 0);
 
     if ($mode === 'create') {
         if ($kode_temuan === '' || $nama_temuan === '') {

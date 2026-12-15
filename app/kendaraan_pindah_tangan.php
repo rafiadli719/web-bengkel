@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -44,7 +45,7 @@ if(isset($_POST['btnsubmit_request'])){
     $id_kendaraan = (int)$_POST['id_kendaraan'];
     $nopelanggan_lama = trim((string)$_POST['nopelanggan_lama']);
     $nopelanggan_baru = trim((string)$_POST['nopelanggan_baru']);
-    $nopolisi_snapshot = trim((string)$_POST['nopolisi']);
+    $nopolisi_snapshot = fm_sql_str(trim((string)$_POST['nopolisi']));
     $alasan = trim((string)$_POST['alasan']);
     $confirm_target = trim((string)$_POST['confirm_target']);
     

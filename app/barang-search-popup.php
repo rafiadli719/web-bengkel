@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -7,7 +8,7 @@
         $kd_cabang=$_SESSION['_cabang'];        
 		include "../config/koneksi.php";
 
-        $search = $_GET['search'] ?? '';
+        $search = fm_sql_str($_GET['search'] ?? '');
 ?>
 
 <!DOCTYPE html>
@@ -44,7 +45,7 @@
 								<div class="input-group">
 									<input type="text" name="search" class="form-control" 
 										   placeholder="Masukkan kode atau nama barang..." 
-										   value="<?php echo $search; ?>" />
+										   value="<?php echo fm_h($search); ?>" />
 									<span class="input-group-btn">
 										<button type="submit" class="btn btn-primary">
 											<i class="fa fa-search"></i> Cari

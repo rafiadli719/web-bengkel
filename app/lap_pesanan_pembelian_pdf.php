@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
     session_start();
     if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
     include "../config/koneksi.php";
@@ -16,8 +17,8 @@
 	$tgl_pilih_sampai= mysqli_real_escape_string($koneksi, $_GET['stgl2']);	
 	$no_supplier= mysqli_real_escape_string($koneksi, $_GET['ssup']);	
     
-    $tglmulai = ubahformatTgl($_GET['stgl1']); 
-    $tglselesai = ubahformatTgl($_GET['stgl2']); 
+    $tglmulai = fm_sql_str(ubahformatTgl($_GET['stgl1'])); 
+    $tglselesai = fm_sql_str(ubahformatTgl($_GET['stgl2'])); 
                 
             if($no_supplier=='') {
             // ---- SQL Hasil Data ----- 

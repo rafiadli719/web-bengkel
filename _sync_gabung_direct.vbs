@@ -12,15 +12,19 @@ Const MDB_PATH  = "E:\BENGKEL 2.0\FITMOTOR GABUNG.mdb"
 Const MYSQL_EXE = "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe"
 Const DB_HOST   = "127.0.0.1"
 Const DB_USER   = "fitmotor_LOGIN"
-Const DB_PASS   = "Sayalupa12"
 Const DB_NAME   = "fitmotor_dbbengkel"
 Const BATCH_SZ  = 200
 Const TMP_DIR   = "C:\laragon\tmp\"
 
-Dim db, dbe, fso, oShell, runTarget
+Dim db, dbe, fso, oShell, runTarget, DB_PASS
 
 Set fso    = CreateObject("Scripting.FileSystemObject")
 Set oShell = CreateObject("WScript.Shell")
+DB_PASS = oShell.ExpandEnvironmentStrings("%DB_PASS%")
+If DB_PASS = "%DB_PASS%" Or DB_PASS = "" Then
+    WScript.Echo "ERROR: env DB_PASS belum diatur (lihat docs/keamanan/KREDENSIAL_DB.md)"
+    WScript.Quit 1
+End If
 Set dbe    = CreateObject("DAO.DBEngine.120")
 
 If Not fso.FolderExists(TMP_DIR) Then fso.CreateFolder(TMP_DIR)

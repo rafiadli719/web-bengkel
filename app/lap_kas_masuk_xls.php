@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
     session_start();
     if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
     include "../config/koneksi.php";
@@ -15,8 +16,8 @@
 	$tgl_pilih_dari= mysqli_real_escape_string($koneksi, $_GET['stgl1']);
 	$tgl_pilih_sampai= mysqli_real_escape_string($koneksi, $_GET['stgl2']);	
     
-    $tglmulai = ubahformatTgl($_GET['stgl1']); 
-    $tglselesai = ubahformatTgl($_GET['stgl2']); 
+    $tglmulai = fm_sql_str(ubahformatTgl($_GET['stgl1'])); 
+    $tglselesai = fm_sql_str(ubahformatTgl($_GET['stgl2'])); 
                 
             // ---- SQL Hasil Data ----- 
                 $sql_query="SELECT *, DATE_FORMAT(tanggal,'%d/%m/%Y') AS tanggal_trx 
@@ -78,7 +79,7 @@
 
     <b>
         <h4>
-            Laporan Kas Masuk<br> Periode <?php echo $tgl_pilih_dari; ?>&nbsp;s/d&nbsp;<?php echo $tgl_pilih_sampai; ?>
+            Laporan Kas Masuk<br> Periode <?php echo fm_h($tgl_pilih_dari); ?>&nbsp;s/d&nbsp;<?php echo fm_h($tgl_pilih_sampai); ?>
         </h4>
     </b> 
 

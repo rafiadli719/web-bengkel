@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 require_once __DIR__ . '/../../../../config/require_login.php'; fm_require_login_if_direct(__FILE__);
 // Sumber: web_kasir/includes/super_admin_task_reminder.php — widget FAB
 // "pengingat eksekusi" super admin (badge counter + modal daftar tugas
@@ -15,7 +16,7 @@ if (($is_super_admin ?? false) !== true) {
     return;
 }
 
-$satrPdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$satrPdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $satrPdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 if (!function_exists('satrTableExists')) {

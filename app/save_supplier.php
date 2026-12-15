@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // Aktifkan error reporting
 ini_set('display_errors', 0);
 ini_set('display_startup_errors', 0);
@@ -11,7 +12,8 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['_iduser'])) { header("location:../index.php"); exit; }
 
 // Ambil data dari form
-$txtkd = $_POST['txtkd'] ?? null;
+$txtkd_raw = $_POST['txtkd'] ?? null;
+$txtkd = fm_sql_str($txtkd_raw);
 $txtnama = $_POST['txtnama'] ?? null;
 $cbotipe = $_POST['cbotipe'] ?? null; // Tipe pemasok baru
 $txtalamat = $_POST['txtalamat'] ?? null;
@@ -217,7 +219,7 @@ function getAccurateHost($log_file) {
             "Accept: application/json"
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -363,7 +365,7 @@ function saveSupplierToAccurate($host, $supplier_data, $log_file, $koneksi, $loc
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($accurate_data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -463,7 +465,7 @@ if (!$host) {
 
 // Step 2: Prepare supplier data (removed lama hari kirim dan jangka waktu kredit)
 $supplier_data = [
-    'txtkd' => $txtkd,
+    'txtkd' => $txtkd_raw,
     'txtnama' => $txtnama,
     'cbotipe' => $cbotipe,
     'txtalamat' => $txtalamat,

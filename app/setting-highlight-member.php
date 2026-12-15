@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -39,9 +40,9 @@
         $text_color = mysqli_real_escape_string($koneksi, $_POST['text_color']);
         $border_color = mysqli_real_escape_string($koneksi, $_POST['border_color']);
         $border_width = intval($_POST['border_width']);
-        $is_bold = isset($_POST['is_bold']) ? 1 : 0;
+        $is_bold = fm_sql_num(isset($_POST['is_bold']) ? 1 : 0);
         $opacity = floatval($_POST['opacity']);
-        $is_active = isset($_POST['is_active']) ? 1 : 0;
+        $is_active = fm_sql_num(isset($_POST['is_active']) ? 1 : 0);
         
         $update_query = "UPDATE setting_highlight_member SET 
                         background_color = '$bg_color',

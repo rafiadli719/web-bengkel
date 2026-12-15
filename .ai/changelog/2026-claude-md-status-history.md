@@ -141,7 +141,7 @@ Aturan project "HPP FIFO" sudah usang, ganti ke Moving Average.
 - 3 gap desain Modul Komplain yang sengaja di-skip (spec ambigu, butuh
   keputusan Rafi): uploader data massal komplain, idempotent submit
   (dedup 60 detik), threshold No-show 7 hari configurable.
-- Kredensial DB fallback hardcode (`fitmotor_LOGIN`/`Sayalupa12`) di
+- Kredensial DB fallback hardcode (`fitmotor_LOGIN`/`<DB_PASS>`) di
   `app/koneksi.php` dan file-file lama sejenis — utang teknis
   codebase-wide, bukan regresi baru, belum dibereskan (scope lintas
   banyak file, belum dijadwalkan).

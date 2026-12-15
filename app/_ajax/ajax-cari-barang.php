@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 include "../../config/koneksi.php";
 
@@ -10,7 +11,7 @@ if(empty($_SESSION['_iduser'])){
 }
 
 try {
-    $kode_barang = $_POST['kode_barang'] ?? '';
+    $kode_barang = fm_sql_str($_POST['kode_barang'] ?? '');
     
     if(empty($kode_barang)) {
         echo json_encode(array('success' => false, 'message' => 'Kode barang tidak boleh kosong'));

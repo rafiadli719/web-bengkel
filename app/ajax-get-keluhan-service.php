@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 
 if(empty($_SESSION['_iduser'])){
@@ -8,7 +9,7 @@ if(empty($_SESSION['_iduser'])){
 
 include "../config/koneksi.php";
 
-$no_service = $_GET['no_service'] ?? '';
+$no_service = fm_sql_str($_GET['no_service'] ?? '');
 
 if(empty($no_service)) {
     echo "<tr><td colspan='5' class='text-center text-muted'>No service number provided</td></tr>";

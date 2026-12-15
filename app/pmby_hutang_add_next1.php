@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -228,7 +229,7 @@
 					<div class="page-content">
 
                         <form class="form-horizontal" action="pmby_hutang_print.php" method="post" role="form">
-						<input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo $nobyr; ?>"/>	
+						<input type="hidden" name="txtnobyr"  class="form-control" value="<?php echo fm_h($nobyr); ?>"/>	
 						<div class="row">
 							<div class="col-xs-12 col-sm-12">
 								<div class="widget-box">
@@ -240,7 +241,7 @@
                                                     <div class="form-group">
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Bayar :</label>									
                                                         <div class="col-sm-7">
-                                                            <input type="text" class="form-control" value="<?php echo $nobyr; ?>" disabled />
+                                                            <input type="text" class="form-control" value="<?php echo fm_h($nobyr); ?>" disabled />
                                                         </div>
                                                     </div>
                                                     <div class="form-group">

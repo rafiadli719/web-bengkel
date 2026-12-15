@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -100,7 +101,7 @@ if(empty($_SESSION['_iduser'])){
                 curl_setopt($ch, CURLOPT_POSTFIELDS, 'sp.pageSize=1'); // Ambil 1 item saja untuk test
                 curl_setopt($ch, CURLOPT_TIMEOUT, 5);
                 curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
 
                 $response = curl_exec($ch);
                 $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -262,7 +263,7 @@ if(empty($_SESSION['_iduser'])){
                 curl_setopt($ch, CURLOPT_POST, true);
                 curl_setopt($ch, CURLOPT_HTTPHEADER, $api_headers);
                 curl_setopt($ch, CURLOPT_POSTFIELDS, $post_data);
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
                 curl_setopt($ch, CURLOPT_TIMEOUT, 60);
                 curl_setopt($ch, CURLOPT_VERBOSE, true);
                 
@@ -385,7 +386,7 @@ if(empty($_SESSION['_iduser'])){
     include "function_stok_keluar.php";
     $LastID=FormatNoTrans(OtomatisID()); 
 
-    $txtcaribrg=$_GET['kd'] ?? '';
+    $txtcaribrg = fm_sql_str($_GET['kd'] ?? '');
     $tgl_pilih=$_GET['stgl'] ?? date('d/m/Y');
 
     // Hitung total saat ini
@@ -413,7 +414,7 @@ if(empty($_SESSION['_iduser'])){
     
     // PERBAIKAN: Proses pencarian dengan validasi yang lebih baik
     if(isset($_POST['btncari'])) {               
-        $txtcaribrg = trim($_POST['txtcaribrg']); 
+        $txtcaribrg = fm_sql_str(trim($_POST['txtcaribrg'])); 
         $tgl_pilih = mysqli_real_escape_string($koneksi, $_POST['id-date-picker-1']);
         
         debug_log("Proses pencarian", ["kode" => $txtcaribrg, "tanggal" => $tgl_pilih]);
@@ -463,7 +464,7 @@ if(empty($_SESSION['_iduser'])){
 
     // PERBAIKAN: Proses ADD dengan validasi yang lebih ketat dan error handling
     if(isset($_POST['btnadd'])) { 
-        $txtkdbarang = trim($_POST['txtcaribrg']);
+        $txtkdbarang = fm_sql_str(trim($_POST['txtcaribrg']));
         $txtqty = floatval($_POST['txtqty']);
         $tgl_pilih = mysqli_real_escape_string($koneksi, $_POST['id-date-picker-1']);
         
@@ -621,10 +622,11 @@ if(empty($_SESSION['_iduser'])){
                 return $satukan;
             }
             
-            $txttglpesan = ubahformatTgl($_POST['id-date-picker-1']); 
+            $txttglpesan = fm_sql_str(ubahformatTgl($_POST['id-date-picker-1'])); 
             require_once __DIR__ . '/_include_inv_shadow.php'; if (inv_cabang_live($koneksi, $kd_cabang)) { $txttglpesan = date('Y-m-d'); } // Moving Average live: tanpa backdate (BR-06)
             $kurang_live = inv_live_cek_keranjang($koneksi, $kd_cabang, $_nama, 'tbitem_keluar_detail'); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', diminta: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
-            $txtket = $_POST['txtket'] ?? 'Penyesuaian Stok Item Keluar';
+            $txtket_raw = $_POST['txtket'] ?? 'Penyesuaian Stok Item Keluar';
+            $txtket = fm_sql_str($txtket_raw);
                          
             $data = mysqli_query($koneksi,"SELECT no_transaksi 
                                             FROM tbitem_keluar_header 
@@ -689,7 +691,7 @@ if(empty($_SESSION['_iduser'])){
                     $transaksi_data = [
                         'no_transaksi' => $LastID,
                         'tanggal' => $_POST['id-date-picker-1'], // Format dd/mm/yyyy sesuai Accurate
-                        'keterangan' => $txtket,
+                        'keterangan' => $txtket_raw,
                         'details' => []
                     ];
 
@@ -1033,7 +1035,7 @@ if(empty($_SESSION['_iduser'])){
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
                                                                 <input class="form-control date-picker" id="id-date-picker-1" name="id-date-picker-1" type="text" autocomplete="off" 
-                                                                value="<?php echo $tgl_pilih; ?>" data-date-format="dd/mm/yyyy" />
+                                                                value="<?php echo fm_h($tgl_pilih); ?>" data-date-format="dd/mm/yyyy" />
                                                                 <span class="input-group-addon">
                                                                     <i class="fa fa-calendar bigger-110"></i>
                                                                 </span>
@@ -1073,7 +1075,7 @@ if(empty($_SESSION['_iduser'])){
                             <!-- Form untuk simpan transaksi -->
                             <form class="form-horizontal" action="" method="post" role="form" id="formSimpan">
                                 <input type="hidden" name="txttotal_harga" class="form-control" value="<?php echo $tot; ?>"/>
-                                <input type="hidden" name="id-date-picker-1" value="<?php echo $tgl_pilih; ?>"/>
+                                <input type="hidden" name="id-date-picker-1" value="<?php echo fm_h($tgl_pilih); ?>"/>
                                 
                                 <div class="col-xs-12 col-sm-12">
                                     <div class="form-group">

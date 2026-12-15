@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -52,7 +53,7 @@
             $margin_persen = isset($_POST['margin_persen']) ? (float)$_POST['margin_persen'] : 0;
             $tempo_hari = isset($_POST['tempo_hari']) ? (int)$_POST['tempo_hari'] : 0;
             $cara_bayar = isset($_POST['cara_bayar']) ? mysqli_real_escape_string($koneksi, $_POST['cara_bayar']) : 'Tunai';
-            $aktif = isset($_POST['aktif']) ? 1 : 0;
+            $aktif = fm_sql_str(isset($_POST['aktif']) ? 1 : 0);
 
             if($tipe_cabang_tujuan=='') {
                 $message = "Tipe cabang tujuan wajib dipilih.";
@@ -263,7 +264,7 @@
                                     <div class="widget-body">
                                         <div class="widget-main">
                                             <form method="post" action="">
-                                                <input type="hidden" name="id_edit" value="<?php echo $edit_id; ?>">
+                                                <input type="hidden" name="id_edit" value="<?php echo fm_h($edit_id); ?>">
                                                 <div class="row">
                                                     <div class="col-sm-6">
                                                         <div class="form-group">

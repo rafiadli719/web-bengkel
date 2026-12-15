@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/security_bootstrap.php'; // cookie sesi + header keamanan
 // Redirect to login.php
 header("Location: login.php");
 exit;

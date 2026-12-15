@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 if (empty($_SESSION['_iduser'])) {
     header("location:../index.php");
@@ -57,7 +58,7 @@ if (empty($_SESSION['_iduser'])) {
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 5);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
 
             $response = curl_exec($ch);
             $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -275,14 +276,14 @@ if (empty($_SESSION['_iduser'])) {
                     <?php endif; ?>
                     <br>
                     <form class="form-horizontal" action="barang_edit_proses.php" method="post" name="myform">
-                        <input type="hidden" name="txtkd" class="form-control" value="<?php echo $kdbrg; ?>"/>
+                        <input type="hidden" name="txtkd" class="form-control" value="<?php echo fm_h($kdbrg); ?>"/>
                         <input type="hidden" name="txtkdcab" class="form-control" value="<?php echo $kd_cabang; ?>"/>
                         <div class="row">
                             <div class="col-xs-6">
                                 <div class="form-group">
                                     <label class="col-sm-4 control-label no-padding-right" for="form-field-1"> Kode </label>
                                     <div class="col-sm-8">
-                                        <input type="text" class="col-xs-10 col-sm-12" disabled value="<?php echo $kdbrg; ?>" />
+                                        <input type="text" class="col-xs-10 col-sm-12" disabled value="<?php echo fm_h($kdbrg); ?>" />
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -731,7 +732,7 @@ if (empty($_SESSION['_iduser'])) {
                     return false;
                 }
                 var confirmMessage = 'Apakah Anda yakin ingin mengupdate barang ini?\n\n' +
-                                   'Kode: <?php echo $kdbrg; ?>\n' +
+                                   'Kode: <?php echo fm_h($kdbrg); ?>\n' +
                                    'Nama: ' + nama + '\n\n' +
                                    'Perubahan akan disimpan ke database lokal';
                 <?php if (isset($_SESSION['accurate_status']) && $_SESSION['accurate_status'] == 'connected'): ?>

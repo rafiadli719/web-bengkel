@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -24,7 +25,7 @@
 		$thn_skr=date('Y');
 
 		$nopesanan=mysqli_real_escape_string($koneksi, $_GET['noorder']);
-        $txtcaribrg= trim($_GET['kd']);
+        $txtcaribrg = fm_sql_str(trim($_GET['kd']));
         $tot=0;
         
 		$cari_kd=mysqli_query($koneksi,"SELECT 
@@ -270,7 +271,7 @@
                                                     <div class="form-group">
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtnopesanan"> No. Pembelian :</label>									
                                                         <div class="col-sm-7">
-                                                            <input type="text" class="form-control" value="<?php echo $nopesanan; ?>" disabled />
+                                                            <input type="text" class="form-control" value="<?php echo fm_h($nopesanan); ?>" disabled />
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
@@ -332,7 +333,7 @@
                                             <div class="row">
                                                 <form class="form-horizontal" action="cari_item_pembelian_bl.php" method="post" role="form">                                            
                                                     <input type="hidden" name="txtnoorder" 
-                                                    class="form-control" value="<?php echo $nopesanan; ?>"/>
+                                                    class="form-control" value="<?php echo fm_h($nopesanan); ?>"/>
                                                     <div class="col-xs-12 col-sm-3">
                                                         <div class="input-group">
                                                             <input type="text" id="txtcaribrg" name="txtcaribrg" 
@@ -451,7 +452,7 @@
 
                         <form class="form-horizontal" action="save_pembelian.php" method="post" role="form">
                         <input type="hidden" name="no_order"  class="form-control" 
-                        value="<?php echo $nopesanan; ?>"/>
+                        value="<?php echo fm_h($nopesanan); ?>"/>
                         
                         <div class="row">
 							<div class="col-xs-12 col-sm-2">

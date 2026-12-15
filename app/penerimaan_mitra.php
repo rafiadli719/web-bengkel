@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Penerimaan dari Cabang Mitra (Eksternal)
  * Menampilkan daftar penjualan dari cabang mitra yang ditujukan ke cabang ini
@@ -410,7 +411,7 @@ if(empty($_SESSION['_iduser'])){
                                     <ul class="pagination pull-right" style="margin:0;">
                                         <?php if($page > 1){ ?>
                                         <li>
-                                            <a href="?page=<?php echo $page-1; ?>&status=<?php echo $filter_status; ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
+                                            <a href="?page=<?php echo $page-1; ?>&status=<?php echo fm_h($filter_status); ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
                                                 <i class="fa fa-angle-left"></i>
                                             </a>
                                         </li>
@@ -422,7 +423,7 @@ if(empty($_SESSION['_iduser'])){
                                         for($i = $start_page; $i <= $end_page; $i++){
                                         ?>
                                         <li class="<?php echo $i==$page?'active':''; ?>">
-                                            <a href="?page=<?php echo $i; ?>&status=<?php echo $filter_status; ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
+                                            <a href="?page=<?php echo $i; ?>&status=<?php echo fm_h($filter_status); ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
                                                 <?php echo $i; ?>
                                             </a>
                                         </li>
@@ -430,7 +431,7 @@ if(empty($_SESSION['_iduser'])){
 
                                         <?php if($page < $total_pages){ ?>
                                         <li>
-                                            <a href="?page=<?php echo $page+1; ?>&status=<?php echo $filter_status; ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
+                                            <a href="?page=<?php echo $page+1; ?>&status=<?php echo fm_h($filter_status); ?>&cabang=<?php echo urlencode($filter_cabang); ?>">
                                                 <i class="fa fa-angle-right"></i>
                                             </a>
                                         </li>

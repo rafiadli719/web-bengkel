@@ -53,7 +53,7 @@ Plan lengkap: `docs/superpowers/plans/2026-09-03-merge-modul-kasir-keuangan.md`
   excel.php/pdf.php): dipertahankan 12 file terpisah
   (`app/_keuangan/kasir/export/export_*.php` + `generate_excel.php`) karena
   logic tiap laporan beda signifikan. Sebelum commit ditemukan & difix
-  kredensial DB hardcode (`fitmotor_LOGIN`/`Sayalupa12` + host/dbname literal)
+  kredensial DB hardcode (`fitmotor_LOGIN`/`<DB_PASS>` + host/dbname literal)
   nempel langsung di tiap `new PDO(...)` meski file sudah require
   `koneksi_kasir.php` (itu cuma expose RBAC + `$koneksi` mysqli, bukan PDO) -
   diganti `getenv('DB_HOST'/'DB_USER'/'DB_PASS'/'DB_NAME')` pola sama seperti
@@ -217,7 +217,7 @@ Plan lengkap: `docs/superpowers/plans/2026-09-03-merge-modul-kasir-keuangan.md`
   aman), beberapa N+1 query di listing closing/histori pengambilan
   dana, log hygiene (`error_log` verbose termasuk dump `$_POST` tiap
   request produksi), kredensial DB fallback hardcode
-  `fitmotor_LOGIN`/`Sayalupa12` (pola existing codebase-wide sejak
+  `fitmotor_LOGIN`/`<DB_PASS>` (pola existing codebase-wide sejak
   `app/koneksi.php`, bukan regresi file ini — kalau mau dibereskan
   scope-nya lintas banyak file). Sisa backlog GAK berubah: Task 17/18
   (cutover + drop tabel mati) tetap WAJIB konfirmasi eksplisit; Task 34

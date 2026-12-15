@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -218,7 +219,7 @@
 						<div class="row">
 							<div class="col-xs-12">
 								<form class="form-horizontal" action="user_edit_proses.php" method="post">
-									<input type="hidden" name="txtid"  class="form-control" value="<?php echo $id; ?>"/>
+									<input type="hidden" name="txtid"  class="form-control" value="<?php echo fm_h($id); ?>"/>
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> User Name </label>
 										<div class="col-sm-9">
@@ -229,8 +230,8 @@
 									<div class="form-group">
 										<label class="col-sm-2 control-label no-padding-right" for="form-field-1"> Password </label>
 										<div class="col-sm-9">
-											<input type="text" id="txtpwd" name="txtpwd" class="col-xs-10 col-sm-6" 
-											value="<?php echo $password; ?>" autocomplete="off" />
+											<input type="password" id="txtpwd" name="txtpwd" class="col-xs-10 col-sm-6" 
+											value="" placeholder="Kosongkan bila tidak diubah" autocomplete="new-password" />
 										</div>
 									</div>
 									<div class="form-group">

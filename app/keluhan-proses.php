@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: keluhan-proses.php
 session_start();
 
@@ -15,8 +16,8 @@ if(isset($_POST['action']) && $_POST['action'] == 'add') {
     $kd_cabang = $_SESSION['_cabang'];        
     include "../config/koneksi.php";
     
-    $no_service = $_POST['no_service'] ?? '';
-    $keluhan = $_POST['keluhan'] ?? '';
+    $no_service = fm_sql_str($_POST['no_service'] ?? '');
+    $keluhan = fm_sql_str($_POST['keluhan'] ?? '');
     
     if(empty($no_service) || empty($keluhan)) {
         echo json_encode(['success' => false, 'message' => 'Data tidak lengkap']);
@@ -71,8 +72,8 @@ if(isset($_POST['action']) && $_POST['action'] == 'update_progress') {
     
     include "../config/koneksi.php";
     
-    $keluhan_id = $_POST['keluhan_id'] ?? '';
-    $no_service = $_POST['no_service'] ?? '';
+    $keluhan_id = fm_sql_str($_POST['keluhan_id'] ?? '');
+    $no_service = fm_sql_str($_POST['no_service'] ?? '');
     $progress_persen = $_POST['progress_persen'] ?? '';
     
     if(empty($keluhan_id) || empty($no_service) || $progress_persen === '') {
@@ -131,9 +132,9 @@ if(isset($_POST['btnupdatestatus'])) {
     
     include "../config/koneksi.php";
     
-    $no_service = $_POST['txtnosrv'] ?? '';
-    $keluhan_id = $_POST['keluhan_id'] ?? '';
-    $status_keluhan = $_POST['status_keluhan'] ?? '';
+    $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
+    $keluhan_id = fm_sql_str($_POST['keluhan_id'] ?? '');
+    $status_keluhan = fm_sql_str($_POST['status_keluhan'] ?? '');
     
     if(!empty($no_service) && !empty($keluhan_id) && !empty($status_keluhan)) {
         try {
@@ -210,7 +211,7 @@ if(empty($_SESSION['_iduser'])){
         $deskripsi = mysqli_real_escape_string($koneksi, $_POST['deskripsi']);
         $estimasi_waktu = mysqli_real_escape_string($koneksi, $_POST['estimasi_waktu']);
         $harga_estimasi = mysqli_real_escape_string($koneksi, $_POST['harga_estimasi']);
-        $wajib = isset($_POST['wajib']) ? '1' : '0';
+        $wajib = fm_sql_str(isset($_POST['wajib']) ? '1' : '0');
         $urutan = mysqli_real_escape_string($koneksi, $_POST['urutan']);
         $kode_item = mysqli_real_escape_string($koneksi, $_POST['kode_item']);
         
@@ -235,13 +236,13 @@ if(empty($_SESSION['_iduser'])){
                                   ('$kode_keluhan','$tipe_proses','$nama_proses','$deskripsi','$estimasi_waktu','$harga_estimasi','$wajib','$urutan','$kode_item')");
         }
         
-        echo "<script>alert('Data proses berhasil disimpan!'); window.location='keluhan-proses.php?kode=$kode_keluhan';</script>";
+        echo "<script>alert('Data proses berhasil disimpan!'); window.location='keluhan-proses.php?kode=" . fm_h($kode_keluhan) . "';</script>";
     }
 
     if(isset($_GET['del'])) {
         $id = mysqli_real_escape_string($koneksi, $_GET['del']);
         mysqli_query($koneksi,"UPDATE tbkeluhan_proses SET status_aktif='0' WHERE id='$id'");
-        echo "<script>alert('Data proses berhasil dihapus!'); window.location='keluhan-proses.php?kode=$kode_keluhan';</script>";
+        echo "<script>alert('Data proses berhasil dihapus!'); window.location='keluhan-proses.php?kode=" . fm_h($kode_keluhan) . "';</script>";
     }
 
     // Get max urutan
@@ -508,7 +509,7 @@ if(empty($_SESSION['_iduser'])){
                                                             <?php } ?>
                                                         </td>
                                                         <td class="center">
-                                                            <a href="?kode=<?php echo $kode_keluhan; ?>&del=<?php echo $data['id']; ?>" 
+                                                            <a href="?kode=<?php echo fm_h($kode_keluhan); ?>&del=<?php echo $data['id']; ?>" 
                                                                class="btn btn-xs btn-danger" title="Hapus"
                                                                onclick="return confirm('Yakin hapus proses ini?')">
                                                                 <i class="fa fa-trash"></i>

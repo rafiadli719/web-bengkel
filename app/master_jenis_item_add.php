@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -30,8 +31,8 @@
     // --------------------
 
 		if(isset($_POST['submit'])){
-			$kode = strtoupper(trim($_POST['kode']));
-			$keterangan = trim($_POST['keterangan']);
+			$kode = fm_sql_str(strtoupper(trim($_POST['kode'])));
+			$keterangan = fm_sql_str(trim($_POST['keterangan']));
 			$persentase = floatval($_POST['persentase']);
 
 			// Validasi input sesuai Excel

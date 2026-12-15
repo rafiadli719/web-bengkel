@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 
 if(empty($_SESSION['_iduser'])){
@@ -107,7 +108,8 @@ if(empty($_SESSION['_iduser'])){
     // Add User
     if(isset($_POST['btn_add_user'])) {
         $nama_user = mysqli_real_escape_string($koneksi, $_POST['nama_user']);
-        $password = mysqli_real_escape_string($koneksi, $_POST['password']);
+        require_once __DIR__ . '/../config/password_helper.php';
+        $password = mysqli_real_escape_string($koneksi, fm_password_hash($_POST['password']));
         $kode_posisi = mysqli_real_escape_string($koneksi, trim($_POST['kode_posisi'] ?? ''));
         $kode_cabang = mysqli_real_escape_string($koneksi, trim($_POST['kode_cabang'] ?? ''));
         $is_active = mysqli_real_escape_string($koneksi, $_POST['is_active']);
@@ -149,7 +151,7 @@ if(empty($_SESSION['_iduser'])){
                     $message_type = "success";
 
                     if($role_lookup[$kode_posisi]['is_workshop']) {
-                        $mekanik_code = $_POST['mekanik_code'] ?? '';
+                        $mekanik_code = fm_sql_str($_POST['mekanik_code'] ?? '');
                         if(!empty($mekanik_code)) {
                             $user_id = mysqli_insert_id($koneksi);
                             $mapping_query = "INSERT INTO tb_user_mekanik_mapping (user_id, mekanik_code, is_primary) VALUES ('$user_id', '$mekanik_code', 'yes')";
@@ -203,7 +205,7 @@ if(empty($_SESSION['_iduser'])){
             if(mysqli_query($koneksi, $query)) {
                 mysqli_query($koneksi, "DELETE FROM tb_user_mekanik_mapping WHERE user_id='$user_id'");
                 if($role_lookup[$kode_posisi]['is_workshop']) {
-                    $mekanik_code = $_POST['mekanik_code'] ?? '';
+                    $mekanik_code = fm_sql_str($_POST['mekanik_code'] ?? '');
                     if(!empty($mekanik_code)) {
                         $mapping_query = "INSERT INTO tb_user_mekanik_mapping (user_id, mekanik_code, is_primary) VALUES ('$user_id', '$mekanik_code', 'yes')";
                         mysqli_query($koneksi, $mapping_query);
@@ -221,7 +223,8 @@ if(empty($_SESSION['_iduser'])){
     // Change Password
     if(isset($_POST['btn_change_password'])) {
         $user_id = intval($_POST['user_id']);
-        $new_password = mysqli_real_escape_string($koneksi, $_POST['new_password']);
+        require_once __DIR__ . '/../config/password_helper.php';
+        $new_password = mysqli_real_escape_string($koneksi, fm_password_hash($_POST['new_password']));
 
         $query = "UPDATE tbuser SET password='$new_password', updated_at=NOW() WHERE id='$user_id'";
 

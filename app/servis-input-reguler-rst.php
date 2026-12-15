@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 
 	if(empty($_SESSION['_iduser'])){
@@ -454,8 +455,8 @@
         $no_service = mysqli_real_escape_string($koneksi, $_POST['txtnosrv']);
         $txtkeluhan = mysqli_real_escape_string($koneksi, $_POST['txtkeluhan']);
 
-        $km_skr = $_POST['txtkm_skr'] ?? 0;
-        $km_berikut = $_POST['txtkm_next'] ?? 0;
+        $km_skr = fm_sql_str($_POST['txtkm_skr'] ?? 0);
+        $km_berikut = fm_sql_str($_POST['txtkm_next'] ?? 0);
 
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -497,8 +498,8 @@
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
 
-        $km_skr = $_POST['txtkm_skr'] ?? 0;
-        $km_berikut = $_POST['txtkm_next'] ?? 0;
+        $km_skr = fm_sql_str($_POST['txtkm_skr'] ?? 0);
+        $km_berikut = fm_sql_str($_POST['txtkm_next'] ?? 0);
 
         // Update KM data before redirecting
         mysqli_query($koneksi,"UPDATE tblservice
@@ -516,8 +517,8 @@
         $no_service = mysqli_real_escape_string($koneksi, $_POST['txtnosrv']);
         $kode_wo = mysqli_real_escape_string($koneksi, $_POST['txtcariwo']);
 
-        $km_skr = $_POST['txtkm_skr'] ?? 0;
-        $km_berikut = $_POST['txtkm_next'] ?? 0;
+        $km_skr = fm_sql_str($_POST['txtkm_skr'] ?? 0);
+        $km_berikut = fm_sql_str($_POST['txtkm_next'] ?? 0);
 
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -695,7 +696,7 @@
 
     // Payment Processing for RST
     if(isset($_POST['btnbayar'])) {
-        $no_service= $_POST['txtnosrv'] ?? $no_service;
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
         require_once __DIR__ . '/_include_inv_shadow.php'; // Moving Average live BR-05
         $kurang_live = inv_live_cek_servis($koneksi, $kd_cabang, $no_service, false); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', dibutuhkan: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
         inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik sampai potong stok selesai
@@ -803,7 +804,7 @@
 
         if(!empty($err_msgs)) {
             $msg = implode("\\n- ", $err_msgs);
-            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-rst.php?snoserv=".addslashes($no_service)."&tab=actions#service-actions';</script>";
+            echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-input-reguler-rst.php?snoserv=".urlencode($no_service)."&tab=actions#service-actions';</script>";
             exit;
         }
 

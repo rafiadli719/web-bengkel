@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/export_excel_setoran.php — export Excel setoran (multi-tab:
 // terima/setor_bank/validasi/bank_history/dkk). Gerbang asli role==='super_admin'
 // -> kasir_approve (Task 10: ADM+KEU).
@@ -13,7 +14,7 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 require_once __DIR__ . '/../koneksi_kasir.php';
 requirePermission($koneksi, $id_user_aktif, 'kasir_approve');
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $type = $_GET['type'] ?? '';

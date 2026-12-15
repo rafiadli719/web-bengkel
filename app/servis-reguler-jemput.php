@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 session_start();
 
 // Check if user is logged in
@@ -445,14 +446,14 @@ if (isset($_POST['btnjadwalkan'])) {
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label no-padding-right">Tanggal Jemput:</label>
                                                 <div class="col-sm-9">
-                                                    <input type="date" class="form-control" id="txttanggal" name="txttanggal" value="<?php echo $tanggal_jemput; ?>" required>
+                                                    <input type="date" class="form-control" id="txttanggal" name="txttanggal" value="<?php echo fm_h($tanggal_jemput); ?>" required>
                                                 </div>
                                             </div>
 
                                             <div class="form-group">
                                                 <label class="col-sm-3 control-label no-padding-right">Jam Jemput:</label>
                                                 <div class="col-sm-6">
-                                                    <input type="time" class="form-control" id="txtjam" name="txtjam" value="<?php echo $jam_jemput; ?>" required>
+                                                    <input type="time" class="form-control" id="txtjam" name="txtjam" value="<?php echo fm_h($jam_jemput); ?>" required>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <span class="time-display" id="timeDisplay"><?php echo date('H:i'); ?> WIB</span>

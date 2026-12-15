@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -235,7 +236,7 @@
                                                         <label class="col-sm-4 control-label no-padding-right" for="txtno"> No :</label>									
                                                         <div class="col-sm-7">
                                                             <input type="text" id="txtno" name="txtno" class="form-control" 
-                                                            value="<?php echo $notrx; ?>" readonly="true" />
+                                                            value="<?php echo fm_h($notrx); ?>" readonly="true" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -309,7 +310,7 @@
                             </div>
                             
 							<div class="col-xs-12 col-sm-3">
-                                <a target="_blank"  href="stok_keluar_struk.php?snopesanan=<?php echo $notrx; ?>">                            
+                                <a target="_blank"  href="stok_keluar_struk.php?snopesanan=<?php echo fm_h($notrx); ?>">                            
                                     <button class="btn btn-primary btn-block" type="button" 
                                     id="btncetak" name="btncetak">
                                         Cetak

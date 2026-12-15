@@ -55,7 +55,8 @@ try {
     }
 
     // Tetap kompatibel dengan sistem lama yang masih menyimpan password plaintext.
-    if (!hash_equals((string) $user['password'], $oldPassword)) {
+    require_once __DIR__ . '/../config/password_helper.php';
+    if (!fm_password_verify($oldPassword, $user['password'])) {
         echo "<script>window.alert('Password saat ini tidak sesuai.'); window.location=('change_pwd.php');</script>";
         exit;
     }
@@ -66,7 +67,8 @@ try {
     }
 
     $stmt = mysqli_prepare($koneksi, "UPDATE tbuser SET password = ? WHERE id = ?");
-    mysqli_stmt_bind_param($stmt, "si", $newPassword, $txtid);
+    $newHash = fm_password_hash($newPassword);
+    mysqli_stmt_bind_param($stmt, "si", $newHash, $txtid);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 

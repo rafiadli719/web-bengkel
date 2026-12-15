@@ -1,17 +1,18 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 require_once __DIR__ . '/../config/require_login.php'; fm_require_login();
 if (session_status() === PHP_SESSION_NONE) { session_start(); } // kd_cabang dari sesi (Fase K)
     include "../config/koneksi.php";
 
-	$no_order= $_POST['no_order'];
-    $txttotal= $_POST['txttotal'];
-    $txtpotfaktur_persen= $_POST['txtpotfaktur_persen'];
-    $txtpotfaktur_nom= $_POST['txtpotfaktur_nom'];
-    $txtpajak_persen= $_POST['txtpajak_persen'];
-    $txtpajak_nom= $_POST['txtpajak_nom'];
-    $txtnet= $_POST['txtnet'];
-    $txtdp= $_POST['txtdp'];
-    $txtkekurangan= $_POST['txtkekurangan'];
+	$no_order = fm_sql_str($_POST['no_order']);
+    $txttotal = fm_sql_str($_POST['txttotal']);
+    $txtpotfaktur_persen = fm_sql_str($_POST['txtpotfaktur_persen']);
+    $txtpotfaktur_nom = fm_sql_str($_POST['txtpotfaktur_nom']);
+    $txtpajak_persen = fm_sql_str($_POST['txtpajak_persen']);
+    $txtpajak_nom = fm_sql_str($_POST['txtpajak_nom']);
+    $txtnet = fm_sql_str($_POST['txtnet']);
+    $txtdp = fm_sql_str($_POST['txtdp']);
+    $txtkekurangan = fm_sql_str($_POST['txtkekurangan']);
 
     $kekurangan_num = (float)preg_replace('/[^0-9\-\.]/', '', (string)$txtkekurangan);
     $status_lunas_jl = ($kekurangan_num <= 0) ? '1' : '0';

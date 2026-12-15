@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: service-validation.php
 // Handler untuk validasi dan save service dengan persentase mekanik
 
@@ -200,8 +201,8 @@ if(isset($_POST['btnsimpan']) || isset($_POST['btnupdatemekanik'])) {
 
 // Process update status service
 if(isset($_POST['btnupdatestatus'])) {
-    $no_service = $_POST['txtnosrv'] ?? '';
-    $status_servis = $_POST['cbostatus'] ?? '';
+    $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
+    $status_servis = fm_sql_str($_POST['cbostatus'] ?? '');
     
     if(empty($no_service) || empty($status_servis)) {
         echo "<script>alert('No service dan status harus diisi!'); history.back();</script>";
@@ -242,7 +243,7 @@ if(isset($_POST['btnupdatestatus'])) {
 
 // Process calculate service estimates
 if(isset($_POST['btncalculate'])) {
-    $no_service = $_POST['txtnosrv'] ?? '';
+    $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
     
     if(empty($no_service)) {
         echo json_encode(['success' => false, 'message' => 'No service tidak ditemukan']);

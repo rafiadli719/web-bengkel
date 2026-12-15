@@ -1,4 +1,5 @@
 ﻿<?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	
 	if(empty($_SESSION['_iduser'])){
@@ -391,7 +392,7 @@
 
                         <form class="form-horizontal" action="" method="post" role="form" enctype="multipart/form-data">
 						<!-- Hidden fields for form submission -->
-						<input type="hidden" name="txtnosrv" id="txtnosrv" value="<?php echo $no_service; ?>" />
+						<input type="hidden" name="txtnosrv" id="txtnosrv" value="<?php echo fm_h($no_service); ?>" />
 						<div class="row">
 							<div class="col-xs-12">
 								<div class="widget-box">
@@ -470,7 +471,7 @@
 																				<label class="col-sm-4 control-label no-padding-right"> No. Service :</label>													
 																				<div class="col-sm-8">
 																					<input type="text" id="txtnoservice" name="txtnoservice" class="form-control" 
-																					value="<?php echo $no_service; ?>" readonly="true" />
+																					value="<?php echo fm_h($no_service); ?>" readonly="true" />
 																				</div>
 																			</div>
 																			<div class="form-group">
@@ -811,7 +812,7 @@
 
     // Function to load existing items from database
     function loadExistingItems() {
-        var noService = '<?php echo $no_service; ?>';
+        var noService = '<?php echo fm_h($no_service); ?>';
         console.log('Loading existing items for service:', noService);
         if (!noService) {
             console.log('No service number found');
@@ -1042,7 +1043,7 @@ setTimeout(function() {
                     </h4>
                 </div>
                 <div class="modal-body">
-                    <input type="hidden" name="txtnosrv" value="<?php echo $no_service; ?>">
+                    <input type="hidden" name="txtnosrv" value="<?php echo fm_h($no_service); ?>">
                     <input type="hidden" name="keluhan_id_status" id="keluhan_id_status">
                     
                     <div class="form-group">
@@ -1102,7 +1103,7 @@ setTimeout(function() {
                     </h4>
                 </div>
                 <div class="modal-body">
-                    <input type="hidden" name="txtnosrv" value="<?php echo $no_service; ?>">
+                    <input type="hidden" name="txtnosrv" value="<?php echo fm_h($no_service); ?>">
                     <input type="hidden" name="wo_id_status" id="wo_id_status">
                     
                     <div class="form-group">

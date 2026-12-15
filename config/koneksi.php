@@ -1,5 +1,8 @@
 <?php
+require_once __DIR__ . '/db_secret.php'; // fm_db_pass()
 	// Local XAMPP Database Configuration for Testing
+	require_once __DIR__ . '/security_bootstrap.php'; // pengaman umum: cookie sesi, header, tolak POST lintas-origin
+	require_once __DIR__ . '/sql_safe.php'; // fm_sql_str / fm_sql_num
 	// Suppress connection warnings
 	error_reporting(E_ERROR | E_PARSE);
 	ini_set('display_errors', 0);
@@ -9,7 +12,7 @@
 	mysqli_report(MYSQLI_REPORT_OFF);
 	$DB_HOST = getenv('DB_HOST') ?: 'localhost';
 	$DB_USER = getenv('DB_USER') ?: 'fitmotor_LOGIN';
-	$DB_PASS = getenv('DB_PASS') ?: 'Sayalupa12';
+	$DB_PASS = fm_db_pass();
 	$DB_NAME = getenv('DB_NAME') ?: 'fitmotor_dbbengkel';
 	$koneksi = @mysqli_connect($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
 	if ($koneksi) {

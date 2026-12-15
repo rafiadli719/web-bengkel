@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // Hapus satu transaksi keuangan pusat (pemasukan/pengeluaran pusat). Dipanggil dari tombol hapus
 // di keuangan_pusat.php (sudah ada konfirmasi JS). Izin sama dengan halaman asal: kasir_admin.
 require_once __DIR__ . '/koneksi_kasir.php';
@@ -6,7 +7,7 @@ requirePermission($koneksi, $id_user_aktif, 'kasir_admin');
 require_once __DIR__ . '/includes/keuangan_pusat_helpers.php';
 
 $id    = (int)($_GET['id'] ?? 0);
-$tabel = kpTabel($_GET['jenis'] ?? '');
+$tabel = fm_sql_str(kpTabel($_GET['jenis'] ?? ''));
 if ($id <= 0 || $tabel === null) {
     die('Parameter tidak valid.');
 }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // File: ajax-get-next-kode-keluhan.php
 // AJAX endpoint untuk mendapatkan kode keluhan berikutnya
 
@@ -14,7 +15,7 @@ if(empty($_SESSION['_iduser'])){
 include "../config/koneksi.php";
 
 // Get input parameter
-$prefix = isset($_GET['prefix']) ? trim($_GET['prefix']) : 'KEL';
+$prefix = fm_sql_str(isset($_GET['prefix']) ? trim($_GET['prefix']) : 'KEL');
 
 try {
     // Query untuk mendapatkan kode terakhir dengan prefix yang sama

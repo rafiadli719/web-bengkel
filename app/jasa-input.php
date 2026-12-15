@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -32,7 +33,7 @@
 
         // Mode edit atau add new
         $mode = $_GET['mode'] ?? 'add';
-        $kode_jasa = $_GET['kode'] ?? '';
+        $kode_jasa = fm_sql_str($_GET['kode'] ?? '');
         
         // Inisialisasi variabel
         $namaitem = '';
@@ -298,7 +299,7 @@
                         </div>
 
                         <form class="form-horizontal" action="" method="post" role="form">                                            
-                            <input type="hidden" name="kode_jasa" value="<?php echo $kode_jasa; ?>"/>
+                            <input type="hidden" name="kode_jasa" value="<?php echo fm_h($kode_jasa); ?>"/>
                         
                             <!-- Jasa Service Info -->
                             <div class="widget-box">
@@ -315,7 +316,7 @@
                                                 <div class="form-group">
                                                     <label class="col-sm-3 control-label no-padding-right">Kode Jasa</label>
                                                     <div class="col-sm-9">
-                                                        <input type="text" class="form-control" value="<?php echo $kode_jasa; ?>" readonly />
+                                                        <input type="text" class="form-control" value="<?php echo fm_h($kode_jasa); ?>" readonly />
                                                         <span class="help-block">Kode otomatis generate</span>
                                                     </div>
                                                 </div>
@@ -323,7 +324,7 @@
                                                     <label class="col-sm-3 control-label no-padding-right">Nama Jasa *</label>
                                                     <div class="col-sm-9">
                                                         <input type="text" class="form-control" name="namaitem" 
-                                                               value="<?php echo $namaitem; ?>" required 
+                                                               value="<?php echo fm_h($namaitem); ?>" required 
                                                                placeholder="Contoh: SERVIS STANDAR MATIC" maxlength="50" />
                                                     </div>
                                                 </div>
@@ -331,7 +332,7 @@
                                                     <label class="col-sm-3 control-label no-padding-right">Jenis Item</label>
                                                     <div class="col-sm-9">
                                                         <input type="text" class="form-control" name="jenis" 
-                                                               value="<?php echo $jenis; ?>" 
+                                                               value="<?php echo fm_h($jenis); ?>" 
                                                                placeholder="JASA" maxlength="20" />
                                                     </div>
                                                 </div>
@@ -370,7 +371,7 @@
                                                     <label class="col-sm-3 control-label no-padding-right">Harga Pokok</label>
                                                     <div class="col-sm-9">
                                                         <input type="number" class="form-control" name="hargapokok" 
-                                                               value="<?php echo $hargapokok; ?>" 
+                                                               value="<?php echo fm_h($hargapokok); ?>" 
                                                                placeholder="0" min="0" />
                                                         <span class="help-block">Harga pokok untuk perhitungan profit</span>
                                                     </div>
@@ -379,7 +380,7 @@
                                                     <label class="col-sm-3 control-label no-padding-right">Harga Jual *</label>
                                                     <div class="col-sm-9">
                                                         <input type="number" class="form-control" name="hargajual" 
-                                                               value="<?php echo $hargajual; ?>" required
+                                                               value="<?php echo fm_h($hargajual); ?>" required
                                                                placeholder="0" min="0" />
                                                     </div>
                                                 </div>
@@ -406,7 +407,7 @@
                                                     <div class="col-sm-8">
                                                         <div class="input-group">
                                                             <input type="number" class="form-control" name="jasawaktu" 
-                                                                   value="<?php echo $jasawaktu; ?>" required
+                                                                   value="<?php echo fm_h($jasawaktu); ?>" required
                                                                    placeholder="0" min="1" />
                                                             <span class="input-group-addon">
                                                                 <select name="jasasatuanwaktu" style="border:none; background:transparent;">
@@ -449,7 +450,7 @@
                                             <label class="col-sm-2 control-label no-padding-right">Keterangan</label>
                                             <div class="col-sm-10">
                                                 <textarea class="form-control" name="note" rows="4" 
-                                                          placeholder="Keterangan detail jasa service, prosedur khusus, atau catatan penting..."><?php echo $note; ?></textarea>
+                                                          placeholder="Keterangan detail jasa service, prosedur khusus, atau catatan penting..."><?php echo fm_h($note); ?></textarea>
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -463,7 +464,7 @@
                                                     Kembali ke Daftar
                                                 </a>
                                                 <?php if($mode == 'edit') { ?>
-                                                <a href="jasa-detail.php?kode=<?php echo $kode_jasa; ?>" class="btn btn-info">
+                                                <a href="jasa-detail.php?kode=<?php echo fm_h($kode_jasa); ?>" class="btn btn-info">
                                                     <i class="ace-icon fa fa-eye"></i>
                                                     Lihat Detail
                                                 </a>

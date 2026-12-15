@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 // Aktifkan error reporting
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -9,9 +10,10 @@ include "../config/koneksi.php";
 require_once __DIR__ . '/_include_guard_master.php'; guardMasterWrite($koneksi, 'barang_write');
 
 // Ambil data dari form
-$id = $_POST['txtid'] ?? null;
-$txtkd = $_POST['txtkd'] ?? null;
-$txtnama = $_POST['txtnama'] ?? null;
+$id = fm_sql_str($_POST['txtid'] ?? null);
+$txtkd = fm_sql_str($_POST['txtkd'] ?? null);
+$txtnama_raw = $_POST['txtnama'] ?? null;
+$txtnama = fm_sql_str($txtnama_raw);
 
 // Inisialisasi file log
 $log_file = 'accurate_unit_edit_log.txt';
@@ -109,7 +111,7 @@ function getAccurateHost($log_file) {
             "Accept: application/json"
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -164,7 +166,7 @@ function findUnitInAccurate($host, $unit_name, $accurate_id, $log_file) {
                 "Accept: application/json"
             ]);
             curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
             curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
             $response = curl_exec($ch);
@@ -205,7 +207,7 @@ function findUnitInAccurate($host, $unit_name, $accurate_id, $log_file) {
             "Accept: application/json"
         ]);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -292,7 +294,7 @@ function updateUnitToAccurate($host, $unit_data, $log_file, $koneksi, $local_id)
         ]);
         curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($accurate_data));
         curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true); curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2); curl_setopt($ch, CURLOPT_CAINFO, dirname(__DIR__) . '/config/cacert.pem');
         curl_setopt($ch, CURLOPT_USERAGENT, 'FitMotor/1.0');
 
         $response = curl_exec($ch);
@@ -364,7 +366,7 @@ file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] 🔄 Starting Ac
 $host = getAccurateHost($log_file);
 if (!$host) {
     file_put_contents($log_file, "[" . date('Y-m-d H:i:s') . " WIB] ⚠️ Cannot establish Accurate connection\n", FILE_APPEND | LOCK_EX);
-    echo "<script>window.alert('✅ DATA BERHASIL DIUPDATE DI DATABASE LOKAL\\n⚠️ Tidak dapat terhubung ke Accurate Online\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: $txtkd\\nNama: $txtnama');window.location=('barang_satuan.php');</script>";
+    echo "<script>window.alert('✅ DATA BERHASIL DIUPDATE DI DATABASE LOKAL\\n⚠️ Tidak dapat terhubung ke Accurate Online\\n\\nData tetap aman tersimpan di sistem lokal.\\nKode: " . fm_h($txtkd) . "\\nNama: $txtnama');window.location=('barang_satuan.php');</script>";
     exit;
 }
 
@@ -373,7 +375,7 @@ $found_unit_id = findUnitInAccurate($host, $old_nama, $accurate_id, $log_file);
 
 // Step 3: Update/Create unit
 $unit_data = [
-    'name' => $txtnama,
+    'name' => $txtnama_raw,
     'unit_id' => $found_unit_id // Will be null if not found (create mode)
 ];
 

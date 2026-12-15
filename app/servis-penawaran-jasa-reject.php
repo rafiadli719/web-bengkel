@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Reject Penawaran Jasa
  * Menolak penawaran jasa
@@ -34,7 +35,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM tbservis_penawaran_jasa WHERE id 
 $penawaran = mysqli_fetch_array($query);
 
 if(!$penawaran) {
-    echo "<script>alert('Penawaran tidak ditemukan'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+    echo "<script>alert('Penawaran tidak ditemukan'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
     exit;
 }
 
@@ -49,8 +50,8 @@ $update = mysqli_query($koneksi, "UPDATE tbservis_penawaran_jasa
                                   WHERE id = '$id'");
 
 if($update) {
-    echo "<script>alert('Penawaran jasa ditolak!'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+    echo "<script>alert('Penawaran jasa ditolak!'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
 } else {
-    echo "<script>alert('Gagal menolak penawaran: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=$snoserv&tab=temuan-penawaran';</script>";
+    echo "<script>alert('Gagal menolak penawaran: ".mysqli_error($koneksi)."'); window.location.href='".$redirect_base."?snoserv=" . fm_h($snoserv) . "&tab=temuan-penawaran';</script>";
 }
 ?>

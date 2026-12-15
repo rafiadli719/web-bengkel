@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -237,7 +238,7 @@
                                                         <div class="row">
                                                             <div class="col-xs-8 col-sm-12">    
                                                                 <input type="text" class="form-control" 
-                                                                value="<?php echo $nosupplier; ?>" disabled />
+                                                                value="<?php echo fm_h($nosupplier); ?>" disabled />
                                                             </div>
                                                         </div>
                                                     </div>

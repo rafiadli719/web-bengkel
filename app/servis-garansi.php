@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 
 	if(empty($_SESSION['_iduser'])){
@@ -140,8 +141,8 @@
             $tanggal_input = $_POST['id-date-picker-1'] ?? date('d/m/Y');
             $tanggal_service = date('Y-m-d', strtotime(str_replace('/', '-', $tanggal_input)));
             $jam_input = $_POST['jam_service'] ?? date('H:i');
-            $kode_pelanggan = $_POST['kode_pelanggan'] ?? '';
-            $no_polisi = $_POST['no_polisi'] ?? '';
+            $kode_pelanggan = fm_sql_str($_POST['kode_pelanggan'] ?? '');
+            $no_polisi = fm_sql_str($_POST['no_polisi'] ?? '');
             $keluhan = $_POST['keluhan'] ?? '';
 
             $keluhan_esc = mysqli_real_escape_string($koneksi, $keluhan);
@@ -332,22 +333,22 @@
             $txtcariwo = $_POST['txtcariwo'] ?? '';
 
             // Get mechanic data from form
-            $kepala_mekanik1 = $_POST['cbokepala_mekanik1'] ?? '';
-            $persen_kepala1 = $_POST['txtpersen_kepala1'] ?? 0;
-            $kepala_mekanik2 = $_POST['cbokepala_mekanik2'] ?? '';
-            $persen_kepala2 = $_POST['txtpersen_kepala2'] ?? 0;
+            $kepala_mekanik1 = fm_sql_str($_POST['cbokepala_mekanik1'] ?? '');
+            $persen_kepala1 = fm_sql_str($_POST['txtpersen_kepala1'] ?? 0);
+            $kepala_mekanik2 = fm_sql_str($_POST['cbokepala_mekanik2'] ?? '');
+            $persen_kepala2 = fm_sql_str($_POST['txtpersen_kepala2'] ?? 0);
             $admin1 = $_POST['cboadmin1'] ?? '';
             $persen_admin1 = $_POST['txtpersen_admin1'] ?? 0;
             $admin2 = $_POST['cboadmin2'] ?? '';
             $persen_admin2 = $_POST['txtpersen_admin2'] ?? 0;
-            $mekanik1 = $_POST['cbomekanik1'] ?? '';
-            $persen_mekanik1 = $_POST['txtpersen_mekanik1'] ?? 0;
-            $mekanik2 = $_POST['cbomekanik2'] ?? '';
-            $persen_mekanik2 = $_POST['txtpersen_mekanik2'] ?? 0;
-            $mekanik3 = $_POST['cbomekanik3'] ?? '';
-            $persen_mekanik3 = $_POST['txtpersen_mekanik3'] ?? 0;
-            $mekanik4 = $_POST['cbomekanik4'] ?? '';
-            $persen_mekanik4 = $_POST['txtpersen_mekanik4'] ?? 0;
+            $mekanik1 = fm_sql_str($_POST['cbomekanik1'] ?? '');
+            $persen_mekanik1 = fm_sql_str($_POST['txtpersen_mekanik1'] ?? 0);
+            $mekanik2 = fm_sql_str($_POST['cbomekanik2'] ?? '');
+            $persen_mekanik2 = fm_sql_str($_POST['txtpersen_mekanik2'] ?? 0);
+            $mekanik3 = fm_sql_str($_POST['cbomekanik3'] ?? '');
+            $persen_mekanik3 = fm_sql_str($_POST['txtpersen_mekanik3'] ?? 0);
+            $mekanik4 = fm_sql_str($_POST['cbomekanik4'] ?? '');
+            $persen_mekanik4 = fm_sql_str($_POST['txtpersen_mekanik4'] ?? 0);
 
             // F1-B: Komisi garansi mode — bandingkan mekanik1 baru vs mekanik_original
             $no_service_esc_mk = mysqli_real_escape_string($koneksi, $no_service);
@@ -417,7 +418,7 @@
 
     // ========== HANDLER: ADD ITEM BARANG (GARANSI) ==========
     if (isset($_POST['btnadd'])) {
-        $no_service = $_POST['txtnosrv'] ?? $no_service;
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
         $kd = mysqli_real_escape_string($koneksi, $_POST['txtcaribrg'] ?? '');
         $qty = (int)($_POST['txtqty'] ?? 1);
         $pot = 0;
@@ -508,7 +509,7 @@
 
     // ========== HANDLER: ADD ITEM JASA (GARANSI) ==========
     if (isset($_POST['btnaddsrv'])) {
-        $no_service = $_POST['txtnosrv'] ?? $no_service;
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? $no_service);
         $kdj = mysqli_real_escape_string($koneksi, $_POST['txtcarisrv'] ?? '');
         $potsrv = (float)($_POST['txtpotsrv'] ?? 0);
 
@@ -596,8 +597,8 @@
         $no_service = mysqli_real_escape_string($koneksi, $_POST['txtnosrv']);
         $txtkeluhan = mysqli_real_escape_string($koneksi, mb_substr(trim($_POST['txtkeluhan']), 0, 255)); // kolom varchar(255)
 
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -658,8 +659,8 @@
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
 
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         // Update KM data before redirecting
         if(!empty($no_service)) {
@@ -679,8 +680,8 @@
         $no_service = mysqli_real_escape_string($koneksi, $_POST['txtnosrv'] ?? '');
         $kode_wo = mysqli_real_escape_string($koneksi, $_POST['txtcariwo'] ?? '');
 
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         $txtcarisrv = $_POST['txtcarisrv'] ?? '';
         $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -911,21 +912,21 @@
     // ========== HANDLER: SAVE SERVICE (NO PAYMENT - GARANSI) ==========
     if(isset($_POST['btnsave']) || (isset($_POST['btnsimpan']) && !empty($_POST['txtnosrv'] ?? ''))) {
         $no_service = $_POST['txtnosrv'] ?? $no_service;
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         // Get mechanic data
-        $kepala_mekanik1 = $_POST['cbokepala_mekanik1'] ?? '';
-        $persen_kepala1 = $_POST['txtpersen_kepala1'] ?? 0;
-        $kepala_mekanik2 = $_POST['cbokepala_mekanik2'] ?? '';
-        $persen_kepala2 = $_POST['txtpersen_kepala2'] ?? 0;
-        $admin1 = $_POST['cboadmin1'] ?? '';
-        $persen_admin1 = $_POST['txtpersen_admin1'] ?? 0;
-        $admin2 = $_POST['cboadmin2'] ?? '';
-        $persen_admin2 = $_POST['txtpersen_admin2'] ?? 0;
-        $mekanik1 = $_POST['cbomekanik1'] ?? '';
+        $kepala_mekanik1 = fm_sql_str($_POST['cbokepala_mekanik1'] ?? '');
+        $persen_kepala1 = fm_sql_str($_POST['txtpersen_kepala1'] ?? 0);
+        $kepala_mekanik2 = fm_sql_str($_POST['cbokepala_mekanik2'] ?? '');
+        $persen_kepala2 = fm_sql_str($_POST['txtpersen_kepala2'] ?? 0);
+        $admin1 = fm_sql_str($_POST['cboadmin1'] ?? '');
+        $persen_admin1 = fm_sql_str($_POST['txtpersen_admin1'] ?? 0);
+        $admin2 = fm_sql_str($_POST['cboadmin2'] ?? '');
+        $persen_admin2 = fm_sql_str($_POST['txtpersen_admin2'] ?? 0);
+        $mekanik1 = fm_sql_str($_POST['cbomekanik1'] ?? '');
         $persen_mekanik1 = $_POST['txtpersen_mekanik1'] ?? 0;
-        $mekanik2 = $_POST['cbomekanik2'] ?? '';
+        $mekanik2 = fm_sql_str($_POST['cbomekanik2'] ?? '');
         $persen_mekanik2 = $_POST['txtpersen_mekanik2'] ?? 0;
         $mekanik3 = $_POST['cbomekanik3'] ?? '';
         $persen_mekanik3 = $_POST['txtpersen_mekanik3'] ?? 0;
@@ -971,12 +972,12 @@
 
     // ========== HANDLER: PAYMENT/BAYAR (GARANSI) ==========
     if(isset($_POST['btnbayar'])) {
-        $no_service = $_POST['txtnosrv'] ?? '';
+        $no_service = fm_sql_str($_POST['txtnosrv'] ?? '');
         require_once __DIR__ . '/_include_inv_shadow.php'; // Moving Average live BR-05
         $kurang_live = inv_live_cek_servis($koneksi, $kd_cabang, $no_service, true); if ($kurang_live) { echo "<script>window.alert(" . json_encode('Stok tidak mencukupi untuk ' . $kurang_live['item'] . '. Tersedia: ' . $kurang_live['tersedia'] . ', dibutuhkan: ' . $kurang_live['diminta']) . ");window.history.back();</script>"; exit; }
         inv_live_tx_begin($koneksi, $kd_cabang); // Moving Average live: transaksi atomik (komit otomatis di akhir request)
-        $km_skr = normalizePostedInt($_POST['txtkm_skr'] ?? 0);
-        $km_berikut = normalizePostedInt($_POST['txtkm_next'] ?? 0);
+        $km_skr = fm_sql_str(normalizePostedInt($_POST['txtkm_skr'] ?? 0));
+        $km_berikut = fm_sql_str(normalizePostedInt($_POST['txtkm_next'] ?? 0));
 
         if(!empty($no_service)) {
             // Validasi Pre-Payment (Complaints, Findings, Offers)
@@ -1019,7 +1020,7 @@
                 $txtcaribrg = $_POST['txtcaribrg'] ?? '';
                 $txtcarisrv = $_POST['txtcarisrv'] ?? '';
                 $txtcariwo = $_POST['txtcariwo'] ?? '';
-                echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-garansi.php?snoserv=".addslashes($no_service)."&kd=$txtcaribrg&kdjasa=$txtcarisrv&kdwo=$txtcariwo&tab=actions#actions';</script>";
+                echo "<script>window.alert('Tidak dapat memproses pembayaran karena:\\n- ".$msg."'); window.location='servis-garansi.php?snoserv=".urlencode($no_service)."&kd=" . fm_h($txtcaribrg) . "&kdjasa=" . fm_h($txtcarisrv) . "&kdwo=" . fm_h($txtcariwo) . "&tab=actions#actions';</script>";
                 exit;
             }
             $txtcaribrg = $_POST['txtcaribrg'] ?? '';
@@ -1027,13 +1028,13 @@
             $txtcariwo = $_POST['txtcariwo'] ?? '';
 
             // Get payment data
-            $metode_pembayaran = $_POST['metode_pembayaran'] ?? 'Tunai';
+            $metode_pembayaran = fm_sql_str($_POST['metode_pembayaran'] ?? 'Tunai');
             $bayar_tunai    = (float)str_replace(['.', ','], '', $_POST['bayar_tunai']    ?? '0');
             $bayar_transfer = (float)str_replace(['.', ','], '', $_POST['bayar_transfer'] ?? '0');
             $bayar_qris     = (float)str_replace(['.', ','], '', $_POST['bayar_qris']     ?? '0');
             $ref_transfer   = mysqli_real_escape_string($koneksi, $_POST['ref_transfer']  ?? '');
-            $txttotal_jasa = str_replace(['.', ','], '', $_POST['txttotal_jasa'] ?? '0');
-            $txttotal_barang = str_replace(['.', ','], '', $_POST['txttotal_barang'] ?? '0');
+            $txttotal_jasa = fm_sql_str(str_replace(['.', ','], '', $_POST['txttotal_jasa'] ?? '0'));
+            $txttotal_barang = fm_sql_str(str_replace(['.', ','], '', $_POST['txttotal_barang'] ?? '0'));
 
             // Discount Inputs
             $diskon_member = floatval($_POST['txtdiskon_member'] ?? 0);
@@ -1057,7 +1058,7 @@
 
             $total_akhir = ($subtotal - $diskon_nominal) + $ppn_nominal;
 
-            $jumlah_bayar = str_replace(['.', ','], '', $_POST['txtbayar'] ?? '0');
+            $jumlah_bayar = fm_sql_str(str_replace(['.', ','], '', $_POST['txtbayar'] ?? '0'));
 
             // F2-A: DP pending mengurangi sisa yang wajib dibayar sekarang (Q9)
             $dp_pending_total_pay = function_exists('getDpPendingTotal') ? getDpPendingTotal($koneksi, $no_service) : 0;

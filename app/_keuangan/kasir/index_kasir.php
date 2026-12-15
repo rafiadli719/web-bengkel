@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/index_kasir.php — dashboard utama kasir (daftar transaksi
 // + tombol mulai kas awal baru). Gerbang asli role IN (kasir,admin,super_admin)
 // -> kasir_menu_read (Task 10: baseline paling longgar, semua posisi kasir modul
@@ -8,7 +9,7 @@ requirePermission($koneksi, $id_user_aktif, 'kasir_menu_read');
 
 date_default_timezone_set('Asia/Jakarta');
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 require_once __DIR__ . '/closing_revision_helpers.php';

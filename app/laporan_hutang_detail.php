@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -157,7 +158,7 @@
                                                             <div class="col-sm-8">
                                                                 <div class="input-group">
                                                                     <input class="form-control date-picker" id="tgl-dari" name="tgl_dari" type="text" 
-                                                                    value="<?php echo $tgl_dari; ?>" data-date-format="dd/mm/yyyy" />
+                                                                    value="<?php echo fm_h($tgl_dari); ?>" data-date-format="dd/mm/yyyy" />
                                                                     <span class="input-group-addon">
                                                                         <i class="fa fa-calendar bigger-110"></i>
                                                                     </span>
@@ -171,7 +172,7 @@
                                                             <div class="col-sm-8">
                                                                 <div class="input-group">
                                                                     <input class="form-control date-picker" id="tgl-sampai" name="tgl_sampai" type="text" 
-                                                                    value="<?php echo $tgl_sampai; ?>" data-date-format="dd/mm/yyyy" />
+                                                                    value="<?php echo fm_h($tgl_sampai); ?>" data-date-format="dd/mm/yyyy" />
                                                                     <span class="input-group-addon">
                                                                         <i class="fa fa-calendar bigger-110"></i>
                                                                     </span>
@@ -220,7 +221,7 @@
                                             <div style="padding: 15px;">
                                                 <h4 class="text-center">
                                                     <strong>LAPORAN HUTANG DETAIL PER SUPPLIER</strong><br>
-                                                    <small>Periode: <?php echo $tgl_dari; ?> s/d <?php echo $tgl_sampai; ?></small><br>
+                                                    <small>Periode: <?php echo fm_h($tgl_dari); ?> s/d <?php echo fm_h($tgl_sampai); ?></small><br>
                                                     <small><?php echo strtoupper($nama_cabang); ?></small>
                                                 </h4>
                                             </div>

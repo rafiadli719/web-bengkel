@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 	session_start();
 	if(empty($_SESSION['_iduser'])){
 		header("location:../index.php");
@@ -30,9 +31,9 @@
     // --------------------
 
 		if(isset($_POST['submit'])){
-			$satuan = strtoupper(trim($_POST['satuan']));
-			$namasatuan = trim($_POST['namasatuan']);
-			$keterangan = trim($_POST['keterangan']);
+			$satuan = fm_sql_str(strtoupper(trim($_POST['satuan'])));
+			$namasatuan = fm_sql_str(trim($_POST['namasatuan']));
+			$keterangan = fm_sql_str(trim($_POST['keterangan']));
 
 			// Validasi input sesuai Excel MASTER SATUAN
 			if(empty($satuan)) {

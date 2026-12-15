@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../../config/db_secret.php'; // fm_db_pass()
 // Sumber: web_kasir/keping.php — CRUD master denominasi/pecahan uang
 // (dropdown nominal kas awal/akhir). Keputusan Task 8: keping murni
 // tabel referensi statis (10 baris), gak ada FK formal keluar/masuk.
@@ -20,7 +21,7 @@ $username       = $nama_karyawan_aktif;
 $cabang_user    = $nama_cabang_aktif;
 $role           = $legacy_session_kasir['role'] ?? 'User';
 
-$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', getenv('DB_PASS') ?: 'Sayalupa12');
+$pdo = new PDO('mysql:host=' . (getenv('DB_HOST') ?: 'localhost') . ';dbname=' . (getenv('DB_NAME') ?: 'fitmotor_dbbengkel'), getenv('DB_USER') ?: 'fitmotor_LOGIN', fm_db_pass());
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $success_message = '';

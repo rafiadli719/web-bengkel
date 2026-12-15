@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_h / fm_sql_str
 /**
  * Handler untuk Temuan & Penawaran Part
  * Include file ini di servis-input-*.php
@@ -844,7 +845,7 @@ if(isset($_POST['btnaddtemuan'])) {
     
     // Validate
     if(empty($nama_temuan)) {
-        echo "<script>alert('Nama temuan harus diisi!'); window.location.href='?snoserv=$no_service';</script>";
+        echo "<script>alert('Nama temuan harus diisi!'); window.location.href='?snoserv=" . fm_h($no_service) . "';</script>";
         exit;
     }
     
@@ -1067,7 +1068,7 @@ if(isset($_POST['btnupdatetemuan'])) {
     
     // Validate
     if(empty($temuan_id)) {
-        echo "<script>alert('ID temuan tidak valid!'); window.location.href='?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('ID temuan tidak valid!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
         exit;
     }
     
@@ -1090,9 +1091,9 @@ if(isset($_POST['btnupdatetemuan'])) {
     }
     
     if(mysqli_query($koneksi, $query_update)) {
-        echo "<script>alert('Temuan berhasil diupdate!'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Temuan berhasil diupdate!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Gagal update temuan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('Gagal update temuan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
     }
     exit;
 }
@@ -1107,7 +1108,7 @@ if(isset($_POST['btnupdatestatustemuan'])) {
     
     // Validate: keterangan wajib jika status tidak_selesai
     if($status_temuan == 'tidak_selesai' && empty($keterangan)) {
-        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('Keterangan wajib diisi untuk status Tidak Selesai!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
         exit;
     }
     
@@ -1141,9 +1142,9 @@ if(isset($_POST['btnupdatestatustemuan'])) {
             mysqli_query($koneksi, "UPDATE tblservice SET catatan = '$catatan_escaped' WHERE no_service = '$no_service' AND kd_cabang = '$kd_cabang'");
         }
         
-        echo "<script>alert('Status temuan berhasil diupdate!'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Status temuan berhasil diupdate!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Gagal update status temuan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('Gagal update status temuan: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
     }
     exit;
 }
@@ -1156,9 +1157,9 @@ if(isset($_POST['btndeletetemuan'])) {
     $query_delete = "DELETE FROM tbservis_temuan WHERE id = '$temuan_id'";
     
     if(mysqli_query($koneksi, $query_delete)) {
-        echo "<script>alert('Temuan berhasil dihapus!'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Temuan berhasil dihapus!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Gagal menghapus temuan!'); window.location.href='?snoserv=$no_service';</script>";
+        echo "<script>alert('Gagal menghapus temuan!'); window.location.href='?snoserv=" . fm_h($no_service) . "';</script>";
     }
     exit;
 }
@@ -1190,11 +1191,11 @@ if(isset($_POST['btnaddpenawaran'])) {
     
     // Validate minimal
     if(empty($kode_barang) || empty($nama_barang)) {
-        echo "<script>alert('Kode dan nama part wajib diisi.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Kode dan nama part wajib diisi.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
         exit;
     }
     if($quantity < 1) {
-        echo "<script>alert('Quantity minimal 1.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Quantity minimal 1.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
         exit;
     }
     
@@ -1207,7 +1208,7 @@ if(isset($_POST['btnaddpenawaran'])) {
     if ($cek_barang_servis) {
         $row_barang_servis = mysqli_fetch_array($cek_barang_servis);
         if (!empty($row_barang_servis['cnt']) && $row_barang_servis['cnt'] > 0) {
-            echo "<script>alert('Part ini sudah ada di daftar barang servis (misalnya dari work order atau penawaran yang sudah disetujui). Penawaran baru untuk part yang sama dibatalkan.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+            echo "<script>alert('Part ini sudah ada di daftar barang servis (misalnya dari work order atau penawaran yang sudah disetujui). Penawaran baru untuk part yang sama dibatalkan.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
             exit;
         }
     }
@@ -1221,7 +1222,7 @@ if(isset($_POST['btnaddpenawaran'])) {
     if ($cek_penawaran) {
         $row_penawaran = mysqli_fetch_array($cek_penawaran);
         if (!empty($row_penawaran['cnt']) && $row_penawaran['cnt'] > 0) {
-            echo "<script>alert('Sudah ada penawaran aktif untuk part ini pada service yang sama. Duplikasi penawaran dibatalkan.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+            echo "<script>alert('Sudah ada penawaran aktif untuk part ini pada service yang sama. Duplikasi penawaran dibatalkan.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
             exit;
         }
     }
@@ -1256,9 +1257,9 @@ if(isset($_POST['btnaddpenawaran'])) {
             $msg .= '\\n\\nPenawaran menunggu approval.';
         }
         
-        echo "<script>alert('$msg'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('$msg'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Gagal menambahkan penawaran: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Gagal menambahkan penawaran: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     }
     exit;
 }
@@ -1273,7 +1274,7 @@ if(isset($_POST['btnquickaddpenawaran'])) {
     $user_penawaran = $_SESSION['_nama'] ?? 'System';
 
     if(empty($no_service) || empty($kode_barang)) {
-        echo "<script>alert('Data Quick-Add tidak lengkap.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Data Quick-Add tidak lengkap.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
         exit;
     }
 
@@ -1318,7 +1319,7 @@ if(isset($_POST['btnquickaddpenawaran'])) {
     if ($cek_barang_servis) {
         $row_barang_servis = mysqli_fetch_array($cek_barang_servis);
         if (!empty($row_barang_servis['cnt']) && $row_barang_servis['cnt'] > 0) {
-            echo "<script>alert('Part ini sudah ada di daftar barang servis. Quick-Add dibatalkan.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+            echo "<script>alert('Part ini sudah ada di daftar barang servis. Quick-Add dibatalkan.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
             exit;
         }
     }
@@ -1326,7 +1327,7 @@ if(isset($_POST['btnquickaddpenawaran'])) {
     if ($cek_penawaran) {
         $row_penawaran = mysqli_fetch_array($cek_penawaran);
         if (!empty($row_penawaran['cnt']) && $row_penawaran['cnt'] > 0) {
-            echo "<script>alert('Sudah ada penawaran aktif untuk part ini. Quick-Add dibatalkan.'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+            echo "<script>alert('Sudah ada penawaran aktif untuk part ini. Quick-Add dibatalkan.'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
             exit;
         }
     }
@@ -1341,9 +1342,9 @@ if(isset($_POST['btnquickaddpenawaran'])) {
                     ('$no_service', $temuan_id_value, 1, $priority_value, '$kode_barang', '".mysqli_real_escape_string($koneksi,$nama_barang)."', $quantity, $harga_satuan, $total_harga, 'pending', '".mysqli_real_escape_string($koneksi,$user_penawaran)."', $catatan_value)";
 
     if(mysqli_query($koneksi, $query_insert)) {
-        echo "<script>alert('Penawaran (Quick-Add) berhasil ditambahkan!'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Penawaran (Quick-Add) berhasil ditambahkan!'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     } else {
-        echo "<script>alert('Gagal Quick-Add penawaran: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=$no_service&tab=temuan#temuan-penawaran';</script>";
+        echo "<script>alert('Gagal Quick-Add penawaran: " . mysqli_error($koneksi) . "'); window.location.href='?snoserv=" . fm_h($no_service) . "&tab=temuan#temuan-penawaran';</script>";
     }
     exit;
 }
@@ -1362,7 +1363,7 @@ if(isset($_POST['btnedittemuan'])) {
     
     // Enforce: wajib pilih dari master (kode_temuan tidak boleh kosong)
     if (empty($kode_temuan_post)) {
-        echo "<script>alert('Wajib memilih Temuan dari Master. Silakan klik tombol Pilih dan pilih salah satu.'); window.location.href='servis-input-reguler.php?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('Wajib memilih Temuan dari Master. Silakan klik tombol Pilih dan pilih salah satu.'); window.location.href='servis-input-reguler.php?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
         exit;
     }
 
@@ -1380,7 +1381,7 @@ if(isset($_POST['btnedittemuan'])) {
     $query_update = "UPDATE tbservis_temuan SET " . implode(", ", $set_parts) . " WHERE id = '$temuan_id'";
     
     if(mysqli_query($koneksi, $query_update)) {
-        echo "<script>alert('Temuan berhasil diupdate!'); window.location.href='servis-input-reguler.php?snoserv=$no_service&tab=temuan';</script>";
+        echo "<script>alert('Temuan berhasil diupdate!'); window.location.href='servis-input-reguler.php?snoserv=" . fm_h($no_service) . "&tab=temuan';</script>";
     } else {
         echo "<script>alert('Gagal mengupdate temuan: " . mysqli_error($koneksi) . "'); window.history.back();</script>";
     }

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../config/sql_safe.php'; // fm_sql_str / fm_sql_num
 session_start();
 if(empty($_SESSION['_iduser'])){
     header("location:../index.php");
@@ -6,7 +7,7 @@ if(empty($_SESSION['_iduser'])){
     include "../config/koneksi.php";
     
     $format = $_GET['format'] ?? 'excel';
-    $search = $_GET['search'] ?? '';
+    $search = fm_sql_str($_GET['search'] ?? '');
     
     // Set headers untuk download
     if($format == 'excel') {
